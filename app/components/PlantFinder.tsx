@@ -44,8 +44,8 @@ const PLA_SIZE: Step = {
   en: "SIZE",
   q: "鉢と植物の大きさは？",
   options: [
-    { id: "s", label: "小鉢", sub: "高さ約17cm", result: { slugs: ["pole2pla", "hexpot-set2"], collection: "pla", collectionLabel: "PLA樹脂製品" } },
-    { id: "m", label: "中くらいの鉢", sub: "高さ約22cm", result: { slugs: ["pole3pla", "hexpot-set"], collection: "pla", collectionLabel: "PLA樹脂製品" } },
+    { id: "s", label: "小鉢", sub: "高さ約17cm", result: { slugs: ["pole2pla"], collection: "pla", collectionLabel: "PLA樹脂製品" } },
+    { id: "m", label: "中くらいの鉢", sub: "高さ約22cm", result: { slugs: ["pole3pla"], collection: "pla", collectionLabel: "PLA樹脂製品" } },
   ],
 };
 
@@ -72,7 +72,7 @@ const TREE: Step = {
         en: "SET",
         q: "支柱もいっしょに？",
         options: [
-          { id: "set", label: "鉢と支柱のセット", sub: "届いてすぐ仕立てられる", result: { slugs: ["hexpot-set", "hexpot-set2"], collection: "pot", collectionLabel: "鉢・セット" } },
+          { id: "set", label: "鉢と支柱のセット", sub: "届いてすぐ仕立てられる", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
           { id: "only", label: "鉢だけ", sub: "手持ちの支柱と合わせる", result: { slugs: ["hexpot"], collection: "pot", collectionLabel: "鉢・セット" } },
         ],
       },

@@ -357,13 +357,14 @@ export const PRODUCTS: Product[] = [
       "高さ約19.5cmの「2つの六角形」との2本立てなら、同じ色で小鉢と大きめの鉢を揃えられます。一緒にご注文いただくと送料は1配送分でお届けします。",
     // 2026-10-27 EC店長#14267: 本品はアイアン＝黒・白の2色のみで、BASE の在庫はブラックが0（10/27 実読）。
     // 黒で探しているお客様の行き先がこのページから無く、本文1行目のリンク先（2本セット 162185287）も在庫0。
-    // 色で選びたい人＝樹脂版（4色）、鉢までそろえたい人＝六角鉢セット（4色）へ常設で振る。
+    // 色で選びたい人＝樹脂版（3色）、鉢までそろえたい人＝差込口付きの六角鉢（3色）へ常設で振る。
     // 上り棒セット3,980円は外した（880円の単品を見ているお客様に4.5倍は飛びすぎ）。
+    // 2026-12-01: 六角鉢セットは廃盤のため、残る「六角鉢＋受け皿」へ差し替え。
     altPicks: {
       lead: "お好みの色で選びたい方・鉢までそろえたい方は、こちらもどうぞ。",
       items: [
         { slug: "pole3pla", note: "同じ3連の樹脂版。ブラック／ホワイト／ライトグレーの3色" },
-        { slug: "hexpot-set", note: "鉢・受け皿つきの3点セット。同じ3色から選べます" },
+        { slug: "hexpot", note: "差込口付きの六角鉢と受け皿。同じ3色から選べます" },
       ],
     },
   },
@@ -462,66 +463,7 @@ export const PRODUCTS: Product[] = [
       "鉢だけでは物足りない足元に、動きを足す",
     ],
   },
-  {
-    slug: "hexpot-set",
-    kind: "pla",
-    category: "pot",
-    name: 'PLANTS POLE 六角鉢セット "3つの六角形"',
-    fullName: 'PLANTS POLE 六角鉢セット "3つの六角形"',
-    // 2026-10-08 SEO: GSC「六角鉢」4imp・4.0位・0click。title に検索で選ばれる中身（受け皿・支柱付き）を足す（商品名は変えない）
-    // 2026-10-10 SEO: 六角鉢3点を検索結果で比べられるよう価格を追加（{price} は price から自動）。EC店長が10/10ライブ値で確認 #7524
-    shortTitle: 'PLANTS POLE 六角鉢セット "3つの六角形" {price}｜受け皿・支柱付き',
-    price: 1980,
-    image: "/products/product-hexpot-set-base.webp",
-    // 2026-10-06 SEO: 1.91:1クロップで鉢皿が切れる指摘→横長OGに差し替え
-    ogImage: "/products/product-hexpot-set-og-wide.jpg",
-    ogWidth: 1200,
-    ogHeight: 630,
-    baseUrl: `${SHOP}/items/159039931`,
-    summary:
-      "六角形の鉢・受け皿・支柱「PLANTS POLE」の3点セット。鉢の内側に支柱の差込口があり、土に頼らずまっすぐ立ちます。PLA樹脂・3Dプリント製、ブラック／ライトグレー／ホワイトの3色とも在庫あり・即納です。",
-    lead:
-      "六角形のプラスチック鉢と、同じ六角形の受け皿、蔓性植物用の支柱を組み合わせた3点セット。鉢の内側に支柱の差込口があるので、差し込むだけで固定できます。植物タグ用のポケット付き（幅20mm・厚み2.5mmまで）。ひとつずつ3Dプリンターで製作しています。ブラック・ライトグレー・ホワイトの3色とも在庫があり、ご注文後すぐに発送できます。",
-    height: "鉢 約95mm／支柱 約224mm（六角形3連）",
-    width: "鉢 対辺約69mm／受け皿 対角約91mm",
-    material: "PLA樹脂（3Dプリント・マット仕上げ）",
-    plants: ["小さな蔓性植物", "伸び始めの若い株", "ホヤ・ラフィドフォラなど"],
-    scenes: [
-      "鉢・受け皿・支柱がそろった状態で、すぐに仕立て始める",
-      "デスクや棚の上で、小さなグリーンをすっきり見せる",
-      "タグポケットに名札を差して、品種管理も一緒に",
-    ],
-  },
-  {
-    slug: "hexpot-set2",
-    kind: "pla",
-    category: "pot",
-    name: 'PLANTS POLE 六角鉢セット "2つの六角形"',
-    fullName: 'PLANTS POLE 六角鉢セット "2つの六角形"',
-    // 2026-10-08 SEO: GSC「六角鉢」4imp・4.0位・0click。title に検索で選ばれる中身（受け皿・支柱付き）を足す（商品名は変えない）
-    // 2026-10-10 SEO: 同上（#7524・1,880円）
-    shortTitle: 'PLANTS POLE 六角鉢セット "2つの六角形" {price}｜受け皿・支柱付き',
-    price: 1880,
-    image: "/products/product-hexpot-set2-base.webp",
-    // 2026-10-06 SEO: 1.91:1クロップで鉢皿が切れる指摘→横長OGに差し替え
-    ogImage: "/products/product-hexpot-set2-og-wide.jpg",
-    ogWidth: 1200,
-    ogHeight: 630,
-    baseUrl: `${SHOP}/items/159049724`,
-    summary:
-      "六角形の鉢・受け皿・2連支柱の3点セット。差込口付きで小さな蔓性植物をすっきり誘引。PLA樹脂・3Dプリント製、ブラック／ライトグレー／ホワイトの3色とも在庫あり・即納です。",
-    lead:
-      "デスクや窓辺の小さな鉢に合う、コンパクトなセット。鉢の内側の差込口に支柱を差し込むだけで固定でき、支柱は鉢の上に約14cm。蔓が伸び始めた株や小型の蔓性植物に。",
-    height: "鉢 約95mm／支柱 約172mm（六角形2連）",
-    width: "鉢 対辺約69mm／受け皿 対角約91mm",
-    material: "PLA樹脂（3Dプリント・マット仕上げ）",
-    plants: ["亀甲竜", "背の低い蔓性植物", "これから蔓を伸ばす株"],
-    scenes: [
-      "デスクや窓辺の小鉢に、支柱ごとコンパクトに",
-      "3色から鉢や部屋の色に合わせる",
-      "タグポケット（幅20mm・厚み2.5mmまで）で品種管理も一緒に",
-    ],
-  },
+
   {
     // 2026-11-19 新商品: HEX POT BOLD（BASE 166371542・11/19 公開）。増澤さん承認（秘書経由「zukeplants.comにHEX POT BOLDを追加して本番に出してよい」）。
     // 説明の最後の2行（縦長の形の商品名と BASE の URL）は、サイト上では /products/hexpot-lean へのリンクにする。
@@ -1135,9 +1077,9 @@ export const PRODUCTS: Product[] = [
     ogHeight: 630,
     baseUrl: `${SHOP}/items/159046672`,
     summary:
-      "鉄製と同じ六角形のフォルムを、PLA樹脂で3Dプリントした軽量版。全長約22cm。ブラック／ホワイト／ライトグレーの3色。六角鉢セットの差込口にそのまま挿せます。",
+      "鉄製と同じ六角形のフォルムを、PLA樹脂で3Dプリントした軽量版。全長約22cm。ブラック／ホワイト／ライトグレーの3色。差込口付きの六角鉢にそのまま挿せます。",
     lead:
-      "鉄製のPLANTS POLEと同じ3連の六角形を、樹脂で軽量化したエントリーモデル。鉄製の約1/3の重さで小さな鉢でも倒れにくく、色は3色から選べます。六角鉢セットと組み合わせると、鉢の差込口で固定できます。",
+      "鉄製のPLANTS POLEと同じ3連の六角形を、樹脂で軽量化したエントリーモデル。鉄製の約1/3の重さで小さな鉢でも倒れにくく、色は3色から選べます。差込口付きの六角鉢と組み合わせると、鉢の差込口で固定できます。",
     height: "約22cm",
     width: "約9.4cm（脚の間隔 約6cm）",
     material: "PLA樹脂（3Dプリント・マット仕上げ）",
@@ -1145,7 +1087,7 @@ export const PRODUCTS: Product[] = [
     scenes: [
       "軽いので、小さな鉢や吊り鉢まわりでも安心",
       "ホワイトやライトグレーで、鉢や部屋の色に合わせる",
-      "六角鉢セットの支柱の差し替え・追加用に",
+      "差込口付きの六角鉢の支柱として",
     ],
   },
   {
@@ -1163,16 +1105,16 @@ export const PRODUCTS: Product[] = [
     ogHeight: 630,
     baseUrl: `${SHOP}/items/159046887`,
     summary:
-      "六角形2連・全長約17cmの樹脂版PLANTS POLE。PLA樹脂・3Dプリント製で軽く、ブラック／ホワイト／ライトグレーの3色。六角鉢セット付属の支柱と同じものです。",
+      "六角形2連・全長約17cmの樹脂版PLANTS POLE。PLA樹脂・3Dプリント製で軽く、ブラック／ホワイト／ライトグレーの3色。差込口付きの六角鉢にそのまま挿せます。",
     lead:
-      "六角形2連のコンパクトなサイズを樹脂で。全長約17cmで、デスクや窓辺の小鉢にちょうどよい高さです。六角鉢セットに付属している支柱と同じもので、色違いの買い足しにも。",
+      "六角形2連のコンパクトなサイズを樹脂で。全長約17cmで、デスクや窓辺の小鉢にちょうどよい高さです。差込口付きの六角鉢と組み合わせたり、色違いの買い足しにも。",
     height: "約17cm",
     width: "約9.4cm（脚の間隔 約6cm）",
     material: "PLA樹脂（3Dプリント・マット仕上げ）",
     plants: ["亀甲竜", "背の低い蔓性植物", "これから蔓を伸ばす株"],
     scenes: [
       "小鉢のワンポイントとして",
-      "六角鉢セットの色違い支柱として",
+      "差込口付きの六角鉢の色違い支柱として",
       "複数の鉢に並べて、色でそろえる",
     ],
   },
@@ -1184,7 +1126,7 @@ export const PRODUCTS: Product[] = [
 // 10/29 の卸引き当て（承認セット169）で明け渡す＝完全完売見込み。先頭カードを SOLD OUT の
 // 行き止まりにしないため、直近25注文で売上1位（19,900円）かつ4色25点ある noboribo(162757270) を先頭へ。
 // hex5 は外し、同じ「支柱」カテゴリで4色34点の pole3pla(159046672) を8点の枠に入れる。
-export const HOME_FEATURED_SLUGS = ["noboribo", "hex3", "hex2", "hexpot-set", "uneune", "hexpot-set2", "pole3pla", "scoop"];
+export const HOME_FEATURED_SLUGS = ["noboribo", "hex3", "hex2", "hexpot-lean", "uneune", "hexpot-bold", "pole3pla", "scoop"];
 
 export function productBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
@@ -1195,7 +1137,7 @@ export const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 // 2026-09-26 増澤さん指示: 「アイアンで探す／PLA樹脂で探す」の導線と、支柱・鉢・拡張・道具のカテゴリページ（2026-10-11 花瓶は廃止）
 export const MATERIALS: { key: MaterialKind; label: string; lead: string; image: string }[] = [
   { key: "iron", label: "アイアン支柱", lead: "職人が曲げるアイアンスチール製。細く、強く、植物の陰になる存在感。", image: "/products/product-hex5-black.webp" },
-  { key: "pla", label: "PLA樹脂製品", lead: "3Dプリントの六角鉢・樹脂支柱。軽く、3色から選べます。", image: "/products/product-hexpot-set-black.webp" },
+  { key: "pla", label: "PLA樹脂製品", lead: "3Dプリントの六角鉢・樹脂支柱。軽く、3色から選べます。", image: "/products/product-pole3pla-black.webp" },
 ];
 export const CATEGORIES: { key: CategoryKey; label: string; lead: string }[] = [
   { key: "pole", label: "支柱", lead: "蔓性植物を立ち上げる PLANTS POLE。アイアンと樹脂版。" },
@@ -1263,14 +1205,6 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
     { slug: "pole3pla", note: "同じ3色で鉢と支柱の色をそろえる" },
     { slug: "pole2pla", note: "小鉢に合うコンパクトな樹脂版" },
   ],
-  "hexpot-set": [
-    { slug: "pole3pla", note: "付属支柱の色違い・差し替えに" },
-    { slug: "hexpot", note: "鉢だけ買い足して、お手持ちの支柱と" },
-  ],
-  "hexpot-set2": [
-    { slug: "pole2pla", note: "付属支柱と同じもの。色違いの買い足しに" },
-    { slug: "pole3pla", note: "同じ樹脂版の3連（約22cm）" },
-  ],
   // 2026-10-16 EC店長#10314 で (a) 承認: hex3・hex5 の「3つ＋5つ」は 2本セット(1,980円)が単品2点(2,200円)より
   // 220円安い。両ページともセットを先頭に出す。価格はカード側が product.price から出すので note には書かない
   // （値上げ・値下げでズレないため）。在庫数もハードコードしない＝セットが品切れになっても導線が嘘にならない。
@@ -1280,7 +1214,7 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   // 復活の見込みが無いあいだ、セット先頭＝全導線の一等地を在庫0に使っていた。セットが組めるようになったら戻す。
   hex3: [
     { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
-    { slug: "hexpot-set", note: "鉢・受け皿・同じ3連の樹脂版支柱がそろうセット" },
+    { slug: "pole3pla", note: "同じ3連の樹脂版。軽く、3色から選べます" },
     // 2026-10-10 SEO: BASEの複数点注文は「3つ＋2つ」の組み合わせが最多（9/27・10/9）。相互に導線を出す
     { slug: "hex2", note: "高さ違い（約19.5cm）を隣の小鉢に。2点で合計1,650円" },
   ],
@@ -1326,6 +1260,6 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   ],
   scoop: [
     { slug: "hexpot", note: "口の小さな六角鉢への土入れに" },
-    { slug: "hexpot-set", note: "鉢・受け皿・支柱の3点セットの植え付けに" },
+    { slug: "pole3pla", note: "差込口付きの六角鉢に合わせる樹脂版支柱（3連）" },
   ],
 };

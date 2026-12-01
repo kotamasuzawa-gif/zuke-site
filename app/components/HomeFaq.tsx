@@ -15,15 +15,14 @@ const priceTo = (items: Product[]) => {
   return { price: yen(max), names: items.filter((p) => p.price === max).map(shortName).join("・") };
 };
 // 2026-10-16: 「◯円から◯円まで◯型」の集計は単品だけ（セットを入れると上限がセット価格・型数も合わなくなる）
-// 2026-11-01: 六角鉢セットは名前どおりのものだけ（丸鉢スタンドセットを下限にしない）。
+// 2026-12-01: 六角鉢セット（hexpot-set / hexpot-set2）は廃盤のため価格FAQから外す。
+// name.includes("六角鉢セット") だと壁掛け六角鉢セット（5,500円）だけが当たり、最安表示を誤る。
 // 2026-11-01: hex5 の soldOut を外したので鉄製は4型。価格FAQの鉄製レンジには商品名を括弧で付けない（承認文面）。
 const ironPoles = PRODUCTS.filter((p) => p.kind === "iron" && p.category === "pole" && !p.isSet && !p.soldOut);
 const plaPoles = PRODUCTS.filter((p) => p.kind === "pla" && p.category === "pole");
-const potSets = PRODUCTS.filter((p) => p.category === "pot" && p.name.includes("六角鉢セット"));
 const ironFrom = priceFrom(ironPoles);
 const ironTo = priceTo(ironPoles);
 const plaFrom = priceFrom(plaPoles);
-const setFrom = priceFrom(potSets);
 
 // 2026-09-20 増澤さん依頼のSEO強化:
 //   トップの本文が606字しかなく（BASEクローン化の副作用）、検索で拾える語が不足していた。
@@ -55,15 +54,11 @@ export const FAQS = [
   },
   {
     q: "価格と購入方法を教えてください。",
-    a: `鉄製のPLANTS POLEは${ironFrom.price}〜${ironTo.price}の${ironPoles.length}型、3Dプリント製の樹脂版支柱は${plaFrom.price}（${plaFrom.names}）から、支柱の差込口付きの六角鉢セットは${setFrom.price}からです。公式オンラインストア（BASE）からご購入いただけます。`,
+    a: `鉄製のPLANTS POLEは${ironFrom.price}〜${ironTo.price}の${ironPoles.length}型、3Dプリント製の樹脂版支柱は${plaFrom.price}（${plaFrom.names}）からです。公式オンラインストア（BASE）からご購入いただけます。`,
   },
   {
     q: "鉄製と3Dプリント製（樹脂版）の支柱はどう違いますか？",
-    a: "鉄製は塗装仕上げで丈夫、屋外の軒下でも使える上位モデルです。樹脂版はPLA樹脂の3Dプリント製で、鉄製の約1/3の重さ。ブラック・ホワイト・ライトグレーから色が選べ、価格も抑えたエントリーモデルです。どちらも六角鉢セットの差込口に対応しています。",
-  },
-  {
-    q: "六角鉢セットの差込口とは何ですか？",
-    a: "鉢の内側にある、支柱の脚がぴったり入る2つの穴です。土に頼らず鉢そのもので支柱を固定するので、水やりで支柱が傾いたり抜けたりしません。鉢には植物タグ用のポケット（幅20mm・厚み2.5mmまで）もあり、受け皿には鉢を少し浮かせる台が付いています。",
+    a: "鉄製は塗装仕上げで丈夫、屋外の軒下でも使える上位モデルです。樹脂版はPLA樹脂の3Dプリント製で、鉄製の約1/3の重さ。ブラック・ホワイト・ライトグレーから色が選べ、価格も抑えたエントリーモデルです。差込口付きの六角鉢には、鉄製・樹脂版どちらも差し込めます。",
   },
   {
     // 2026-09-29 増澤さん指示: 卸売の案内（掛け率・卸価格は載せない）
