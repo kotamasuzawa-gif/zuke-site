@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import { GUIDES, GUIDE_PUBLISHED, guideBySlug, type GuideImage } from "@/app/lib/guides";
-import { CATEGORIES, productBySlug, yen, withUtm } from "@/app/lib/products";
+import { CATEGORIES, productBySlug, isPublicProduct, yen, withUtm } from "@/app/lib/products";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 export const dynamicParams = false;
@@ -45,7 +45,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const g = guideBySlug(slug);
   if (!g) notFound();
 
-  const related = g.related.map(productBySlug).filter((p): p is NonNullable<typeof p> => !!p);
+  const listed = (slug: string) => {
+    const p = productBySlug(slug);
+    return p && isPublicProduct(p.slug) ? p : undefined;
+  };
+  const related = g.related.map((s) => listed(s)).filter((p): p is NonNullable<typeof p> => !!p);
   const others = GUIDES.filter((x) => x.slug !== g.slug);
   // 2026-10-15 SEO: 期間限定クーポンの告知段落は失効日を過ぎたら出さない（商品ページと同じ JST 判定）
   const todayJst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -74,7 +78,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // 9/29〜10/26 で total=0 ＝勝敗の出ない指標になったため、実際に表示されていた labelB（悩み解決型）の文言を
   // 単一 label に畳んで labelB の型ごと外した（型が残ると次に触る人がA/Bが生きていると読むため）。
   const ctaLink = (c: { product: string; label: string; to?: "product" } | undefined, content: string, sub = false) => {
-    const p = c && productBySlug(c.product);
+    const p = c && listed(c.product);
     if (!c || !p) return null;
     const label = c.label;
     const key = content;
@@ -100,7 +104,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // 2026-10-10 SEO(#7602): 節の直下のサイト内リンク（商品ページへ）。公開中の商品だけを引く
   const sectionLinks = (links?: { product: string; label: string }[]) =>
     (links ?? [])
-      .map((l) => ({ p: productBySlug(l.product), label: l.label }))
+      .map((l) => ({ p: listed(l.product), label: l.label }))
       .filter((x): x is { p: NonNullable<ReturnType<typeof productBySlug>>; label: string } => !!x.p);
   const relatedCategories = CATEGORIES.filter((c) => related.some((p) => p.category === c.key));
   // 2026-10-14 オーナー指摘「写真が少なすぎて分かりづらい」: 本文中の任意位置に写真・説明図を差し込む。
@@ -138,7 +142,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const inlineLinks = (g.inlineGuideLinks ?? []).filter(
     (l) => l.slug !== g.slug && GUIDES.some((x) => x.slug === l.slug),
   );
-  const inlineProductLinks = (g.inlineProductLinks ?? []).filter((l) => !!productBySlug(l.slug));
+  const inlineProductLinks = (g.inlineProductLinks ?? []).filter((l) => !!listed(l.slug));
   const linkify = (text: string) => {
     type Hit = { at: number; len: number; href: string; label: string; mark: () => void };
     const hits: Hit[] = [];
@@ -197,7 +201,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
   // 2026-10-10 SEO(#6896): 2本使いの提案ブロック（商品リンクの直前）。公開中の商品だけを引く
   const bundleItems = (g.bundle?.items ?? [])
-    .map((it) => ({ p: productBySlug(it.product), note: it.note }))
+    .map((it) => ({ p: listed(it.product), note: it.note }))
     .filter((x): x is { p: NonNullable<ReturnType<typeof productBySlug>>; note: string } => !!x.p);
   const bundleTotal = bundleItems.reduce((sum, { p }) => sum + p.price, 0);
 

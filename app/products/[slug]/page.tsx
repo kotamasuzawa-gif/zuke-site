@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
-import { PRODUCTS, CATEGORIES, PAIRINGS, productBySlug, yen, SHIPPING, withUtm, type CategoryKey } from "@/app/lib/products";
+import { PRODUCTS, CATEGORIES, PAIRINGS, productBySlug, publicProducts, isPublicProduct, yen, SHIPPING, withUtm, type CategoryKey } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import ProductColorImage from "@/app/components/ProductColorImage";
 import { soldColors, colorLabel, productImage, baseImage, type ColorKey } from "@/app/lib/colors";
@@ -32,6 +32,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) return {};
+  if (!isPublicProduct(p.slug)) {
+    return { robots: { index: false, follow: false } };
+  }
   // 2026-10-10 SEO: shortTitle に `{price}` と書くと products.ts の price から埋める。
   // 価格はEC店長が所有する数字なので、タイトルに数字を二重で持たせない（price を直せばtitleも追従）
   // 2026-11-20: M/S を並べる商品は、各サイズの BASE 名と価格をタイトルにする（M は price、S は sizes）
@@ -62,11 +65,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) notFound();
+  if (!isPublicProduct(p.slug)) redirect("/products/pole3pla");
 
   const pairings = (PAIRINGS[p.slug] ?? [])
+    .filter((x) => isPublicProduct(x.slug))
     .map((x) => ({ ...x, product: productBySlug(x.slug) }))
     .filter((x): x is typeof x & { product: NonNullable<typeof x.product> } => !!x.product);
-  const others = PRODUCTS.filter((x) => x.slug !== p.slug);
+  const others = publicProducts().filter((x) => x.slug !== p.slug);
   const relatedGuides = GUIDES.filter((g) => g.related.includes(p.slug));
   const category = CATEGORIES.find((c) => c.key === p.category);
   const sold = soldColors(p.slug);
@@ -107,7 +112,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       url: `${SITE}/products/${p.slug}`,
       material: p.material,
       color: p.colorNames?.length ? p.colorNames.join(" / ") : sold.length ? sold.map(colorLabel).join(" / ") : undefined,
-      category: p.kind === "iron" ? "園芸支柱（アイアン）" : "3Dプリント園芸用品（PLA樹脂）",
+      category: p.kind === "iron" ? "園芸支柱（アイアン）" : p.material.startsWith("PETG") ? "3Dプリント園芸用品（PETG）" : "3Dプリント園芸用品（PLA樹脂）",
       brand: { "@type": "Brand", name: "ZUKE" },
       // 2026-11-20: サイズが複数ある商品は、サイズごとの Offer（M の価格・URLは変えない）
       offers: p.sizes?.length
@@ -241,7 +246,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <ul className="mt-1.5 space-y-1.5">
                   {p.altPicks.items.map((pick) => {
                     const target = productBySlug(pick.slug);
-                    if (!target) return null;
+                    if (!target || !isPublicProduct(target.slug)) return null;
                     const itemId = target.baseUrl.match(/\/items\/(\d+)$/)?.[1];
                     const label = `${target.name.replace(/^PLANTS POLE\s*/, "")} ${yen(target.price)}`;
                     return (
@@ -326,6 +331,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div className="flex gap-6 py-3 border-b border-gray-100">
                 <dt className="w-24 shrink-0 text-gray-500">素材</dt><dd>{p.material}</dd>
               </div>
+              {p.extraSpecs?.map((s) => (
+                <div key={s.label} className="flex gap-6 py-3 border-b border-gray-100">
+                  <dt className="w-24 shrink-0 text-gray-500">{s.label}</dt><dd>{s.value}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>

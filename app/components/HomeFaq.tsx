@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { PRODUCTS, yen, type Product } from "@/app/lib/products";
+import { PRODUCTS, publicProducts, yen, type Product } from "@/app/lib/products";
 import { WHOLESALE_EMAIL } from "@/app/lib/contact";
 
 // 2026-09-29 SEO R4: 価格は products.ts（BASE と同期）から算出する。
-// 固定文言だと「樹脂版支柱は¥580から」のように実売価格（¥480）とずれ、FAQPage の JSON-LD にもそのまま出ていた。
-// 括弧内は BASE の商品名からシリーズ名だけ外したもの（"2つの六角形" 17cm 樹脂版 など）
+// 価格は products.ts（BASE と同期）から算出する。固定文言にすると実売とずれる。
+// 括弧内は BASE の商品名からシリーズ名だけ外したもの。
 const shortName = (p: Product) => p.name.replace(/^PLANTS POLE\s*/, "");
 const priceFrom = (items: Product[]) => {
   const min = Math.min(...items.map((p) => p.price));
@@ -19,7 +19,7 @@ const priceTo = (items: Product[]) => {
 // name.includes("六角鉢セット") だと壁掛け六角鉢セット（5,500円）だけが当たり、最安表示を誤る。
 // 2026-11-01: hex5 の soldOut を外したので鉄製は4型。価格FAQの鉄製レンジには商品名を括弧で付けない（承認文面）。
 const ironPoles = PRODUCTS.filter((p) => p.kind === "iron" && p.category === "pole" && !p.isSet && !p.soldOut);
-const plaPoles = PRODUCTS.filter((p) => p.kind === "pla" && p.category === "pole");
+const plaPoles = publicProducts().filter((p) => p.kind === "pla" && p.category === "pole");
 const ironFrom = priceFrom(ironPoles);
 const ironTo = priceTo(ironPoles);
 const plaFrom = priceFrom(plaPoles);
@@ -58,7 +58,7 @@ export const FAQS = [
   },
   {
     q: "鉄製と3Dプリント製（樹脂版）の支柱はどう違いますか？",
-    a: "鉄製は塗装仕上げで丈夫、屋外の軒下でも使える上位モデルです。樹脂版はPLA樹脂の3Dプリント製で、鉄製の約1/3の重さ。ブラック・ホワイト・ライトグレーから色が選べ、価格も抑えたエントリーモデルです。差込口付きの六角鉢には、鉄製・樹脂版どちらも差し込めます。",
+    a: "鉄製は塗装仕上げで丈夫、屋外の軒下でも使える上位モデルです。樹脂版はPETGの3Dプリント製で、3つの六角形は約7gと軽く、ご注文後に1本ずつ製作します。色はブラック・ホワイト・ライトグレー・ライトブルーの4色から選べます。差込口付きの六角鉢には、鉄製・樹脂版どちらも差し込めます。",
   },
   {
     // 2026-09-29 増澤さん指示: 卸売の案内（掛け率・卸価格は載せない）

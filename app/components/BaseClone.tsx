@@ -4,7 +4,7 @@
 // 構成: ヘッダー(ハンバーガー/ZUKE/検索/カート) + 六角ロゴ + 商品グリッド + SNS + © ZUKE
 import Image from "next/image";
 import ShokuyokuAppBanner from "./ShokuyokuAppBanner";
-import { PRODUCTS, HOME_FEATURED_SLUGS, yen, withUtm } from "@/app/lib/products";
+import { PRODUCTS, publicProducts, HOME_FEATURED_SLUGS, yen, withUtm } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import Link from "next/link";
 import HomeSlider from "@/app/components/HomeSlider";
@@ -177,7 +177,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
           ZUKE は「インテリアに馴染む」「生活に馴染む」をコンセプトにした園芸支柱ブランドです。
           モンステラやポトスなど蔓性の観葉植物を、垂らしたままにせず立ち上げて仕立てる。
           {/* 2026-09-29 SEO R4: 「アイアンのみ・4型」の旧文言を、3Dプリント（PLA樹脂）製品を含む現在のラインナップに合わせた */}
-          アイアンスチールと3Dプリント（PLA樹脂）の六角形が、家具や部屋の景観に溶け込みながら植物を支えます。
+          アイアンスチールと3Dプリント樹脂の六角形が、家具や部屋の景観に溶け込みながら植物を支えます。
           アイアン支柱は高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。支柱の差込口付き六角鉢も展開しています。
         </p>
         <nav aria-label="サイト内リンク" className="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-3 text-[13px] tracking-[0.1em]">
@@ -201,7 +201,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
           <nav aria-label="商品ページ">
             <p className="text-[11px] tracking-[0.2em] text-gray-500">PRODUCTS</p>
             <ul className="mt-4 flex flex-col gap-2.5 text-[13px] leading-relaxed">
-              {PRODUCTS.map((p) => (
+              {publicProducts().map((p) => (
                 <li key={p.slug}><Link href={`/products/${p.slug}`} className="hover:opacity-60">{p.name}</Link></li>
               ))}
             </ul>

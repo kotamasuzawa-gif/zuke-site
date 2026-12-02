@@ -7,7 +7,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import CollectionNav from "@/app/components/CollectionNav";
 import ProductColorGrid from "@/app/components/ProductColorGrid";
 import IronPriceTable from "@/app/components/IronPriceTable";
-import { PRODUCTS, COLLECTIONS, collectionByKey, yen } from "@/app/lib/products";
+import { PRODUCTS, publicProducts, COLLECTIONS, collectionByKey, yen } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
@@ -50,7 +50,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ key
   const { key } = await params;
   const c = collectionByKey(key);
   if (!c) notFound();
-  const items = PRODUCTS.filter(c.filter);
+  const items = publicProducts().filter(c.filter);
   // 2026-09-29 SEO R4: 掲載商品を紹介しているガイドへの内部リンク
   const relatedGuides = GUIDES.filter((g) => g.related.some((s) => items.some((p) => p.slug === s)));
   // 2026-09-29 SEO R4: 先頭の動画ポスター（LCP 候補）を優先読み込み

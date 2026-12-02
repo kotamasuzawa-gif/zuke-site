@@ -1,5 +1,5 @@
 import { FAQS } from "./HomeFaq";
-import { PRODUCTS } from "@/app/lib/products";
+import { publicProducts } from "@/app/lib/products";
 import { WHOLESALE_EMAIL } from "@/app/lib/contact";
 import { SITE as SITE_URL, jsonLdHtml } from "@/app/lib/seo";
 
@@ -58,7 +58,7 @@ const jsonLd = {
     {
       "@type": "ItemList",
       name: "PLANTS POLE 商品ラインナップ",
-      itemListElement: PRODUCTS.map((p, i) => ({
+      itemListElement: publicProducts().map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         url: `${SITE_URL}/products/${p.slug}`,

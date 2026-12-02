@@ -1,4 +1,23 @@
 import type { NextConfig } from "next";
+import { POLE2PLA_PUBLISHED } from "./app/lib/publish";
+
+// pole2pla が非公開のあいだは 307（一時的）。301 にするとブラウザと検索エンジンが
+// 恒久移転として覚え、写真ができて公開に戻したあとも pole3pla へ飛び続ける。
+// 307 はメソッドを保つ一時的リダイレクトで、再ビルドでフラグを戻すと元のURLが開く。
+// 旧301（pole1pla・hexpot-set2 → pole2pla）は pole2pla を経由させず、直接 pole3pla へ付ける。
+const pole2Redirects: { source: string; destination: string; statusCode: 301 | 307 }[] = POLE2PLA_PUBLISHED
+  ? [
+      { source: "/products/pole1pla", destination: "/products/pole2pla", statusCode: 301 },
+      { source: "/products/hexpot-set2", destination: "/products/pole2pla", statusCode: 301 },
+    ]
+  : [
+      "/products/pole2pla",
+      "/products/pole1pla",
+      "/products/hexpot-set2",
+      "/pole2pla",
+      "/pole1pla",
+      "/hexpot-set2",
+    ].map((source) => ({ source, destination: "/products/pole3pla", statusCode: 307 as const }));
 
 const nextConfig: NextConfig = {
   images: {
@@ -23,7 +42,6 @@ const nextConfig: NextConfig = {
       // 2026-11-20 廃盤5商品。permanent: true は 308 になるため statusCode: 301 を使う。
       // 近い残商品: 1連樹脂→2連樹脂、丸鉢スタンド→樹脂版3連、2本セット→アイアン「5つの六角形」。
       // 拡張パーツ・留め具に近い商品は無く、カテゴリ「支柱の拡張」も空になるので商品一覧へ。
-      { source: "/products/pole1pla", destination: "/products/pole2pla", statusCode: 301 },
       { source: "/products/marupot-stand", destination: "/products/pole3pla", statusCode: 301 },
       { source: "/products/hex-set-2pcs", destination: "/products/hex5", statusCode: 301 },
       { source: "/products/hexparts", destination: "/products", statusCode: 301 },
@@ -32,7 +50,7 @@ const nextConfig: NextConfig = {
       // 2026-12-01 廃盤: 六角鉢セット「3つの六角形」「2つの六角形」。画像は残し、近い樹脂版支柱へ。
       // 丸鉢スタンドは以前セットへ転送していたので、連鎖せず pole3pla へ付け替える。
       { source: "/products/hexpot-set", destination: "/products/pole3pla", statusCode: 301 },
-      { source: "/products/hexpot-set2", destination: "/products/pole2pla", statusCode: 301 },
+      ...pole2Redirects,
     ];
   },
 };

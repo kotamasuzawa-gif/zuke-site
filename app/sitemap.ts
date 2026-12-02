@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PRODUCTS, COLLECTIONS } from "@/app/lib/products";
+import { publicProducts, COLLECTIONS } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 
 const SITE = "https://www.zukeplants.com";
@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE}/products`, changeFrequency: "weekly", priority: 0.9 },
-    ...PRODUCTS.map((p) => ({
+    ...publicProducts().map((p) => ({
       url: `${SITE}/products/${p.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,

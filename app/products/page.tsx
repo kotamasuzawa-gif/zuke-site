@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
-import { PRODUCTS, CATEGORIES, yen } from "@/app/lib/products";
+import { publicProducts, CATEGORIES, yen } from "@/app/lib/products";
 import CollectionNav from "@/app/components/CollectionNav";
 import ProductColorGrid from "@/app/components/ProductColorGrid";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
@@ -38,7 +38,7 @@ const jsonLd = {
     {
       "@type": "ItemList",
       name: "PLANTS POLE 全商品一覧",
-      itemListElement: PRODUCTS.map((p, i) => ({
+      itemListElement: publicProducts().map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         url: `${SITE}/products/${p.slug}`,
@@ -65,7 +65,7 @@ export default function ProductsPage() {
         </h1>
         <p className="mt-4 text-[15px] leading-loose text-gray-700 max-w-2xl">
           ZUKE の PLANTS POLE は、&ldquo;魅せる&rdquo;園芸支柱です。植物を支えるという実用性に、六角形のデザインを加えました。
-          アイアン支柱はアイアンスチール製で、高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。ほかに、PLA樹脂を3Dプリントした樹脂版の支柱、支柱が差せる六角鉢と受け皿を展開しています。
+          アイアン支柱はアイアンスチール製で、高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。ほかに、PETGを3Dプリントした樹脂版の支柱、PLA樹脂の六角鉢と受け皿を展開しています。
           モンステラ・ポトス・ホヤ・亀甲竜など蔓性の観葉植物を、インテリアグリーンとして美しく仕立てられます。
         </p>
 
@@ -78,9 +78,9 @@ export default function ProductsPage() {
               key: c.key,
               title: c.label,
               moreHref: `/collections/${c.key}`,
-              items: PRODUCTS.filter((p) => p.category === c.key)
+              items: publicProducts().filter((p) => p.category === c.key)
                 .sort((x, y) => (x.kind === y.kind ? 0 : x.kind === "iron" ? -1 : 1))
-                .map((p) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.kind === "iron" ? "アイアン" : "PLA樹脂", isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` })),
+                .map((p) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.kind === "iron" ? "アイアン" : p.material.startsWith("PETG") ? "PETG" : "PLA樹脂", isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` })),
             })).filter((g) => g.items.length > 0)}
           />
         </div>

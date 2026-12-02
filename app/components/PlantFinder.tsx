@@ -7,7 +7,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import CollectionNav from "@/app/components/CollectionNav";
-import { productBySlug, yen, withUtm } from "@/app/lib/products";
+import { productBySlug, isPublicProduct, yen, withUtm } from "@/app/lib/products";
+import { POLE2PLA_PUBLISHED } from "@/app/lib/publish";
 import { baseImage } from "@/app/lib/colors";
 
 type Result = { slugs: string[]; collection: string; collectionLabel: string; note?: string };
@@ -44,7 +45,9 @@ const PLA_SIZE: Step = {
   en: "SIZE",
   q: "鉢と植物の大きさは？",
   options: [
-    { id: "s", label: "小鉢", sub: "高さ約17cm", result: { slugs: ["pole2pla"], collection: "pla", collectionLabel: "PLA樹脂製品" } },
+    ...(POLE2PLA_PUBLISHED
+      ? [{ id: "s", label: "小鉢", sub: "高さ約19.5cm", result: { slugs: ["pole2pla"], collection: "pla", collectionLabel: "PLA樹脂製品" } }]
+      : []),
     { id: "m", label: "中くらいの鉢", sub: "高さ約22cm", result: { slugs: ["pole3pla"], collection: "pla", collectionLabel: "PLA樹脂製品" } },
   ],
 };
@@ -60,7 +63,7 @@ const TREE: Step = {
         q: "どちらの質感が好きですか？",
         options: [
           { id: "iron", label: "アイアン", sub: "細く強い。植物の陰になる存在感", next: IRON_SIZE },
-          { id: "pla", label: "樹脂（3Dプリント）", sub: "軽くて、3色から選べます", next: PLA_SIZE },
+          { id: "pla", label: "樹脂（3Dプリント）", sub: "軽くて、4色から選べます", next: PLA_SIZE },
         ],
       },
     },
@@ -77,7 +80,19 @@ const TREE: Step = {
         ],
       },
     },
-    { id: "ext", label: "今の支柱より高くしたい", sub: "樹脂版の2連・3連", result: { slugs: ["pole3pla", "pole2pla"], collection: "pla", collectionLabel: "PLA樹脂製品", note: "六角形を足す拡張パーツの取り扱いは終了しました。高さが足りないときは、はじめから2連（約17cm）か3連（約22cm）の樹脂版を選んでください。" } },
+    {
+      id: "ext",
+      label: "今の支柱より高くしたい",
+      sub: POLE2PLA_PUBLISHED ? "樹脂版の2連・3連" : "樹脂版の3連",
+      result: {
+        slugs: POLE2PLA_PUBLISHED ? ["pole3pla", "pole2pla"] : ["pole3pla"],
+        collection: "pla",
+        collectionLabel: "PLA樹脂製品",
+        note: POLE2PLA_PUBLISHED
+          ? "六角形を足す拡張パーツの取り扱いは終了しました。高さが足りないときは、はじめから2連（約19.5cm）か3連（約22cm）の樹脂版を選んでください。"
+          : "六角形を足す拡張パーツの取り扱いは終了しました。高さが足りないときは、はじめから3連（約22cm・4色）の樹脂版を選んでください。",
+      },
+    },
     { id: "tool", label: "植え替えの道具がほしい", sub: "小鉢用のスコップ・スティック", result: { slugs: ["scoop", "soilstick"], collection: "tool", collectionLabel: "園芸道具" } },
   ],
 };
@@ -211,7 +226,9 @@ export default function PlantFinder() {
     setPath((p) => p.slice(0, -1));
   };
 
-  const products = (result?.slugs ?? []).map((s) => productBySlug(s)).filter((p) => p !== undefined);
+  const products = (result?.slugs ?? [])
+    .map((s) => productBySlug(s))
+    .filter((p): p is NonNullable<typeof p> => p !== undefined && isPublicProduct(p.slug));
   const [main, ...more] = products;
   const lastIndex = result ? steps.length : steps.length - 1;
 

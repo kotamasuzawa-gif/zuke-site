@@ -2,7 +2,7 @@
 import Link from "next/link";
 import ShokuyokuAppBanner from "./ShokuyokuAppBanner";
 import { GUIDES } from "@/app/lib/guides";
-import { PRODUCTS, COLLECTIONS } from "@/app/lib/products";
+import { publicProducts, COLLECTIONS } from "@/app/lib/products";
 import { WHOLESALE_MAILTO } from "@/app/lib/contact";
 
 const SHOP = "https://shop.zukeplants.com";
@@ -27,7 +27,7 @@ export default function SiteFooter() {
             ))}
           </ul>
           <ul className="mt-4 pt-4 border-t border-gray-100 flex flex-col gap-2 text-[13px] text-gray-600">
-            {PRODUCTS.map((p) => (
+            {publicProducts().map((p) => (
               <li key={p.slug}>
                 <Link href={`/products/${p.slug}`} className="hover:text-[#222]">{p.name}</Link>
               </li>

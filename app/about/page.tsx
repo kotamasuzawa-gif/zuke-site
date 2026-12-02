@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
-import { PRODUCTS, yen } from "@/app/lib/products";
+import { publicProducts, yen } from "@/app/lib/products";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 export const metadata: Metadata = {
@@ -86,10 +86,10 @@ export default function AboutPage() {
             アイアン支柱の PLANTS POLE はアイアンスチール製。細くても植物の重さに負けず、
             黒のマットな質感が葉の緑を引き締めます。サイズは小鉢向けの高さ約19.5cm から、
             リビングの主役になる約39cm まで。置き場所と株の大きさに合わせて選べます。
-            樹脂版の支柱、六角鉢と受け皿は PLA樹脂の3Dプリント製で、軽く、色を選べます。
+            樹脂版の支柱は PETG、六角鉢と受け皿は PLA樹脂の3Dプリント製です。どちらも軽く、色を選べます。樹脂版の支柱は4色です。
           </p>
           <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6">
-            {PRODUCTS.map((p) => (
+            {publicProducts().map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} className="block group">
                 {/* 2026-10-27 EC店長: ここも soldOut を見ておらず、完売品が通常カードで並んでいた（d26d513 の対象外）。 */}
                 <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">

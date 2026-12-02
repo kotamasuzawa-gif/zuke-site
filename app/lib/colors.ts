@@ -1,11 +1,19 @@
 // 2026-09-26 商品画像のカラー切替（ホーム・商品一覧・カテゴリページで共通）
-export type ColorKey = "black" | "white" | "lightgray";
+export type ColorKey = "black" | "white" | "lightgray" | "lightblue";
 export const COLORS: { key: ColorKey; label: string; swatch: string }[] = [
   { key: "black", label: "ブラック", swatch: "#222" },
   { key: "white", label: "ホワイト", swatch: "#EDEAE3" },
   { key: "lightgray", label: "ライトグレー", swatch: "#C9CACB" },
 ];
-// アイアン支柱はブラック/ホワイトのみ。3Dプリント樹脂製品（鉢・支柱）はブラック／ホワイト／ライトグレーの3色
+// 2026-12-02: 樹脂版支柱（pole3pla / pole2pla）だけの4色目。半透明。
+// 一覧の色ボタン（COLORS）には足さない。他商品にライトブルーの写真が無く、押すと画像が割れるため。
+export const LIGHT_BLUE: { key: ColorKey; label: string; swatch: string } = {
+  key: "lightblue",
+  label: "ライトブルー",
+  swatch: "#8EC8E8",
+};
+export const COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [...COLORS, LIGHT_BLUE];
+// アイアン支柱はブラック/ホワイトのみ。六角鉢は3色。樹脂版支柱はライトブルーを含む4色（soldColors）
 export const FOUR_COLORS = new Set<string>(["pole3pla", "pole2pla", "hexpot"]);
 // 2026-09-27 増澤さん指示: 全商品でオレンジ/ライトグレーにも切り替える（アイアン・花瓶もCodexで色替え画像を用意）
 export const hasColor = (_slug: string, _color: ColorKey) => true;
@@ -14,7 +22,7 @@ export const productImage = (slug: string, color: ColorKey) => `/products/produc
 // 色のボタンを押したときだけ、その色の写真に切り替える（color が null の間は BASE の写真）
 export const baseImage = (slug: string) => `/products/product-${slug}-base.webp`;
 export const shownImage = (slug: string, color: ColorKey | null) => (color ? productImage(slug, color) : baseImage(slug));
-export const colorLabel = (color: ColorKey | null) => COLORS.find((c) => c.key === color)?.label ?? "";
+export const colorLabel = (color: ColorKey | null) => COLOR_DEFS.find((c) => c.key === color)?.label ?? "";
 // 2026-09-29 商品詳細ページの色切替。購入ページなので BASE で実際に選べるバリエーションだけ出す
 // （BASE の Meta フィードの種類と一致させる。BASE 側で色を増減したらここも更新）
 const SOLD_COLORS: Record<string, ColorKey[]> = {
@@ -41,6 +49,9 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   // 商品ページの「写真」欄（gallery）に BASE と同じ順で並べる。ライトグレーとホワイトは販売していない。
   "hexpot-bold": [],
   "hexpot-lean": [],
+  // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色
+  pole3pla: ["black", "white", "lightgray", "lightblue"],
+  pole2pla: ["black", "white", "lightgray", "lightblue"],
 };
 export const soldColors = (slug: string): ColorKey[] => SOLD_COLORS[slug] ?? COLORS.map((c) => c.key);
 // 2026-10-10 EC店長#7597: ホーム・商品一覧・カテゴリの色ボタンは全4色固定なので、その商品に存在しない配色を押すと

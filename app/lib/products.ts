@@ -1,5 +1,6 @@
 // 商品マスタ（単一の正）。スペックは BASE 本店の商品ページ実記載と一致させること。
 // 2026-08-22 SEO強化: 商品ごとの内部ページを新設し、ここを共通データ源にした。
+import { POLE2PLA_PUBLISHED } from "./publish";
 
 export type MaterialKind = "iron" | "pla";
 export type CategoryKey = "pole" | "climb" | "hanging" | "pot" | "tool";
@@ -65,6 +66,8 @@ export type Product = {
    */
   width?: string;
   weight?: string;
+  /** スペック表の追加行（挿し込み部・耐熱など）。高さ・幅・重さ・素材のあとに出す */
+  extraSpecs?: { label: string; value: string }[];
   material: string;
   /**
    * サイズ図（実寸カット）。文字だけでは伝わらない大きさを図でも示す。
@@ -226,9 +229,8 @@ export const withUtm = (url: string, utmContent?: string) => {
 };
 /** 送料（BASE 本店の記載と同期。2026-09-29 BASE に合わせて修正: ヤマト宅急便・地域/サイズ別 ¥940〜¥2,200、¥5,500以上で無料） */
 export const SHIPPING = { feeFrom: 940, freeOver: 5500 };
-// 2026-09-29 SEO R4: 樹脂版（pole3pla / pole2pla / hexpot / hexvase）の色数を BASE の実バリエーション（4色）に合わせた。
-// hex2 の「シリーズでいちばん〜」は、より小さく安い 1連樹脂版があるため「アイアン製で」と範囲を明記。
-// pole2pla（樹脂・約17cm）はアイアン製2連（約19.5cm）と別物なので、アイアンに触れない表現にした。
+// 2026-12-02: 樹脂版支柱（pole3pla / pole2pla）は PETG・4色（ライトブルーは半透明）。pole2pla は高さ約19.5cm。
+// 公開は publish.ts の POLE2PLA_PUBLISHED。アイアン製2連（約19.5cm）とは別商品。
 
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 一覧・詳細の1枚目(image)は BASE の1枚目と同じ写真にする（product-<slug>-base.webp は BASE から取得）
 export const PRODUCTS: Product[] = [
@@ -357,13 +359,13 @@ export const PRODUCTS: Product[] = [
       "高さ約19.5cmの「2つの六角形」との2本立てなら、同じ色で小鉢と大きめの鉢を揃えられます。一緒にご注文いただくと送料は1配送分でお届けします。",
     // 2026-10-27 EC店長#14267: 本品はアイアン＝黒・白の2色のみで、BASE の在庫はブラックが0（10/27 実読）。
     // 黒で探しているお客様の行き先がこのページから無く、本文1行目のリンク先（2本セット 162185287）も在庫0。
-    // 色で選びたい人＝樹脂版（3色）、鉢までそろえたい人＝差込口付きの六角鉢（3色）へ常設で振る。
+    // 色で選びたい人＝樹脂版（4色）、鉢までそろえたい人＝差込口付きの六角鉢（3色）へ常設で振る。
     // 上り棒セット3,980円は外した（880円の単品を見ているお客様に4.5倍は飛びすぎ）。
     // 2026-12-01: 六角鉢セットは廃盤のため、残る「六角鉢＋受け皿」へ差し替え。
     altPicks: {
       lead: "お好みの色で選びたい方・鉢までそろえたい方は、こちらもどうぞ。",
       items: [
-        { slug: "pole3pla", note: "同じ3連の樹脂版。ブラック／ホワイト／ライトグレーの3色" },
+        { slug: "pole3pla", note: "同じ3連の樹脂版。ブラック／ホワイト／ライトグレー／ライトブルーの4色" },
         { slug: "hexpot", note: "差込口付きの六角鉢と受け皿。同じ3色から選べます" },
       ],
     },
@@ -1063,62 +1065,148 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
+    // 2026-12-02 BASE 159046672。卸単価は400円。卸ページは小売価格だけを出すので表示しない。
+    // 1枚目は承認済みのライトブルー立ち写真（product-pole3pla-base.webp）。
     slug: "pole3pla",
     kind: "pla",
     category: "pole",
     name: 'PLANTS POLE "3つの六角形" 22cm 樹脂版',
     fullName: 'PLANTS POLE "3つの六角形" 22cm 樹脂版',
-    shortTitle: 'PLANTS POLE "3つの六角形" 22cm 樹脂版｜園芸支柱',
-    price: 680,
+    shortTitle: 'PLANTS POLE "3つの六角形" 22cm 樹脂版 {price}｜PETG・4色',
+    price: 800,
     image: "/products/product-pole3pla-base.webp",
-    // 2026-10-05 SEO: デザイナー納品の実写OG(1200x630)に差し替え(#3172)
     ogImage: "/products/product-pole3pla-og.jpg",
     ogWidth: 1200,
     ogHeight: 630,
     baseUrl: `${SHOP}/items/159046672`,
     summary:
-      "鉄製と同じ六角形のフォルムを、PLA樹脂で3Dプリントした軽量版。全長約22cm。ブラック／ホワイト／ライトグレーの3色。差込口付きの六角鉢にそのまま挿せます。",
+      "ホヤや小ぶりの蔓性植物向けの、PETGを3Dプリントした植物支柱です。全長約22cm、幅約9.4cm、重さ約7g。ブラック／ホワイト／ライトグレー／ライトブルーの4色。ご注文後に製作し、発送の目安は5営業日ほどです。",
     lead:
-      "鉄製のPLANTS POLEと同じ3連の六角形を、樹脂で軽量化したエントリーモデル。鉄製の約1/3の重さで小さな鉢でも倒れにくく、色は3色から選べます。差込口付きの六角鉢と組み合わせると、鉢の差込口で固定できます。",
+      "軽くて4色から選べる、3Dプリント樹脂製の植物支柱です（全長約22cm）。ホヤや小ぶりの蔓性植物の支えに使えます。お届けは支柱1本のみです（写真の鉢・受け皿・植物は付属しません）。",
+    pageStockNote:
+      "ご注文を受けてから1本ずつ3Dプリントで製作します。発送の目安はご注文から5営業日ほどです。",
     height: "約22cm",
+    heightLabel: "全長",
     width: "約9.4cm（脚の間隔 約6cm）",
-    material: "PLA樹脂（3Dプリント・マット仕上げ）",
+    weight: "約7g",
+    material: "PETG（3Dプリント。ライトブルーは半透明）",
+    extraSpecs: [
+      { label: "挿し込み部", value: "約63mm（脚先から付け根まで）" },
+      { label: "耐熱の目安", value: "約70℃" },
+    ],
     plants: ["ホヤ", "小ぶりの蔓性植物", "育ちはじめの若い株"],
     scenes: [
       "軽いので、小さな鉢や吊り鉢まわりでも安心",
-      "ホワイトやライトグレーで、鉢や部屋の色に合わせる",
-      "差込口付きの六角鉢の支柱として",
+      "ホワイト、ライトグレー、ライトブルーで、鉢や部屋の色に合わせる",
+      "同じシリーズの支柱の差し替え・追加用に",
+    ],
+    details: [
+      {
+        heading: "アイアン製の「3つの六角形」（880円）との違い",
+        paragraphs: [
+          "素材と重さ：こちらは PETG、アイアン製はアイアンスチールです。樹脂版は約7gで、アイアン製より軽いので、小さな鉢や吊り鉢まわりでも鉢ごと倒れにくくなります。",
+          "選べる色：樹脂版はブラック／ホワイト／ライトグレー／ライトブルーの4色、アイアン製はブラック／ホワイトの2色です。",
+          "価格：この樹脂版は800円。アイアン製880円よりお手頃です。高さはどちらも約22cmです。",
+        ],
+      },
+      {
+        heading: "1鉢に何本そろえるか",
+        paragraphs: [
+          "3〜4号鉢に1本（800円）／5号鉢に2本（1,600円）／6号鉢以上に3本（2,400円）。",
+          "2本・3本ご入用のときは、買い物かごで数量を選んでください。色はブラック／ホワイト／ライトグレー／ライトブルー。同じ色でそろえても、1本だけ差し色にしても構いません。",
+        ],
+      },
+      {
+        heading: "重さ・耐候性・お手入れ",
+        paragraphs: [
+          "重さは約7gです。屋内向けです。直射日光が強く当たる窓辺・夏の車内・屋外に置いたままにしないでください（耐熱の目安は約70℃です）。",
+          "濡れても傷みません。土に挿したままご使用いただけます。お手入れは乾いた布、または水で湿らせた布で拭いてください。",
+          "3Dプリント品のため、表面にわずかな積層の跡や細かな色ムラがあります。",
+        ],
+      },
+      ...(POLE2PLA_PUBLISHED
+        ? [
+            {
+              heading: "樹脂版シリーズの選び方",
+              paragraphs: [
+                "樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色です。3つの六角形（800円）は全長約22cm／幅約9.4cm。いまご覧の商品です。",
+                "同じ色の2サイズを1本ずつそろえると、3つの六角形 800円＋2つの六角形 700円＝1,500円です。",
+              ],
+              link: {
+                before: "2つの六角形（700円・全長約19.5cm）は ",
+                label: "PLANTS POLE「2つの六角形」19.5cm 樹脂版",
+                href: "/products/pole2pla",
+                after: " です。",
+              },
+            },
+          ]
+        : []),
     ],
   },
   {
+    // 2026-12-02 BASE 159046887。写真ができるまで POLE2PLA_PUBLISHED は false（publish.ts）。
+    // 1枚目は同じシリーズの「3つの六角形」（ライトブルー）。本品の写真は差し替え予定。
     slug: "pole2pla",
     kind: "pla",
     category: "pole",
-    name: 'PLANTS POLE "2つの六角形" 17cm 樹脂版',
-    fullName: 'PLANTS POLE "2つの六角形" 17cm 樹脂版',
-    shortTitle: 'PLANTS POLE "2つの六角形" 17cm 樹脂版｜園芸支柱',
-    price: 580,
+    name: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版',
+    fullName: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版',
+    shortTitle: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版 {price}｜PETG・4色',
+    price: 700,
     image: "/products/product-pole2pla-base.webp",
-    // 2026-10-05 SEO: デザイナー納品の実写OG(1200x630)に差し替え(#3172)
     ogImage: "/products/product-pole2pla-og.jpg",
     ogWidth: 1200,
     ogHeight: 630,
     baseUrl: `${SHOP}/items/159046887`,
     summary:
-      "六角形2連・全長約17cmの樹脂版PLANTS POLE。PLA樹脂・3Dプリント製で軽く、ブラック／ホワイト／ライトグレーの3色。差込口付きの六角鉢にそのまま挿せます。",
+      "高さ約19.5cmの、PETGを3Dプリントした小さな植物支柱です。亀甲竜やこれから蔓を伸ばす株に。幅約9.4cm、重さ約6g。ブラック／ホワイト／ライトグレー／ライトブルーの4色。",
     lead:
-      "六角形2連のコンパクトなサイズを樹脂で。全長約17cmで、デスクや窓辺の小鉢にちょうどよい高さです。差込口付きの六角鉢と組み合わせたり、色違いの買い足しにも。",
-    height: "約17cm",
+      "高さ約19.5cmの、3Dプリント樹脂製の小さな植物支柱です。亀甲竜やこれから蔓を伸ばす株に、4色から選べます。写真は同じシリーズの「3つの六角形」です。この商品は六角形が2つ・高さ約19.5cmです（写真は近日差し替え予定）。お届けは支柱1本のみです（写真の鉢・受け皿・植物は付属しません）。",
+    pageStockNote:
+      "ご注文を受けてから1本ずつ3Dプリントで製作します。発送の目安はご注文から5営業日ほどです。",
+    height: "約19.5cm",
+    heightLabel: "高さ",
     width: "約9.4cm（脚の間隔 約6cm）",
-    material: "PLA樹脂（3Dプリント・マット仕上げ）",
+    weight: "約6g",
+    material: "PETG（3Dプリント。ライトブルーは半透明）",
+    extraSpecs: [
+      { label: "挿し込み部", value: "約90mm（脚先から付け根まで）" },
+      { label: "耐熱の目安", value: "約70℃" },
+    ],
     plants: ["亀甲竜", "背の低い蔓性植物", "これから蔓を伸ばす株"],
-    scenes: [
-      "小鉢のワンポイントとして",
-      "差込口付きの六角鉢の色違い支柱として",
-      "複数の鉢に並べて、色でそろえる",
+    scenes: ["小鉢のワンポイントとして", "色違いの支柱として", "複数の鉢に並べて、色でそろえる"],
+    details: [
+      {
+        heading: "樹脂版シリーズの選び方",
+        paragraphs: [
+          "六角形2連・高さ約19.5cmの樹脂版 PLANTS POLE。PETG・3Dプリント製で軽く、色が選べます。樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色です。2つの六角形（700円）は高さ約19.5cm。いまご覧の商品です。",
+        ],
+        link: {
+          before: "3つの六角形（800円）全長約22cm／幅約9.4cmは ",
+          label: "PLANTS POLE「3つの六角形」22cm 樹脂版",
+          href: "/products/pole3pla",
+          after: " です。",
+        },
+      },
+      {
+        heading: "重さ・耐候性・お手入れ",
+        paragraphs: [
+          "重さは約6gです。屋内向けです（耐熱の目安は約70℃）。濡れても傷みません。お手入れは乾いた布か、水で湿らせた布で拭いてください。",
+          "3Dプリント品のため、表面にわずかな積層の跡や細かな色ムラがあります。",
+        ],
+      },
     ],
   },
 ];
+
+/** 一覧・ガイド・サイトマップに出す商品。pole2pla は POLE2PLA_PUBLISHED が true のときだけ。 */
+export function isPublicProduct(slug: string): boolean {
+  return POLE2PLA_PUBLISHED || slug !== "pole2pla";
+}
+
+export function publicProducts(): Product[] {
+  return PRODUCTS.filter((p) => isPublicProduct(p.slug));
+}
 
 // 2026-10-14 ホームのおすすめは8点に絞る（人気上位6＋NEW2）。NEW は1段目に入るよう4番目と8番目に置く。
 // 全商品は /products（人気順）へ「すべての商品を見る」で誘導
@@ -1137,7 +1225,7 @@ export const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 // 2026-09-26 増澤さん指示: 「アイアンで探す／PLA樹脂で探す」の導線と、支柱・鉢・拡張・道具のカテゴリページ（2026-10-11 花瓶は廃止）
 export const MATERIALS: { key: MaterialKind; label: string; lead: string; image: string }[] = [
   { key: "iron", label: "アイアン支柱", lead: "職人が曲げるアイアンスチール製。細く、強く、植物の陰になる存在感。", image: "/products/product-hex5-black.webp" },
-  { key: "pla", label: "PLA樹脂製品", lead: "3Dプリントの六角鉢・樹脂支柱。軽く、3色から選べます。", image: "/products/product-pole3pla-black.webp" },
+  { key: "pla", label: "PLA樹脂製品", lead: "3Dプリントの六角鉢・樹脂支柱。軽く、色を選べます。樹脂版の支柱は4色です。", image: "/products/product-pole3pla-black.webp" },
 ];
 export const CATEGORIES: { key: CategoryKey; label: string; lead: string }[] = [
   { key: "pole", label: "支柱", lead: "蔓性植物を立ち上げる PLANTS POLE。アイアンと樹脂版。" },
@@ -1202,8 +1290,8 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   hexpot: [
     { slug: "hex3", note: "鉢の差込口に挿すだけで固定（アイアン3連）" },
     { slug: "hex2", note: "鉢の差込口に挿すだけで固定（アイアン2連）" },
-    { slug: "pole3pla", note: "同じ3色で鉢と支柱の色をそろえる" },
-    { slug: "pole2pla", note: "小鉢に合うコンパクトな樹脂版" },
+    { slug: "pole3pla", note: "鉢と色をそろえられる樹脂版（4色）" },
+    { slug: "pole2pla", note: "小鉢に合うコンパクトな樹脂版（約19.5cm・4色）" },
   ],
   // 2026-10-16 EC店長#10314 で (a) 承認: hex3・hex5 の「3つ＋5つ」は 2本セット(1,980円)が単品2点(2,200円)より
   // 220円安い。両ページともセットを先頭に出す。価格はカード側が product.price から出すので note には書かない
@@ -1214,7 +1302,7 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   // 復活の見込みが無いあいだ、セット先頭＝全導線の一等地を在庫0に使っていた。セットが組めるようになったら戻す。
   hex3: [
     { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
-    { slug: "pole3pla", note: "同じ3連の樹脂版。軽く、3色から選べます" },
+    { slug: "pole3pla", note: "同じ3連の樹脂版。軽く、4色から選べます" },
     // 2026-10-10 SEO: BASEの複数点注文は「3つ＋2つ」の組み合わせが最多（9/27・10/9）。相互に導線を出す
     { slug: "hex2", note: "高さ違い（約19.5cm）を隣の小鉢に。2点で合計1,650円" },
   ],
@@ -1244,7 +1332,7 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   ],
   pole3pla: [
     { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
-    { slug: "pole2pla", note: "同じ樹脂版の2連（約17cm）。小鉢に" },
+    { slug: "pole2pla", note: "同じ樹脂版の2連（約19.5cm）。小鉢に" },
   ],
   pole2pla: [
     { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
