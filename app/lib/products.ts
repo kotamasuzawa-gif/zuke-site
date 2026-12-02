@@ -1065,7 +1065,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    // 2026-12-02 BASE 159046672。卸単価は400円。卸ページは小売価格だけを出すので表示しない。
+    // 2026-12-02 BASE 159046672。2026-12-02 価格は660円（本人指示）。
     // 1枚目は承認済みのライトブルー立ち写真（product-pole3pla-base.webp）。
     slug: "pole3pla",
     kind: "pla",
@@ -1073,7 +1073,7 @@ export const PRODUCTS: Product[] = [
     name: 'PLANTS POLE "3つの六角形" 22cm 樹脂版',
     fullName: 'PLANTS POLE "3つの六角形" 22cm 樹脂版',
     shortTitle: 'PLANTS POLE "3つの六角形" 22cm 樹脂版 {price}｜PETG・4色',
-    price: 800,
+    price: 660,
     image: "/products/product-pole3pla-base.webp",
     ogImage: "/products/product-pole3pla-og.jpg",
     ogWidth: 1200,
@@ -1106,13 +1106,13 @@ export const PRODUCTS: Product[] = [
         paragraphs: [
           "素材と重さ：こちらは PETG、アイアン製はアイアンスチールです。樹脂版は約7gで、アイアン製より軽いので、小さな鉢や吊り鉢まわりでも鉢ごと倒れにくくなります。",
           "選べる色：樹脂版はブラック／ホワイト／ライトグレー／ライトブルーの4色、アイアン製はブラック／ホワイトの2色です。",
-          "価格：この樹脂版は800円。アイアン製880円よりお手頃です。高さはどちらも約22cmです。",
+          "価格：この樹脂版は660円。アイアン製880円よりお手頃です。高さはどちらも約22cmです。",
         ],
       },
       {
         heading: "1鉢に何本そろえるか",
         paragraphs: [
-          "3〜4号鉢に1本（800円）／5号鉢に2本（1,600円）／6号鉢以上に3本（2,400円）。",
+          "3〜4号鉢に1本（660円）／5号鉢に2本（1,320円）／6号鉢以上に3本（1,980円）。",
           "2本・3本ご入用のときは、買い物かごで数量を選んでください。色はブラック／ホワイト／ライトグレー／ライトブルー。同じ色でそろえても、1本だけ差し色にしても構いません。",
         ],
       },
@@ -1129,11 +1129,11 @@ export const PRODUCTS: Product[] = [
             {
               heading: "樹脂版シリーズの選び方",
               paragraphs: [
-                "樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色です。3つの六角形（800円）は全長約22cm／幅約9.4cm。いまご覧の商品です。",
-                "同じ色の2サイズを1本ずつそろえると、3つの六角形 800円＋2つの六角形 700円＝1,500円です。",
+                "樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色です。3つの六角形（660円）は全長約22cm／幅約9.4cm。いまご覧の商品です。",
+                "同じ色の2サイズを1本ずつそろえると、3つの六角形 660円＋2つの六角形 550円＝1,210円です。",
               ],
               link: {
-                before: "2つの六角形（700円・全長約19.5cm）は ",
+                before: "2つの六角形（550円・全長約19.5cm）は ",
                 label: "PLANTS POLE「2つの六角形」19.5cm 樹脂版",
                 href: "/products/pole2pla",
                 after: " です。",
@@ -1152,7 +1152,7 @@ export const PRODUCTS: Product[] = [
     name: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版',
     fullName: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版',
     shortTitle: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版 {price}｜PETG・4色',
-    price: 700,
+    price: 550,
     image: "/products/product-pole2pla-base.webp",
     ogImage: "/products/product-pole2pla-og.jpg",
     ogWidth: 1200,
@@ -1179,10 +1179,10 @@ export const PRODUCTS: Product[] = [
       {
         heading: "樹脂版シリーズの選び方",
         paragraphs: [
-          "六角形2連・高さ約19.5cmの樹脂版 PLANTS POLE。PETG・3Dプリント製で軽く、色が選べます。樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色です。2つの六角形（700円）は高さ約19.5cm。いまご覧の商品です。",
+          "六角形2連・高さ約19.5cmの樹脂版 PLANTS POLE。PETG・3Dプリント製で軽く、色が選べます。樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色です。2つの六角形（550円）は高さ約19.5cm。いまご覧の商品です。",
         ],
         link: {
-          before: "3つの六角形（800円）全長約22cm／幅約9.4cmは ",
+          before: "3つの六角形（660円）全長約22cm／幅約9.4cmは ",
           label: "PLANTS POLE「3つの六角形」22cm 樹脂版",
           href: "/products/pole3pla",
           after: " です。",
