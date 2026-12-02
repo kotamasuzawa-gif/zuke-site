@@ -84,7 +84,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
             aria-label={hero.label}
           />
         </section>
-        {/* 2026-11-22 増澤さん（11:05 JST）: 動画の直下、FIND YOUR POLE の上 */}
+        {/* 2026-11-22 増澤さん（11:05 JST）: 動画の直下。診断は2026-12-02から商品一覧の下 */}
         <HomeSlider />
         {/* 六角ロゴ。SEO: ページに h1 が1つも無かったため、見た目を変えずにロゴを h1 にした */}
         {/* 2026-09-24 増澤さん指示: ロゴ画像はホームから外し、動画冒頭に移動。h1 は SEO のため sr-only で維持 */}
@@ -92,12 +92,6 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
         <h1 className="sr-only">
           ZUKE｜インテリアに馴染む園芸支柱 PLANTS POLE — 観葉植物・インテリアグリーンを魅せる支柱
         </h1>
-
-        {/* 探し方の導線（2026-09-26 増澤さん指示: 素材→カテゴリ）
-            2026-10-18 増澤さん指示: 答えるたびに枝分かれする診断（PlantFinder）に置き換え。動画・商品一覧はそのまま */}
-        <section aria-label="探し方" className="px-4 md:px-8 max-w-3xl mx-auto pb-16">
-          <PlantFinder />
-        </section>
 
         {/* カラースイッチ（2026-08-22 増澤さん要望） */}
         <div className="flex flex-col items-center gap-3 pb-10">
@@ -150,6 +144,13 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
               すべての商品を見る
             </Link>
           </div>
+        </section>
+
+        {/* 探し方の導線（2026-09-26 増澤さん指示: 素材→カテゴリ）
+            2026-10-18 増澤さん指示: 答えるたびに枝分かれする診断（PlantFinder）に置き換え。
+            2026-12-02 増澤さん指示: 商品一覧のすぐ下。アンカーは付けていない */}
+        <section aria-label="探し方" className="px-4 md:px-8 max-w-3xl mx-auto pb-16">
+          <PlantFinder />
         </section>
       </main>
 
