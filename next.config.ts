@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { POLE2PLA_PUBLISHED } from "./app/lib/publish";
+import { PRODUCTS } from "./app/lib/products";
 
 // pole2pla が非公開のあいだは 307（一時的）。301 にするとブラウザと検索エンジンが
 // 恒久移転として覚え、写真ができて公開に戻したあとも pole3pla へ飛び続ける。
@@ -18,6 +19,14 @@ const pole2Redirects: { source: string; destination: string; statusCode: 301 | 3
       "/pole1pla",
       "/hexpot-set2",
     ].map((source) => ({ source, destination: "/products/pole3pla", statusCode: 307 as const }));
+
+// 廃盤商品は商品データ（discontinued）が正。直接開いたら商品一覧へ。301。
+// pole2pla は廃盤ではなく写真待ちの非表示なので、上の一時転送のまま。
+const discontinuedRedirects = PRODUCTS.filter((p) => p.discontinued).map((p) => ({
+  source: `/products/${p.slug}`,
+  destination: "/products",
+  statusCode: 301 as const,
+}));
 
 const nextConfig: NextConfig = {
   images: {
@@ -51,6 +60,7 @@ const nextConfig: NextConfig = {
       // 丸鉢スタンドは以前セットへ転送していたので、連鎖せず pole3pla へ付け替える。
       { source: "/products/hexpot-set", destination: "/products/pole3pla", statusCode: 301 },
       ...pole2Redirects,
+      ...discontinuedRedirects,
     ];
   },
 };

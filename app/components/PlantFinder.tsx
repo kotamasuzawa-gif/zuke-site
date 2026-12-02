@@ -68,7 +68,7 @@ const TREE: Step = {
       },
     },
     { id: "climb", label: "気根を這わせて大きく育てたい", sub: "水苔を詰める登り棒（モス支柱）", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
-    { id: "hang", label: "吊るして飾りたい", sub: "S字フックで窓辺や棚に", result: { slugs: ["hexhanging", "hexwall-set", "hexwallplate"], collection: "hanging", collectionLabel: "ハンギング", note: "壁に掛けて飾るなら、壁掛けプレートと鉢のセットもあります。" } },
+    { id: "hang", label: "吊るして飾りたい", sub: "S字フックで窓辺や棚に", result: { slugs: ["hexhanging", "hexwall-set", "hexwallplate"], collection: "hanging", collectionLabel: "ハンギング" } },
     {
       id: "pot", label: "鉢ごとそろえたい", sub: "支柱の差込口付きの六角鉢",
       next: {
@@ -283,7 +283,7 @@ export default function PlantFinder() {
             <p className="text-[10px] tracking-[0.25em] text-gray-400">STEP {String(i + 1).padStart(2, "0")} · {step.en}</p>
             <h3 className="mt-1 text-[17px] font-bold">{step.q}</h3>
             <div role="radiogroup" aria-label={step.q} className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {step.options.map((o, j) => {
+              {step.options.filter((o) => !o.result || o.result.slugs.some(isPublicProduct)).map((o, j) => {
                 const on = picked?.id === o.id;
                 return (
                   <button

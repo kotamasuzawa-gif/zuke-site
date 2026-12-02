@@ -31,6 +31,12 @@ const SOLD_OUT_ITEM_SLUG = new Map(
     .map((p) => [p.baseUrl.match(/\/items\/(\d+)$/)?.[1], p.slug] as const)
     .filter((e): e is readonly [string, string] => !!e[0]),
 );
+const DISCONTINUED_ITEM_IDS = new Set(
+  PRODUCTS.filter((p) => p.discontinued)
+    .flatMap((p) => [p.baseUrl, ...(p.sizes?.map((s) => s.baseUrl) ?? [])])
+    .map(itemIdOf)
+    .filter((v): v is string => !!v),
+);
 
 /** from / utm_content は自分で付けている値だけを通す（ログと転送先に任意文字列を混ぜない） */
 const sanitizeTag = (v: string | null) => (v && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : null);
@@ -49,6 +55,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ item
   const content = sanitizeTag(req.nextUrl.searchParams.get("c"));
 
   const soldOutSlug = SOLD_OUT_ITEM_SLUG.get(itemId);
+  if (DISCONTINUED_ITEM_IDS.has(itemId)) {
+    return NextResponse.redirect(new URL("/products", req.nextUrl.origin), {
+      status: 301,
+      headers: { "cache-control": "no-store" },
+    });
+  }
   const dest = soldOutSlug
     ? new URL(`/products/${soldOutSlug}`, req.nextUrl.origin)
     : new URL(`${SHOP}/items/${itemId}`);

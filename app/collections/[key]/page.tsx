@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ key: stri
   // 共有カードの画像が完売品だと、SNS・チャットから来た人の着地が買えない商品になる。
   const OG_PRODUCT_SLUG: Record<string, string> = {
     iron: "hex2", pla: "pole3pla",
-    pole: "uneune", pot: "hexpot",
+    pole: "uneune", pot: "hexpot-lean",
   };
   // 2026-10-18 増澤さん「ハンギングのリンク画像が鉄支柱になる」: 対応表に無いカテゴリは汎用 og.jpg ではなく、そのカテゴリの先頭商品の画像にする
   const ogProduct = (OG_PRODUCT_SLUG[c.key] ? PRODUCTS.find((p) => p.slug === OG_PRODUCT_SLUG[c.key]) : undefined) ?? PRODUCTS.find(c.filter);

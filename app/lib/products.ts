@@ -218,6 +218,12 @@ export type Product = {
   colorNames?: string[];
   /** 卸売ページの樹脂製品一覧に出さない（卸の条件が決まっていない商品）。2026-11-19 新設 */
   notWholesale?: boolean;
+  /**
+   * 廃盤。true のあいだは一覧・絞り込み・コレクション・ガイドの購入導線・FAQ・
+   * トップ・卸・サイトマップ・構造化データに出さない。データは残す。
+   * 商品URLは /products へ 301。2026-12-02 増澤さん「絞り込みで廃盤商品が出てくる」。
+   */
+  discontinued?: boolean;
 };
 
 export const SHOP = "https://shop.zukeplants.com";
@@ -839,6 +845,7 @@ export const PRODUCTS: Product[] = [
     // 2026-10-24 増澤さん指示「取引要項にプレートがない」→ 壁掛けプレート単品を 2,480円・BASE/LPでも販売
     // 2026-10-27 用語ルール（壁掛け3品 共通）: プレート側の出っ張り=「突起」、壁に打つもの=「ピン」、掛け先=「フック1つ」。
     // 以前は両方「ピン」で「壁に複数ピンを打つ」と読めた（BASE本文も同時に修正。実物は吊り輪1か所の1点吊り）。
+    discontinued: true,
     slug: "hexwallplate",
     kind: "pla",
     category: "hanging",
@@ -870,6 +877,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     // 2026-10-24 増澤さん指示「壁掛け六角鉢を単品でも購入できるように。1100円、カラーは4種類」。セット（hexwall-set）の鉢と同じもの
+    discontinued: true,
     slug: "hexwallpot",
     kind: "pla",
     category: "hanging",
@@ -908,6 +916,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     // 2026-10-24 新商品: 壁掛け鉢3個＋壁掛けプレートのセット（壁面緑化）。増澤さん指示「壁面緑化にできる、壁掛け用鉢は3つ、壁掛けプレートのセットでbaseに販売」「スタジオ撮影にして」。5,500円・4色。
+    discontinued: true,
     slug: "hexwall-set",
     kind: "pla",
     category: "hanging",
@@ -1032,6 +1041,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     // 2026-09-23 新商品: 鉢＋受け皿のみ（支柱なし）
+    discontinued: true,
     slug: "hexpot",
     kind: "pla",
     category: "pot",
@@ -1199,8 +1209,13 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-/** 一覧・ガイド・サイトマップに出す商品。pole2pla は POLE2PLA_PUBLISHED が true のときだけ。 */
+/**
+ * 一覧・ガイド・サイトマップに出す商品。
+ * 廃盤（discontinued）は出さない。pole2pla は POLE2PLA_PUBLISHED が true のときだけ。
+ */
 export function isPublicProduct(slug: string): boolean {
+  const p = PRODUCTS.find((x) => x.slug === slug);
+  if (!p || p.discontinued) return false;
   return POLE2PLA_PUBLISHED || slug !== "pole2pla";
 }
 

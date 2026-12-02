@@ -65,6 +65,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) notFound();
+  if (p.discontinued) redirect("/products");
   if (!isPublicProduct(p.slug)) redirect("/products/pole3pla");
 
   const pairings = (PAIRINGS[p.slug] ?? [])
