@@ -1075,8 +1075,8 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    // 2026-12-02 BASE 159046672。2026-12-02 価格は660円（本人指示）。
-    // 1枚目は承認済みのライトブルー立ち写真（product-pole3pla-base.webp）。
+    // 2026-12-02 BASE 159046672。価格は660円。
+    // 1枚目は白背景のライトブルー立ち写真（1200px WebP。product-pole3pla-base.webp）。
     slug: "pole3pla",
     kind: "pla",
     category: "pole",
@@ -1085,9 +1085,9 @@ export const PRODUCTS: Product[] = [
     shortTitle: 'PLANTS POLE "3つの六角形" 22cm 樹脂版 {price}｜PETG・4色',
     price: 660,
     image: "/products/product-pole3pla-base.webp",
-    ogImage: "/products/product-pole3pla-og.jpg",
+    ogImage: "/products/product-pole3pla-base.webp",
     ogWidth: 1200,
-    ogHeight: 630,
+    ogHeight: 1200,
     baseUrl: `${SHOP}/items/159046672`,
     summary:
       "ホヤや小ぶりの蔓性植物向けの、PETGを3Dプリントした植物支柱です。全長約22cm、幅約9.4cm、重さ約7g。ブラック／ホワイト／ライトグレー／ライトブルーの4色。ご注文後に製作し、発送の目安は5営業日ほどです。",

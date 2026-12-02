@@ -107,7 +107,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       // 2026-10-06 SEO: 色ボタンを出さない商品（丸鉢スタンドセット等・sold が空）は image が [] になりリッチリザルト対象外だった → BASE の1枚目で補う
       // 2026-11-19: 写真欄（gallery）がある商品は、その写真（BASE と同じ順）を登録する
       // 2026-11-20: M/S の寸法写真も登録する
-      image: [...galleryImages, ...sizeImages],
+      image: [`${SITE}${p.image}`, ...galleryImages.filter((u) => u !== `${SITE}${p.image}`), ...sizeImages],
       description: p.summary,
       sku: p.slug,
       url: `${SITE}/products/${p.slug}`,
