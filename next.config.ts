@@ -5,20 +5,25 @@ import { PRODUCTS } from "./app/lib/products";
 // pole2pla が非公開のあいだは 307（一時的）。301 にするとブラウザと検索エンジンが
 // 恒久移転として覚え、写真ができて公開に戻したあとも pole3pla へ飛び続ける。
 // 307 はメソッドを保つ一時的リダイレクトで、再ビルドでフラグを戻すと元のURLが開く。
-// 旧301（pole1pla・hexpot-set2 → pole2pla）は pole2pla を経由させず、直接 pole3pla へ付ける。
+// 旧301（hexpot-set2 → pole2pla）は pole2pla を経由させず、直接 pole3pla へ付ける。
 const pole2Redirects: { source: string; destination: string; statusCode: 301 | 307 }[] = POLE2PLA_PUBLISHED
   ? [
-      { source: "/products/pole1pla", destination: "/products/pole2pla", statusCode: 301 },
       { source: "/products/hexpot-set2", destination: "/products/pole2pla", statusCode: 301 },
     ]
   : [
       "/products/pole2pla",
-      "/products/pole1pla",
       "/products/hexpot-set2",
       "/pole2pla",
-      "/pole1pla",
       "/hexpot-set2",
     ].map((source) => ({ source, destination: "/products/pole3pla", statusCode: 307 as const }));
+
+// 樹脂版「1つの六角形」(pole1pla) は廃盤。商品データは以前に削除済み。
+// 2連を公開しても行き先を pole2pla に戻さない。今も将来も pole3pla へ1回の301。
+const pole1Redirects = ["/products/pole1pla", "/pole1pla"].map((source) => ({
+  source,
+  destination: "/products/pole3pla",
+  statusCode: 301 as const,
+}));
 
 // 廃盤商品は商品データ（discontinued）が正。直接開いたら商品一覧へ。301。
 // pole2pla は廃盤ではなく写真待ちの非表示なので、上の一時転送のまま。
@@ -49,7 +54,8 @@ const nextConfig: NextConfig = {
       { source: "/products/hexvase", destination: "/collections/pot", permanent: true },
       { source: "/collections/vase", destination: "/collections/pot", permanent: true },
       // 2026-11-20 廃盤5商品。permanent: true は 308 になるため statusCode: 301 を使う。
-      // 近い残商品: 1連樹脂→2連樹脂、丸鉢スタンド→樹脂版3連、2本セット→アイアン「5つの六角形」。
+      // 近い残商品: 丸鉢スタンド→樹脂版3連、2本セット→アイアン「5つの六角形」。
+      // 1連樹脂（pole1pla）は下の pole1Redirects で pole3pla へ。2連公開後も変えない。
       // 拡張パーツ・留め具に近い商品は無く、カテゴリ「支柱の拡張」も空になるので商品一覧へ。
       { source: "/products/marupot-stand", destination: "/products/pole3pla", statusCode: 301 },
       { source: "/products/hex-set-2pcs", destination: "/products/hex5", statusCode: 301 },
@@ -60,6 +66,7 @@ const nextConfig: NextConfig = {
       // 丸鉢スタンドは以前セットへ転送していたので、連鎖せず pole3pla へ付け替える。
       { source: "/products/hexpot-set", destination: "/products/pole3pla", statusCode: 301 },
       ...pole2Redirects,
+      ...pole1Redirects,
       ...discontinuedRedirects,
     ];
   },
