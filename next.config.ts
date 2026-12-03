@@ -26,7 +26,7 @@ const pole1Redirects = ["/products/pole1pla", "/pole1pla"].map((source) => ({
 }));
 
 // 廃盤商品は商品データ（discontinued）が正。直接開いたら商品一覧へ。301。
-// pole2pla は廃盤ではなく写真待ちの非表示なので、上の一時転送のまま。
+// pole2pla は公開中。フラグが false のときだけ上の一時転送に戻る。
 const discontinuedRedirects = PRODUCTS.filter((p) => p.discontinued).map((p) => ({
   source: `/products/${p.slug}`,
   destination: "/products",
