@@ -18,11 +18,13 @@ export const FOUR_COLORS = new Set<string>(["pole3pla", "pole2pla", "hexpot"]);
 // 2026-09-27 増澤さん指示: 全商品でオレンジ/ライトグレーにも切り替える（アイアン・花瓶もCodexで色替え画像を用意）
 export const hasColor = (_slug: string, _color: ColorKey) => true;
 // 2026-12-03: 同じファイル名のまま中身を差し替えると /_next/image が古い絵を出す。
-// ホワイトは今朝の実写、ライトグレーは #C9CACB に着色した線画、2連のライトブルーは別写真。
+// 3連の色ボタンは cs1203 の実写4枚。2連のライトブルーは別写真。
 const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
   pole3pla: {
-    white: "/products/product-pole3pla-white-03.webp",
-    lightgray: "/products/product-pole3pla-lightgray-c9.webp",
+    black: "/products/product-pole3pla-black-cs1203.webp",
+    white: "/products/product-pole3pla-white-cs1203.webp",
+    lightgray: "/products/product-pole3pla-lightgray-cs1203.webp",
+    lightblue: "/products/product-pole3pla-lightblue-cs1203.webp",
   },
   pole2pla: {
     white: "/products/product-pole2pla-white-04.webp",
