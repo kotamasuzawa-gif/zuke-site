@@ -1076,7 +1076,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     // 2026-12-02 BASE 159046672。価格は660円。
-    // 1枚目は白背景のライトブルー立ち写真（1200px WebP。product-pole3pla-base.webp）。
+    // 2026-12-03: 1枚目・メイン・OGは黒の立ち（01）。写真欄は 01、白の立ち（03）、黒白を寝かせた写真（02）の順。
+    // ライトブルーの実写は今の3連なのでその後ろ。黒・白の線画は実写で置き換えて外した。
     slug: "pole3pla",
     kind: "pla",
     category: "pole",
@@ -1088,6 +1089,12 @@ export const PRODUCTS: Product[] = [
     ogImage: "/products/product-pole3pla-base.webp",
     ogWidth: 1200,
     ogHeight: 1200,
+    gallery: [
+      { src: "/products/product-pole3pla-base.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ブラック）' },
+      { src: "/products/product-pole3pla-white.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ホワイト）' },
+      { src: "/products/product-pole3pla-lay.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版のブラックとホワイト' },
+      { src: "/products/product-pole3pla-lightblue.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトブルー）' },
+    ],
     baseUrl: `${SHOP}/items/159046672`,
     summary:
       "ホヤや小ぶりの蔓性植物向けの、PETGを3Dプリントした植物支柱です。全長約22cm、幅約9.4cm、重さ約7g。ブラック／ホワイト／ライトグレー／ライトブルーの4色。ご注文後に製作し、発送の目安は5営業日ほどです。",
@@ -1154,8 +1161,8 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    // 2026-12-02 BASE 159046887。写真ができるまで POLE2PLA_PUBLISHED は false（publish.ts）。
-    // 1枚目は同じシリーズの「3つの六角形」（ライトブルー）。本品の写真は差し替え予定。
+    // 2026-12-02 BASE 159046887。POLE2PLA_PUBLISHED は false のまま（publish.ts）。
+    // 2026-12-03: メインとOGは白の2連の立ち写真（04）。公開状態は変えない。
     slug: "pole2pla",
     kind: "pla",
     category: "pole",
@@ -1164,9 +1171,9 @@ export const PRODUCTS: Product[] = [
     shortTitle: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版 {price}｜PETG・4色',
     price: 550,
     image: "/products/product-pole2pla-base.webp",
-    ogImage: "/products/product-pole2pla-og.jpg",
+    ogImage: "/products/product-pole2pla-base.webp",
     ogWidth: 1200,
-    ogHeight: 630,
+    ogHeight: 1200,
     baseUrl: `${SHOP}/items/159046887`,
     summary:
       "高さ約19.5cmの、PETGを3Dプリントした小さな植物支柱です。亀甲竜やこれから蔓を伸ばす株に。幅約9.4cm、重さ約6g。ブラック／ホワイト／ライトグレー／ライトブルーの4色。",
