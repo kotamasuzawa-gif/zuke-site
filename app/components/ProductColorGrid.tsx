@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { COLORS, type ColorKey, shownImageFor, shownColorLabel, colorLabel } from "@/app/lib/colors";
+import { type ColorKey, shownImageFor, listingColors, colorLabel, shownProductAlt } from "@/app/lib/colors";
 
 export type GridItem = { slug: string; name: string; fullName: string; price: string; sub?: string; isNew?: boolean; soldOut?: boolean; href: string; external?: boolean };
 export type GridGroup = { key: string; title?: string; moreHref?: string; items: GridItem[] };
@@ -16,11 +16,11 @@ export default function ProductColorGrid({ items, groups }: { items?: GridItem[]
   const NameTag = groups ? "h3" : "h2";
   const card = (p: GridItem) => {
     // 2026-10-10 EC店長#7597: その商品に扱いの無い色はBASEの1枚目＋色名なしのalt（colors.ts の soldColors 準拠）
-    const label = shownColorLabel(p.slug, color);
+    const label = shownProductAlt(p.slug, p.fullName, color);
     const inner = (
       <>
         <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
-          <Image src={shownImageFor(p.slug, color)} alt={label ? `${p.fullName}（${label}）` : p.fullName} fill className={`object-contain group-hover:opacity-90 transition-opacity${p.soldOut ? " opacity-40" : ""}`} sizes="(max-width: 1024px) 50vw, 25vw" />
+          <Image src={shownImageFor(p.slug, color)} alt={label} fill className={`object-contain group-hover:opacity-90 transition-opacity${p.soldOut ? " opacity-40" : ""}`} sizes="(max-width: 1024px) 50vw, 25vw" />
           {/* 2026-10-27 SEO: 商品詳細は soldOut を「ただいま品切れです」で出していたが、一覧カードは
               products.ts の soldOut を一切見ておらず、完売品（hex-set-2pcs・hex5）が NEW バッジ付きで
               並んでいた。/collections/pole は GSC 直近28日で 4クリック50表示の入口なので、押す前に分かるようにする。 */}
@@ -46,7 +46,7 @@ export default function ProductColorGrid({ items, groups }: { items?: GridItem[]
     <div>
       <div className="flex flex-col items-center gap-3 pb-10">
         <div role="radiogroup" aria-label="カラーを選ぶ" className="flex items-center gap-3">
-          {COLORS.map((c) => (
+          {listingColors(gs.flatMap((g) => g.items.map((i) => i.slug))).map((c) => (
             <button
               key={c.key}
               type="button"

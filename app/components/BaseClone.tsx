@@ -9,7 +9,7 @@ import { GUIDES } from "@/app/lib/guides";
 import Link from "next/link";
 import HomeSlider from "@/app/components/HomeSlider";
 import PlantFinder from "@/app/components/PlantFinder";
-import { COLORS, type ColorKey, shownImageFor, shownColorLabel } from "@/app/lib/colors";
+import { type ColorKey, shownImageFor, listingColors, shownProductAlt, colorLabel } from "@/app/lib/colors";
 import { useState, useEffect } from "react";
 import { CATEGORY_VIDEOS } from "@/app/lib/videos";
 import { WHOLESALE_MAILTO } from "@/app/lib/contact";
@@ -96,7 +96,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
         {/* カラースイッチ（2026-08-22 増澤さん要望） */}
         <div className="flex flex-col items-center gap-3 pb-10">
           <div role="radiogroup" aria-label="カラーを選ぶ" className="flex items-center gap-3">
-            {COLORS.map((c) => (
+            {listingColors(products.map((p) => p.slug)).map((c) => (
               <button
                 key={c.key}
                 type="button"
@@ -114,7 +114,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
             ))}
           </div>
           <p className="text-[11px] tracking-[0.15em] text-gray-500">
-            {COLORS.find((c) => c.key === color)?.label}
+            {colorLabel(color)}
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
                   {/* 2026-10-10 EC店長#7597: その商品に扱いの無い色はBASEの1枚目＋色名なしのalt（colors.ts の soldColors 準拠） */}
                   <Image
                     src={shownImageFor(p.slug, color)}
-                    alt={shownColorLabel(p.slug, color) ? `${p.name}（${shownColorLabel(p.slug, color)}）` : p.name}
+                    alt={shownProductAlt(p.slug, p.name, color)}
                     fill
                     className="object-contain group-hover:opacity-90 transition-opacity"
                     sizes="(max-width: 1024px) 50vw, 25vw"
@@ -166,7 +166,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
           <div className="mt-8 relative w-full max-w-lg mx-auto aspect-square overflow-hidden bg-[#f5f4f2]">
             <Image
               src={lifestyleImage(color)}
-              alt={`コンクリート壁の棚に飾った PLANTS POLE（${COLORS.find((c) => c.key === color)?.label ?? "ブラック"}）と蔓性の観葉植物。六角形の影が壁に映るインテリアグリーンの実例`}
+              alt={`コンクリート壁の棚に飾った PLANTS POLE（${colorLabel(color) || "ブラック"}）と蔓性の観葉植物。六角形の影が壁に映るインテリアグリーンの実例`}
               fill
               sizes="(max-width: 640px) 100vw, 512px"
               className="object-cover"

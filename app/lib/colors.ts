@@ -17,7 +17,21 @@ export const COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [.
 export const FOUR_COLORS = new Set<string>(["pole3pla", "pole2pla", "hexpot"]);
 // 2026-09-27 増澤さん指示: 全商品でオレンジ/ライトグレーにも切り替える（アイアン・花瓶もCodexで色替え画像を用意）
 export const hasColor = (_slug: string, _color: ColorKey) => true;
-export const productImage = (slug: string, color: ColorKey) => `/products/product-${slug}-${hasColor(slug, color) ? color : "black"}.webp`;
+// 2026-12-03: 同じファイル名のまま中身を差し替えると /_next/image が古い絵を出す。
+// ホワイトは今朝の実写、ライトグレーは #C9CACB に着色した線画、2連のライトブルーは別写真。
+const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
+  pole3pla: {
+    white: "/products/product-pole3pla-white-03.webp",
+    lightgray: "/products/product-pole3pla-lightgray-c9.webp",
+  },
+  pole2pla: {
+    white: "/products/product-pole2pla-white-04.webp",
+    lightgray: "/products/product-pole2pla-lightgray-c9.webp",
+    lightblue: "/products/product-pole2pla-lightblue-photo5.webp",
+  },
+};
+export const productImage = (slug: string, color: ColorKey) =>
+  COLOR_IMAGE[slug]?.[color] ?? `/products/product-${slug}-${hasColor(slug, color) ? color : "black"}.webp`;
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 最初に見せる写真は BASE の1枚目（product-<slug>-base.webp）。
 // 色のボタンを押したときだけ、その色の写真に切り替える（color が null の間は BASE の写真）
 export const baseImage = (slug: string) => `/products/product-${slug}-base.webp`;
@@ -68,8 +82,19 @@ const NO_PHOTO_COLORS: Record<string, ColorKey[]> = {
   "hexpot-bold": ["black", "white", "lightgray"],
   "hexpot-lean": ["black", "white", "lightgray"],
 };
+const LIGHTBLUE_SLUGS = new Set(["pole3pla", "pole2pla"]);
 export const hasColorPhoto = (slug: string, color: ColorKey | null): color is ColorKey =>
-  color !== null && !(NO_PHOTO_COLORS[slug] ?? []).includes(color);
+  color !== null
+  && !(NO_PHOTO_COLORS[slug] ?? []).includes(color)
+  && (color !== "lightblue" || LIGHTBLUE_SLUGS.has(slug));
+/** そのページにライトブルーの商品があるときだけ4色目のボタンを出す */
+export const listingColors = (slugs: string[]) =>
+  slugs.some((s) => soldColors(s).includes("lightblue")) ? COLOR_DEFS : COLORS;
+export const shownProductAlt = (slug: string, name: string, color: ColorKey | null) => {
+  if (slug === "pole2pla" && color === "lightblue") return `${name}（同じシリーズのライトブルー。写真は六角形3つ）`;
+  const label = shownColorLabel(slug, color);
+  return label ? `${name}（${label}）` : name;
+};
 /** 一覧系の表示画像。その配色の写真が無い色のときは BASE の1枚目に戻す */
 export const shownImageFor = (slug: string, color: ColorKey | null) =>
   shownImage(slug, hasColorPhoto(slug, color) ? color : null);

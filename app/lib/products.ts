@@ -1091,7 +1091,7 @@ export const PRODUCTS: Product[] = [
     ogHeight: 1200,
     gallery: [
       { src: "/products/product-pole3pla-base.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ブラック）' },
-      { src: "/products/product-pole3pla-white.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ホワイト）' },
+      { src: "/products/product-pole3pla-white-03.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ホワイト）' },
       { src: "/products/product-pole3pla-lay.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版のブラックとホワイト' },
       { src: "/products/product-pole3pla-lightblue.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトブルー）' },
     ],
