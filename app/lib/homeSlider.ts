@@ -32,11 +32,11 @@ export const HOME_SLIDER_CARDS: HomeSliderCard[] = [
     imageAlt: "HEX POT SYSTEM 根が呼吸する、六角のスリット鉢",
   },
   {
-    id: "hex-pole",
-    title: "HEX POLE SYSTEM",
-    href: "/collections/pole",
-    image: "/home-slider/card_02_hexpole_text.webp",
-    imageAlt: "HEX POLE SYSTEM 伸びた蔓を、インテリアの一部に。",
+    id: "pole3pla",
+    title: "PLANTS POLE 樹脂版",
+    href: "/products/pole3pla",
+    image: "/home-slider/card_02_pole3pla_text_1204.webp",
+    imageAlt: "PLANTS POLE 樹脂版 六角形を連ねた支柱。軽くて、4色から選べます。",
   },
   {
     id: "hex-iron",
