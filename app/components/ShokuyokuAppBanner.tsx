@@ -21,7 +21,7 @@ export default function ShokuyokuAppBanner({ bordered = true }: { bordered?: boo
       <div className="max-w-3xl mx-auto flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
           <Image
-            src="/shokuyoku/icon-192.png"
+            src="/shokuyoku/icon-1204.png"
             alt="植欲マップ"
             width={64}
             height={64}
