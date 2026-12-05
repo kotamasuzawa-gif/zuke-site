@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import { PRODUCTS, publicProducts, yen } from "@/app/lib/products";
+import { shownProductAlt } from "@/app/lib/colors";
 
 // 卸売はアイアン支柱のみ（樹脂製は BASE 専売・2026-10-01 方針）
 // 2026-10-16: BtoC向けのまとめ買いセット（isSet）は、1商品1ロット（10本）単位の卸売ラインナップに混ぜない
@@ -179,8 +180,11 @@ export default function WholesalePage() {
                 <li key={p.slug}>
                   <Link href={`/products/${p.slug}`} className="block hover:opacity-70">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.image} alt={p.name} loading="lazy" className="aspect-square w-full bg-gray-50 object-cover" />
+                    <img src={p.image} alt={p.slug === "noboribo" ? shownProductAlt(p.slug, p.name, null) : p.name} loading="lazy" className="aspect-square w-full bg-gray-50 object-cover" />
                     <span className="mt-2 block text-[13px] leading-snug">{p.name}</span>
+                    {p.slug === "noboribo" && (
+                      <span className="mt-1 block text-[12px] text-gray-500">ライトグレー・ホワイト（ブラックは販売停止）</span>
+                    )}
                     <span className="mt-1 block text-[13px] text-gray-600">{yen(p.price)}</span>
                   </Link>
                 </li>

@@ -36,7 +36,12 @@ export const productImage = (slug: string, color: ColorKey) =>
   COLOR_IMAGE[slug]?.[color] ?? `/products/product-${slug}-${hasColor(slug, color) ? color : "black"}.webp`;
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 最初に見せる写真は BASE の1枚目（product-<slug>-base.webp）。
 // 色のボタンを押したときだけ、その色の写真に切り替える（color が null の間は BASE の写真）
-export const baseImage = (slug: string) => `/products/product-${slug}-base.webp`;
+// 2026-12-05 増澤さん「1枚目とOGはすでにある白の写真に」: 上り棒セットだけ、色未選択時も白写真を出す。
+// 既存の product-noboribo-white.webp を参照するだけで、ファイルは上書きしない。
+const BASE_IMAGE: Partial<Record<string, string>> = {
+  noboribo: "/products/product-noboribo-white.webp",
+};
+export const baseImage = (slug: string) => BASE_IMAGE[slug] ?? `/products/product-${slug}-base.webp`;
 export const shownImage = (slug: string, color: ColorKey | null) => (color ? productImage(slug, color) : baseImage(slug));
 export const colorLabel = (color: ColorKey | null) => COLOR_DEFS.find((c) => c.key === color)?.label ?? "";
 // 2026-09-29 商品詳細ページの色切替。購入ページなので BASE で実際に選べるバリエーションだけ出す
@@ -92,9 +97,14 @@ export const hasColorPhoto = (slug: string, color: ColorKey | null): color is Co
 /** そのページにライトブルーの商品があるときだけ4色目のボタンを出す */
 export const listingColors = (slugs: string[]) =>
   slugs.some((s) => soldColors(s).includes("lightblue")) ? COLOR_DEFS : COLORS;
+const colorFromImagePath = (path: string): ColorKey | null => {
+  const m = path.match(/-(black|white|lightgray|lightblue)\.(?:webp|jpg|jpeg|png)$/);
+  return m ? (m[1] as ColorKey) : null;
+};
 export const shownProductAlt = (slug: string, name: string, color: ColorKey | null) => {
   if (slug === "pole2pla" && color === "lightblue") return `${name}（同じシリーズのライトブルー。写真は六角形3つ）`;
-  const label = shownColorLabel(slug, color);
+  // 色未選択でも、1枚目が色名つきファイル（上り棒セットの白など）なら alt に色を付ける
+  const label = shownColorLabel(slug, color ?? colorFromImagePath(baseImage(slug)));
   return label ? `${name}（${label}）` : name;
 };
 /** 一覧系の表示画像。その配色の写真が無い色のときは BASE の1枚目に戻す */

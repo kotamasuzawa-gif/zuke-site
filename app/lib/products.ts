@@ -747,11 +747,12 @@ export const PRODUCTS: Product[] = [
     shortTitle: 'PLANTS POLE 上り棒セット "3つの六角形" {price}｜水苔を詰めるモス支柱（登り棒）＋六角鉢・受け皿',
     fullName: 'PLANTS POLE 上り棒セット "3つの六角形"',
     price: 3980,
-    image: "/products/product-noboribo-base.webp",
-    ogImage: "/products/product-noboribo-og-wide.jpg",
+    // 2026-12-05 増澤さん「1枚目とOGはすでにある白の写真に」。色切替用の白写真をそのまま参照（新規加工なし）。
+    // OGは1200x1200の正方形。横長へのリサイズはしていない。古い黒の og-wide / og.jpg は残す。
+    image: "/products/product-noboribo-white.webp",
+    ogImage: "/products/product-noboribo-white.webp",
     ogWidth: 1200,
-    ogHeight: 630,
-    ogImageSquare: "/products/product-noboribo-og.jpg",
+    ogHeight: 1200,
     baseUrl: `${SHOP}/items/162757270`,
     // 2026-12-05 増澤さん「登り棒の黒の販売を停止して欲しい」: 色ボタンからは外し、購入ボタン直上に一言。
     pageStockNote: "ブラックは販売を停止しています。ライトグレーとホワイトからお選びください。",

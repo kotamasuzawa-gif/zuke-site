@@ -7,7 +7,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import { PRODUCTS, CATEGORIES, PAIRINGS, productBySlug, publicProducts, isPublicProduct, yen, SHIPPING, withUtm, type CategoryKey } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import ProductColorImage from "@/app/components/ProductColorImage";
-import { soldColors, colorLabel, productImage, baseImage, type ColorKey } from "@/app/lib/colors";
+import { soldColors, colorLabel, productImage, baseImage, shownProductAlt, type ColorKey } from "@/app/lib/colors";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 // 2026-09-29 SEO R4: title の後半を固定の「観葉植物の園芸支柱」にしていたため、花瓶・鉢・留め具のページでも
@@ -54,8 +54,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: p.summary,
       url: `/products/${p.slug}`,
       images: [
-        { url: p.ogImage ?? p.image, width: p.ogWidth ?? 1200, height: p.ogHeight ?? 1200, alt: p.fullName },
-        ...(p.ogImageSquare ? [{ url: p.ogImageSquare, width: 1200, height: 1200, alt: p.fullName }] : []),
+        { url: p.ogImage ?? p.image, width: p.ogWidth ?? 1200, height: p.ogHeight ?? 1200, alt: shownProductAlt(p.slug, p.fullName, null) },
+        ...(p.ogImageSquare ? [{ url: p.ogImageSquare, width: 1200, height: 1200, alt: shownProductAlt(p.slug, p.fullName, null) }] : []),
       ],
     },
   };
