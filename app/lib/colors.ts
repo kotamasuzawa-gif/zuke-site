@@ -50,8 +50,8 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   scoop: ["black", "lightgray"],
   // 2026-11-22 オレンジ終了。ソイルスティックは ブラック／ライトグレー の2色（白なし）
   soilstick: ["black", "lightgray"],
-  // 2026-11-22 オレンジ終了。上り棒セットはブラック／ライトグレー／ホワイトの3色
-  noboribo: ["black", "lightgray", "white"],
+  // 2026-12-05 増澤さん「登り棒の黒の販売を停止して欲しい」。ライトグレー／ホワイトの2色（黒は販売停止）
+  noboribo: ["lightgray", "white"],
   // 2026-11-22 オレンジ終了。六角形ハンギング鉢はブラック／ライトグレー／ホワイトの3色
   hexhanging: ["black", "lightgray", "white"],
   // 2026-10-16 2本セット（BASE 162185287）はブラック／ホワイトを選べるが、2本そろいの色違い写真が無い
