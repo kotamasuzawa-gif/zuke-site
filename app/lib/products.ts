@@ -263,7 +263,8 @@ export const PRODUCTS: Product[] = [
     // 39cm = height の確定値、モンステラ・ポトス = plants の記載。
     shortTitle: 'PLANTS POLE "5つの六角形" 39cm アイアン {price}｜モンステラ・ポトスを立ち上げる園芸支柱',
     price: 1320,
-    image: "/products/product-hex5-base.webp",
+    // 2026-12-13: 一覧・商品ページの1枚目を白背景の BASE 写真に差し替え。OG の横長は変えない。
+    image: "/products/product-hex5-base-wb1213.webp",
     // 2026-10-06 SEO: 1.91:1クロップでトレリス上部が切れる指摘→横長OGに差し替え
     ogImage: "/products/product-hex5-og-wide.jpg",
     ogWidth: 1200,
@@ -312,7 +313,8 @@ export const PRODUCTS: Product[] = [
     // 2026-10-14 SEO(#8901/#8919): 10/15リールのキャプション軸「伸びた蔓が、インテリアの一部に」と検索結果の言葉を揃える
     shortTitle: 'PLANTS POLE "3つの六角形" 22cm アイアン {price}｜伸びた蔓をインテリアの一部にする園芸支柱',
     price: 880,
-    image: "/products/product-hex3-base.webp",
+    // 2026-12-13: 一覧・商品ページの1枚目を白背景の BASE 写真に差し替え。OG の横長は変えない。
+    image: "/products/product-hex3-base-wb1213.webp",
     // 2026-10-04 SEO: summary_large_image(1.91:1)で正方形og画像の上下が切れる指摘→横長OGに差し替え
     ogImage: "/products/product-hex3-black-ogwide.jpg",
     ogWidth: 1200,
@@ -383,7 +385,8 @@ export const PRODUCTS: Product[] = [
     name: 'PLANTS POLE "2つの六角形" 19.5cm アイアン',
     fullName: 'PLANTS POLE "2つの六角形" 19.5cm アイアン',
     price: 770,
-    image: "/products/product-hex2-base.webp",
+    // 2026-12-13: 一覧・商品ページの1枚目を白背景の BASE 写真に差し替え。OG の横長は変えない。
+    image: "/products/product-hex2-base-wb1213.webp",
     // 2026-10-06 SEO: 1.91:1クロップで欠ける指摘→横長OGに差し替え
     ogImage: "/products/product-hex2-og-wide.jpg",
     ogWidth: 1200,
@@ -431,9 +434,9 @@ export const PRODUCTS: Product[] = [
     // hex3 / noboribo と同じ「商品名＋価格＋中身」の型に揃える（商品名は変えない）
     shortTitle: 'PLANTS POLE "うねうね" 35cm アイアン {price}｜横に広がる観葉植物の支柱',
     price: 1320,
-    image: "/products/product-uneune-base.webp",
-    // 2026-11-01 広告・SEO 案、増澤さん承認（17:04 JST）: 色ボタンを押す前の1枚目だけ白。image / ogImage は変えない。
-    initialImage: "/products/product-uneune-white.webp",
+    // 2026-12-13: 一覧と、色を選ぶ前の商品ページ1枚目を同じ白背景の BASE 写真にする。OG の横長は変えない。
+    image: "/products/product-uneune-base-wb1213.webp",
+    initialImage: "/products/product-uneune-base-wb1213.webp",
     // 2026-10-06 SEO: 共有カードが汎用og.jpgだったので横長画像を追加（デザイナー制作）
     ogImage: "/products/product-uneune-og-wide.jpg",
     ogWidth: 1200,
@@ -747,17 +750,16 @@ export const PRODUCTS: Product[] = [
     shortTitle: 'PLANTS POLE 上り棒セット "3つの六角形" {price}｜水苔を詰めるモス支柱（登り棒）＋六角鉢・受け皿',
     fullName: 'PLANTS POLE 上り棒セット "3つの六角形"',
     price: 3980,
-    // 2026-12-05 増澤さん「1枚目とOGはすでにある白の写真に」。色切替用の白写真をそのまま参照（新規加工なし）。
-    // OGは1200x1200の正方形。横長へのリサイズはしていない。古い黒の og-wide / og.jpg は残す。
-    image: "/products/product-noboribo-white.webp",
-    ogImage: "/products/product-noboribo-white.webp",
+    // 2026-12-13 ブラック再販。1枚目とOGは販売停止前（29e4a17 の直前）の黒写真へ戻した。
+    // 停止中は product-noboribo-white.webp を1枚目・OG（1200×1200）にしていた。画像ファイルは上書きしていない。
+    image: "/products/product-noboribo-base.webp",
+    ogImage: "/products/product-noboribo-og-wide.jpg",
     ogWidth: 1200,
-    ogHeight: 1200,
+    ogHeight: 630,
+    ogImageSquare: "/products/product-noboribo-og.jpg",
     baseUrl: `${SHOP}/items/162757270`,
-    // 2026-12-05 増澤さん「登り棒の黒の販売を停止して欲しい」: 色ボタンからは外し、購入ボタン直上に一言。
-    pageStockNote: "ブラックは販売を停止しています。ライトグレーとホワイトからお選びください。",
     summary:
-      "水苔やネコチップを詰めて使う、六角形の登り棒（モス支柱）。3つの六角形をつなぎ、専用の六角鉢の差込口に挿せば自立。受け皿付き。モンステラやポトスが気根を伸ばしながら上へ登ります。PLA樹脂・3Dプリント製、ライトグレー／ホワイトの2色。",
+      "水苔やネコチップを詰めて使う、六角形の登り棒（モス支柱）。3つの六角形をつなぎ、専用の六角鉢の差込口に挿せば自立。受け皿付き。モンステラやポトスが気根を伸ばしながら上へ登ります。PLA樹脂・3Dプリント製、ブラック／ライトグレー／ホワイトの3色。",
     lead:
       "3つの六角形の箱に水苔（ネコチップでも）を詰めて、辺のアリ溝でつなぐだけの水苔ポール。前面は六角格子のシールドで押さえ、脚を専用の六角鉢の差込口に挿せば自立します。水やりは上の六角形の穴から。水苔が湿り気を保ち、モンステラやポトスの気根をしっかり支えます。セット内容は六角形3個（下＝脚付き／中／上）、シールド3枚、登り棒用六角鉢1個、六角受け皿1枚。水苔・植物は付属しません。PLA樹脂でひとつずつ3Dプリントしています。",
     // 2026-10-24 product-dev: 旧「六角鉢 約95mm」は鉢単体の高さで、一覧カードの「高さ」欄に出ると
@@ -801,8 +803,8 @@ export const PRODUCTS: Product[] = [
         heading: "サイズの目安と、向いている株",
         paragraphs: [
           "六角形1個は外形 約6.9cm・奥行き 約1.7cm、登り棒用六角鉢は高さ 約9.5cm・対辺 約6.9cm です。小ぶりなサイズなので、モンステラ・アダンソニーなどの小型種や、ポトス、ラフィドフォラといった気根を出す蔓性植物を、株分けや挿し木から育て始める段階に向きます。葉がすでに大きく育った株でも、水苔に気根を掴ませながら登らせていく使い方ができます。",
-          "六角形は PLANTS POLE シリーズと同じ大きさなので、ほかの支柱と並べて飾っても統一感が出ます。カラーはライトグレー／ホワイトの2色で、セット内のパーツはすべて同じ色でお届けします。",
-          "色で迷ったときはライトグレーが扱いやすい色です。やや青みのあるグレーで鉢まわりが明るく見え、葉の緑と伸びてきた気根の色が素直に出ます。やわらかくまとめたいならホワイト（少し黄みのオフホワイト）を選んでください。",
+          "六角形は PLANTS POLE シリーズと同じ大きさなので、ほかの支柱と並べて飾っても統一感が出ます。カラーはブラック／ライトグレー／ホワイトの3色で、セット内のパーツはすべて同じ色でお届けします。",
+          "色で迷ったときはライトグレーが扱いやすい色です。やや青みのあるグレーで鉢まわりが明るく見え、葉の緑と伸びてきた気根の色が素直に出ます。はっきり引き締めたいならブラック、やわらかくまとめたいならホワイト（少し黄みのオフホワイト）を選んでください。",
         ],
       },
       {
@@ -1080,8 +1082,8 @@ export const PRODUCTS: Product[] = [
   {
     // 2026-12-02 BASE 159046672。
     // 2026-12-13 増澤さん訂正: 価格を660円から330円（税込）へ改定。
-    // 2026-12-03: 1枚目・メイン・OGは黒の立ち（01）。写真欄は 01、白の立ち（03）、黒白を寝かせた写真（02）の順。
-    // ライトブルーの実写は今の3連なのでその後ろ。黒・白の線画は実写で置き換えて外した。
+    // 2026-12-13: 1枚目・メイン・OGと色ボタンは白背景で向き・足元を揃えた4色。写真欄の先頭4枚もそれ。
+    // 黒白を寝かせた写真は色写真ではないので、4色の後ろに残す。
     slug: "pole3pla",
     kind: "pla",
     category: "pole",
@@ -1089,15 +1091,16 @@ export const PRODUCTS: Product[] = [
     fullName: 'PLANTS POLE "3つの六角形" 22cm 樹脂版',
     shortTitle: 'PLANTS POLE "3つの六角形" 22cm 樹脂版 {price}｜PETG・4色',
     price: 330,
-    image: "/products/product-pole3pla-base.webp",
-    ogImage: "/products/product-pole3pla-base.webp",
+    image: "/products/product-pole3pla-black-wb1213.webp",
+    ogImage: "/products/product-pole3pla-black-wb1213.webp",
     ogWidth: 1200,
     ogHeight: 1200,
     gallery: [
-      { src: "/products/product-pole3pla-base.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ブラック）' },
-      { src: "/products/product-pole3pla-white-03.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ホワイト）' },
+      { src: "/products/product-pole3pla-black-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ブラック）' },
+      { src: "/products/product-pole3pla-white-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ホワイト）' },
+      { src: "/products/product-pole3pla-lightgray-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトグレー）' },
+      { src: "/products/product-pole3pla-lightblue-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトブルー）' },
       { src: "/products/product-pole3pla-lay.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版のブラックとホワイト' },
-      { src: "/products/product-pole3pla-lightblue.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトブルー）' },
     ],
     baseUrl: `${SHOP}/items/159046672`,
     summary:
@@ -1168,7 +1171,8 @@ export const PRODUCTS: Product[] = [
     // 2026-12-02 BASE 159046887。高さ約19.5cm。
     // 2026-12-13 増澤さん指示: 価格を550円から440円（税込）へ改定。
     // 2026-12-13 増澤さん訂正: 税込220円へ改定（3つの六角形は税込330円）。
-    // 2026-12-03: メインとOGは白の2連の立ち写真（04）。ライトブルー枠も同じ04（3連の仮写真を出さない）。
+    // 2026-12-13: 1枚目・メイン・OGは白背景の黒。色ボタンは同じ向き・足元の白・ライトグレー・ライトブルー。
+    // ライトブルーに入っていた3連の写真（photo5）は、2連の写真に替えて外した。
     slug: "pole2pla",
     kind: "pla",
     category: "pole",
@@ -1176,8 +1180,8 @@ export const PRODUCTS: Product[] = [
     fullName: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版',
     shortTitle: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版 {price}｜PETG・4色',
     price: 220,
-    image: "/products/product-pole2pla-base.webp",
-    ogImage: "/products/product-pole2pla-base.webp",
+    image: "/products/product-pole2pla-black-wb1213.webp",
+    ogImage: "/products/product-pole2pla-black-wb1213.webp",
     ogWidth: 1200,
     ogHeight: 1200,
     baseUrl: `${SHOP}/items/159046887`,

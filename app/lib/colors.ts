@@ -18,28 +18,36 @@ export const FOUR_COLORS = new Set<string>(["pole3pla", "pole2pla", "hexpot"]);
 // 2026-09-27 増澤さん指示: 全商品でオレンジ/ライトグレーにも切り替える（アイアン・花瓶もCodexで色替え画像を用意）
 export const hasColor = (_slug: string, _color: ColorKey) => true;
 // 2026-12-03: 同じファイル名のまま中身を差し替えると /_next/image が古い絵を出す。
-// 3連の色ボタンは cs1203 の実写4枚。2連のライトブルーは別写真。
+// 2026-12-13: 樹脂版2連・3連の色ボタンは白背景（#FFFFFF）で向きと足元の高さを揃えた wb1213。
+// 2連のライトブルーは、それまで3連の写真（photo5）だったのを2連の写真に替えた。
 const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
   pole3pla: {
-    black: "/products/product-pole3pla-black-cs1203.webp",
-    white: "/products/product-pole3pla-white-cs1203.webp",
-    lightgray: "/products/product-pole3pla-lightgray-cs1203.webp",
-    lightblue: "/products/product-pole3pla-lightblue-cs1203.webp",
+    black: "/products/product-pole3pla-black-wb1213.webp",
+    white: "/products/product-pole3pla-white-wb1213.webp",
+    lightgray: "/products/product-pole3pla-lightgray-wb1213.webp",
+    lightblue: "/products/product-pole3pla-lightblue-wb1213.webp",
   },
   pole2pla: {
-    white: "/products/product-pole2pla-white-04.webp",
-    lightgray: "/products/product-pole2pla-lightgray-c9.webp",
-    lightblue: "/products/product-pole2pla-lightblue-photo5.webp",
+    black: "/products/product-pole2pla-black-wb1213.webp",
+    white: "/products/product-pole2pla-white-wb1213.webp",
+    lightgray: "/products/product-pole2pla-lightgray-wb1213.webp",
+    lightblue: "/products/product-pole2pla-lightblue-wb1213.webp",
   },
 };
 export const productImage = (slug: string, color: ColorKey) =>
   COLOR_IMAGE[slug]?.[color] ?? `/products/product-${slug}-${hasColor(slug, color) ? color : "black"}.webp`;
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 最初に見せる写真は BASE の1枚目（product-<slug>-base.webp）。
 // 色のボタンを押したときだけ、その色の写真に切り替える（color が null の間は BASE の写真）
-// 2026-12-05 増澤さん「1枚目とOGはすでにある白の写真に」: 上り棒セットだけ、色未選択時も白写真を出す。
-// 既存の product-noboribo-white.webp を参照するだけで、ファイルは上書きしない。
-const BASE_IMAGE: Partial<Record<string, string>> = {
-  noboribo: "/products/product-noboribo-white.webp",
+// 2026-12-13 上り棒セットの1枚目を販売停止前の base.webp（黒）に戻した。白写真への差し替えは 2026-12-05 の販売停止に伴うもの。
+// 2026-12-13: アイアン4型の1枚目と、樹脂版2連・3連の1枚目（黒）を白背景の BASE 写真に差し替え。
+// 同じファイル名のまま中身を替えると /_next/image が古い絵を出すため、ファイル名を分けた。
+const BASE_IMAGE: Record<string, string> = {
+  hex5: "/products/product-hex5-base-wb1213.webp",
+  hex3: "/products/product-hex3-base-wb1213.webp",
+  hex2: "/products/product-hex2-base-wb1213.webp",
+  uneune: "/products/product-uneune-base-wb1213.webp",
+  pole2pla: "/products/product-pole2pla-black-wb1213.webp",
+  pole3pla: "/products/product-pole3pla-black-wb1213.webp",
 };
 export const baseImage = (slug: string) => BASE_IMAGE[slug] ?? `/products/product-${slug}-base.webp`;
 export const shownImage = (slug: string, color: ColorKey | null) => (color ? productImage(slug, color) : baseImage(slug));
@@ -55,8 +63,8 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   scoop: ["black", "lightgray"],
   // 2026-11-22 オレンジ終了。ソイルスティックは ブラック／ライトグレー の2色（白なし）
   soilstick: ["black", "lightgray"],
-  // 2026-12-05 増澤さん「登り棒の黒の販売を停止して欲しい」。ライトグレー／ホワイトの2色（黒は販売停止）
-  noboribo: ["lightgray", "white"],
+  // 2026-11-22 オレンジ終了。2026-12-05 にブラックを止め、2026-12-13 増澤さん「登り棒はブラック再販して」で3色に戻した。
+  noboribo: ["black", "lightgray", "white"],
   // 2026-11-22 オレンジ終了。六角形ハンギング鉢はブラック／ライトグレー／ホワイトの3色
   hexhanging: ["black", "lightgray", "white"],
   // 2026-10-16 2本セット（BASE 162185287）はブラック／ホワイトを選べるが、2本そろいの色違い写真が無い
@@ -97,14 +105,8 @@ export const hasColorPhoto = (slug: string, color: ColorKey | null): color is Co
 /** そのページにライトブルーの商品があるときだけ4色目のボタンを出す */
 export const listingColors = (slugs: string[]) =>
   slugs.some((s) => soldColors(s).includes("lightblue")) ? COLOR_DEFS : COLORS;
-const colorFromImagePath = (path: string): ColorKey | null => {
-  const m = path.match(/-(black|white|lightgray|lightblue)\.(?:webp|jpg|jpeg|png)$/);
-  return m ? (m[1] as ColorKey) : null;
-};
 export const shownProductAlt = (slug: string, name: string, color: ColorKey | null) => {
-  if (slug === "pole2pla" && color === "lightblue") return `${name}（同じシリーズのライトブルー。写真は六角形3つ）`;
-  // 色未選択でも、1枚目が色名つきファイル（上り棒セットの白など）なら alt に色を付ける
-  const label = shownColorLabel(slug, color ?? colorFromImagePath(baseImage(slug)));
+  const label = shownColorLabel(slug, color);
   return label ? `${name}（${label}）` : name;
 };
 /** 一覧系の表示画像。その配色の写真が無い色のときは BASE の1枚目に戻す */
