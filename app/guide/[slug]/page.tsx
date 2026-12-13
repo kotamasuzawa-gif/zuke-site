@@ -5,6 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
+import GuideLeadOffers from "@/app/components/GuideLeadOffers";
 import { GUIDES, GUIDE_PUBLISHED, guideBySlug, type GuideImage } from "@/app/lib/guides";
 import { CATEGORIES, productBySlug, isPublicProduct, yen, withUtm } from "@/app/lib/products";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
@@ -68,6 +69,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     if (g.trackFrom) q.set("from", g.trackFrom);
     return `/go/base/${itemId}?${q.toString()}`;
   };
+  // 2026-12-13: 導入文の直後の購入カード。公開中だけ。価格は products.ts。
+  // 1件目 guide_lead、2件目 guide_lead2（既存の節CTA guide_secN と分けて数える）。
+  const leadOfferItems = (g.leadOffers ?? [])
+    .map((slug) => listed(slug))
+    .filter((p): p is NonNullable<typeof p> => !!p)
+    .map((p, i) => ({
+      product: p,
+      baseHref: baseLink(p.baseUrl, i === 0 ? "guide_lead" : `guide_lead${i + 1}`),
+      soldOutHref: p.soldOutAlt?.href ?? `/products/${p.slug}`,
+    }));
   // 2026-10-15 SEO(#9782 EC店長): 本文中のCTAが全部 utm_content=guide_inline で、1記事に5〜6本あっても
   // BASECLICK ログからは「何節目のCTAが押されたか」を分けられなかった。節ごとに guide_sec1, guide_sec2…
   // を振って、11/12 の「sec1 のCTAがクリックの何%を取ったか」を数えられるようにする。
@@ -256,6 +267,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <article>
           <h1 className="text-2xl md:text-[28px] font-bold leading-relaxed">{g.title}</h1>
           <p className="mt-6 text-[15px] leading-loose text-gray-700">{g.lead}</p>
+          <GuideLeadOffers items={leadOfferItems} />
           {g.hero && figures([g.hero], true)}
           {/* 2026-10-27 SEO(朝会 #14072): 冒頭の購入リンク。hero の実写に写っている商品を指す記事だけ。
               第一CTA(guide_sec1)は節の末尾にあり、本番実測で記事先頭から約4.4KB下＝モバイルで2画面以上先だった */}
