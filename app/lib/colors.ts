@@ -18,18 +18,20 @@ export const FOUR_COLORS = new Set<string>(["pole3pla", "pole2pla", "hexpot"]);
 // 2026-09-27 増澤さん指示: 全商品でオレンジ/ライトグレーにも切り替える（アイアン・花瓶もCodexで色替え画像を用意）
 export const hasColor = (_slug: string, _color: ColorKey) => true;
 // 2026-12-03: 同じファイル名のまま中身を差し替えると /_next/image が古い絵を出す。
-// 3連の色ボタンは cs1203 の実写4枚。2連のライトブルーは別写真。
+// 2026-12-13: 樹脂版2連・3連の色ボタンは白背景（#FFFFFF）で向きと足元の高さを揃えた wb1213。
+// 2連のライトブルーは、それまで3連の写真（photo5）だったのを2連の写真に替えた。
 const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
   pole3pla: {
-    black: "/products/product-pole3pla-black-cs1203.webp",
-    white: "/products/product-pole3pla-white-cs1203.webp",
-    lightgray: "/products/product-pole3pla-lightgray-cs1203.webp",
-    lightblue: "/products/product-pole3pla-lightblue-cs1203.webp",
+    black: "/products/product-pole3pla-black-wb1213.webp",
+    white: "/products/product-pole3pla-white-wb1213.webp",
+    lightgray: "/products/product-pole3pla-lightgray-wb1213.webp",
+    lightblue: "/products/product-pole3pla-lightblue-wb1213.webp",
   },
   pole2pla: {
-    white: "/products/product-pole2pla-white-04.webp",
-    lightgray: "/products/product-pole2pla-lightgray-c9.webp",
-    lightblue: "/products/product-pole2pla-lightblue-photo5.webp",
+    black: "/products/product-pole2pla-black-wb1213.webp",
+    white: "/products/product-pole2pla-white-wb1213.webp",
+    lightgray: "/products/product-pole2pla-lightgray-wb1213.webp",
+    lightblue: "/products/product-pole2pla-lightblue-wb1213.webp",
   },
 };
 export const productImage = (slug: string, color: ColorKey) =>
@@ -37,7 +39,17 @@ export const productImage = (slug: string, color: ColorKey) =>
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 最初に見せる写真は BASE の1枚目（product-<slug>-base.webp）。
 // 色のボタンを押したときだけ、その色の写真に切り替える（color が null の間は BASE の写真）
 // 2026-12-13 上り棒セットの1枚目を販売停止前の base.webp（黒）に戻した。白写真への差し替えは 2026-12-05 の販売停止に伴うもの。
-export const baseImage = (slug: string) => `/products/product-${slug}-base.webp`;
+// 2026-12-13: アイアン4型の1枚目と、樹脂版2連・3連の1枚目（黒）を白背景の BASE 写真に差し替え。
+// 同じファイル名のまま中身を替えると /_next/image が古い絵を出すため、ファイル名を分けた。
+const BASE_IMAGE: Record<string, string> = {
+  hex5: "/products/product-hex5-base-wb1213.webp",
+  hex3: "/products/product-hex3-base-wb1213.webp",
+  hex2: "/products/product-hex2-base-wb1213.webp",
+  uneune: "/products/product-uneune-base-wb1213.webp",
+  pole2pla: "/products/product-pole2pla-black-wb1213.webp",
+  pole3pla: "/products/product-pole3pla-black-wb1213.webp",
+};
+export const baseImage = (slug: string) => BASE_IMAGE[slug] ?? `/products/product-${slug}-base.webp`;
 export const shownImage = (slug: string, color: ColorKey | null) => (color ? productImage(slug, color) : baseImage(slug));
 export const colorLabel = (color: ColorKey | null) => COLOR_DEFS.find((c) => c.key === color)?.label ?? "";
 // 2026-09-29 商品詳細ページの色切替。購入ページなので BASE で実際に選べるバリエーションだけ出す
@@ -94,7 +106,6 @@ export const hasColorPhoto = (slug: string, color: ColorKey | null): color is Co
 export const listingColors = (slugs: string[]) =>
   slugs.some((s) => soldColors(s).includes("lightblue")) ? COLOR_DEFS : COLORS;
 export const shownProductAlt = (slug: string, name: string, color: ColorKey | null) => {
-  if (slug === "pole2pla" && color === "lightblue") return `${name}（同じシリーズのライトブルー。写真は六角形3つ）`;
   const label = shownColorLabel(slug, color);
   return label ? `${name}（${label}）` : name;
 };
