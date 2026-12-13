@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_JP } from "next/font/google";
 import Script from "next/script";
-import { clickToBaseListener } from "./lib/clickToBase";
+import BaseClickTracker from "./components/BaseClickTracker";
+import { gaMeasurementId } from "./lib/ga";
 import "./globals.css";
 
 // 2026-10-31 SEO: GA4 と Search Console 所有確認。値は Vercel の環境変数で設定（コードに書かない）
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// 2026-12-13: 測定IDは NEXT_PUBLIC_GA_MEASUREMENT_ID。未設定・空・G- 以外はタグを出さない。
+const GA_MEASUREMENT_ID = gaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
 const SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION;
 
 // 2026-09-29 SEO R4: Geist / Geist_Mono は表示中のページで使っておらず（旧コンポーネントのみ）、
@@ -62,12 +64,13 @@ export default function RootLayout({
     <html lang="ja" className={`${inter.variable} ${notoSansJP.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {children}
-        {GA_ID && (
+        <BaseClickTracker />
+        {GA_MEASUREMENT_ID && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
             <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');\n${clickToBaseListener}`}
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
             </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
           </>
         )}
       </body>
