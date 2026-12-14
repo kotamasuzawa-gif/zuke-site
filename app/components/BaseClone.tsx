@@ -217,7 +217,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
           <p className="text-[11px] tracking-[0.2em] text-gray-500">FOR SHOPS</p>
           <h2 id="wholesale-heading" className="mt-3 text-[15px] font-bold tracking-[0.1em]">販売店さまへ｜卸売のご案内</h2>
           <p className="mt-5 text-[13px] leading-loose text-gray-600">
-            {"園芸店・植物店・インテリアショップ・雑貨店さま向けに、PLANTS POLE の卸売を行っています。1商品10本から。お取引条件は、お取引要綱としてメールでお送りします。"}
+            {"園芸店・植物店・インテリアショップ・雑貨店さま向けに、PLANTS POLE の卸売を行っています。鉄製品、上り棒セット、六角形ハンギング鉢、ソイルスティック、ミニ土入れスコップは1商品10本から。樹脂の支柱「2つの六角形」「3つの六角形」は1回のご注文で合計30本から（種類・色の組み合わせ自由）。お取引条件は、お取引要綱としてメールでお送りします。"}
           </p>
           <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
             <Link
