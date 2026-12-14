@@ -212,8 +212,7 @@ export type Product = {
   altPicks?: { lead: string; items: { slug: string; note: string }[] };
   /**
    * 商品ページの「写真」欄に並べる写真（BASE と同じ順）。2026-11-19 HEX POT BOLD 追加時に新設。
-   * 色の名前が COLORS（ブラック／ホワイト／ライトグレー）に無い商品（ホワイトマーブル）は
-   * 色ボタンで写真を切り替えられないので、BASE の写真を順に並べて見せる。JSON-LD の image にも使う。
+   * 色ボタンで切り替える1枚とは別に、角度違いも残す。JSON-LD の image にも使う。
    */
   gallery?: { src: string; alt: string; imageColor?: boolean }[];
   /**
