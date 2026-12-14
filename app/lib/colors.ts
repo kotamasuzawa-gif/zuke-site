@@ -116,8 +116,8 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   // 2026-12-14: 植欲ポットと同じ6色のボタンを足す。M の写真が色ボタン、S は商品の colorSizes。
   "hexpot-bold": PLA_SIX.map((c) => c.key),
   "hexpot-lean": PLA_SIX.map((c) => c.key),
-  // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色（PETG）
-  // 2026-12-14: 同じ6色を PLA として追加。既存4色の写真と素材表記は残す。
+  // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色（ライトブルーは半透明）
+  // 2026-12-14: 同じ6色を追加。既存4色の写真はそのまま。素材名はサイトに出さない。
   pole3pla: ["black", "white", "lightgray", "lightblue", ...PLA_SIX.map((c) => c.key)],
   pole2pla: ["black", "white", "lightgray", "lightblue", ...PLA_SIX.map((c) => c.key)],
 };

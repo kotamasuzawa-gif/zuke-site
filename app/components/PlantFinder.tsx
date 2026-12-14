@@ -46,9 +46,9 @@ const PLA_SIZE: Step = {
   q: "鉢と植物の大きさは？",
   options: [
     ...(POLE2PLA_PUBLISHED
-      ? [{ id: "s", label: "小鉢", sub: "高さ約19.5cm", result: { slugs: ["pole2pla"], collection: "pla", collectionLabel: "PLA樹脂製品" } }]
+      ? [{ id: "s", label: "小鉢", sub: "高さ約19.5cm", result: { slugs: ["pole2pla"], collection: "pla", collectionLabel: "樹脂製品" } }]
       : []),
-    { id: "m", label: "中くらいの鉢", sub: "高さ約22cm", result: { slugs: ["pole3pla"], collection: "pla", collectionLabel: "PLA樹脂製品" } },
+    { id: "m", label: "中くらいの鉢", sub: "高さ約22cm", result: { slugs: ["pole3pla"], collection: "pla", collectionLabel: "樹脂製品" } },
   ],
 };
 
@@ -87,7 +87,7 @@ const TREE: Step = {
       result: {
         slugs: POLE2PLA_PUBLISHED ? ["pole3pla", "pole2pla"] : ["pole3pla"],
         collection: "pla",
-        collectionLabel: "PLA樹脂製品",
+        collectionLabel: "樹脂製品",
         note: POLE2PLA_PUBLISHED
           ? "高さが足りないときは、はじめから2連（約19.5cm）か3連（約22cm）の樹脂版を選んでください。"
           : "高さが足りないときは、はじめから3連（約22cm・4色）の樹脂版を選んでください。",

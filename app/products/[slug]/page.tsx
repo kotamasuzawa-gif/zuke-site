@@ -126,7 +126,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       url: `${SITE}/products/${p.slug}`,
       material: p.material,
       color: p.colorNames?.length ? p.colorNames.join(" / ") : sold.length ? sold.map(colorLabel).join(" / ") : undefined,
-      category: p.kind === "iron" ? "園芸支柱（アイアン）" : p.material.startsWith("PETG") ? "3Dプリント園芸用品（PETG）" : "3Dプリント園芸用品（PLA樹脂）",
+      category: p.kind === "iron" ? "園芸支柱（アイアン）" : "3Dプリント園芸用品（樹脂）",
       brand: { "@type": "Brand", name: "ZUKE" },
       // 2026-11-20: サイズが複数ある商品は、サイズごとの Offer（M の価格・URLは変えない）
       offers: p.sizes?.length
