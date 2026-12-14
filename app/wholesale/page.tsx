@@ -3,6 +3,9 @@ import Link from "next/link";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import { PRODUCTS, publicProducts, yen } from "@/app/lib/products";
+import { PLA_SIX } from "@/app/lib/colors";
+
+const PLA_SIX_DOT = PLA_SIX.map((c) => c.label).join("・");
 
 // 卸売はアイアン支柱のみ（樹脂製は BASE 専売・2026-10-01 方針）
 // 2026-10-16: BtoC向けのまとめ買いセット（isSet）は、1商品1ロット（10本）単位の卸売ラインナップに混ぜない
@@ -194,7 +197,7 @@ export default function WholesalePage() {
               ))}
             </ul>
             <p className="mt-4 text-[13px] leading-loose text-gray-500">
-              3Dプリントの樹脂製品の卸でのお取り扱いは、商品によって色が異なります。樹脂の支柱「2つの六角形」「3つの六角形」はブラック・ホワイト・ライトグレー・ライトブルーの4色、上り棒セットはブラック・ホワイト・ライトグレーの3色、六角形ハンギング鉢はブラック・ライトグレー・ホワイトの3色、ソイルスティックとミニ土入れスコップはブラック・ライトグレーの2色です。ご注文のタイミングによって在庫を切らしている場合があり、その際はお届けまでの日数をご案内します。
+              3Dプリントの樹脂製品の卸でのお取り扱いは、商品によって色が異なります。樹脂の支柱「2つの六角形」「3つの六角形」は、ブラック・ホワイト・ライトグレー・ライトブルーの4色に、{PLA_SIX_DOT}の6色を加えた色です。上り棒セットはブラック・ホワイト・ライトグレーの3色に、この6色を加えた色です。六角形ハンギング鉢はブラック・ライトグレー・ホワイトの3色に、この6色を加えた色です。ソイルスティックとミニ土入れスコップはブラック・ライトグレーの2色に、この6色を加えた色です。ご注文のタイミングによって在庫を切らしている場合があり、その際はお届けまでの日数をご案内します。
             </p>
           </div>
           <p className="mt-6 text-[14px]">

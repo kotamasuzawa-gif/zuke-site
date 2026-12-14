@@ -7,7 +7,7 @@ import CollectionNav from "@/app/components/CollectionNav";
 import ProductColorGrid from "@/app/components/ProductColorGrid";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
-// 2026-09-29 SEO R4: 「全4型・素材はアイアンのみ・¥770から」の旧文言が、実際の13商品（PLA樹脂の支柱・鉢・パーツ・花瓶）と
+// 2026-09-29 SEO R4: 「全4型・素材はアイアンのみ・¥770から」の旧文言が、実際の13商品（樹脂の支柱・鉢・パーツ・花瓶）と
 // 矛盾していたため修正。title も支柱カテゴリページと取り合わないよう、鉢・花瓶を含む全商品一覧として付け直した。
 export const metadata: Metadata = {
   title: "PLANTS POLE 全商品一覧｜園芸支柱・六角鉢",
@@ -65,13 +65,13 @@ export default function ProductsPage() {
         </h1>
         <p className="mt-4 text-[15px] leading-loose text-gray-700 max-w-2xl">
           ZUKE の PLANTS POLE は、&ldquo;魅せる&rdquo;園芸支柱です。植物を支えるという実用性に、六角形のデザインを加えました。
-          アイアン支柱はアイアンスチール製で、高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。ほかに、PETGを3Dプリントした樹脂版の支柱、PLA樹脂の六角鉢と受け皿を展開しています。
+          アイアン支柱はアイアンスチール製で、高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。ほかに、樹脂を3Dプリントした支柱と、六角鉢・受け皿を展開しています。
           モンステラ・ポトス・ホヤ・亀甲竜など蔓性の観葉植物を、インテリアグリーンとして美しく仕立てられます。
         </p>
 
         <div className="mt-10"><CollectionNav /></div>
 
-        {/* 2026-09-26 増澤さん指示: 全商品一覧も見出しでカテゴリ分け（支柱はアイアン→PLAの順）。色切替は一覧の直上に1つ */}
+        {/* 2026-09-26 増澤さん指示: 全商品一覧も見出しでカテゴリ分け（支柱はアイアン→樹脂の順）。色切替は一覧の直上に1つ */}
         <div className="mt-14">
           <ProductColorGrid
             groups={CATEGORIES.map((c) => ({
@@ -80,7 +80,7 @@ export default function ProductsPage() {
               moreHref: `/collections/${c.key}`,
               items: publicProducts().filter((p) => p.category === c.key)
                 .sort((x, y) => (x.kind === y.kind ? 0 : x.kind === "iron" ? -1 : 1))
-                .map((p) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.kind === "iron" ? "アイアン" : p.material.startsWith("PETG") ? "PETG" : "PLA樹脂", isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` })),
+                .map((p) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.kind === "iron" ? "アイアン" : "樹脂", isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` })),
             })).filter((g) => g.items.length > 0)}
           />
         </div>

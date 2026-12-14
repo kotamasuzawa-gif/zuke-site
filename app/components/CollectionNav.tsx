@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { MATERIALS, CATEGORIES } from "@/app/lib/products";
 
-// 2026-09-26 増澤さん指示: まず「アイアンで探す／PLA樹脂で探す」、次に支柱・鉢・拡張・道具のカテゴリで探せる導線
+// 2026-09-26 増澤さん指示: まず「アイアンで探す／樹脂で探す」、次に支柱・鉢・拡張・道具のカテゴリで探せる導線
 export default function CollectionNav({ current, compact = false }: { current?: string; compact?: boolean }) {
   return (
     <div>
@@ -14,7 +14,7 @@ export default function CollectionNav({ current, compact = false }: { current?: 
               <Image src={`/find/bg-${m.key}.jpg`} alt="" fill className="object-cover group-hover:scale-[1.04] transition-transform duration-500" sizes="50vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/10" />
               <div className="absolute inset-x-0 bottom-0 p-3 md:p-5 text-white">
-                <p className="text-[10px] md:text-[11px] tracking-[0.2em] opacity-80">{m.key === "iron" ? "IRON" : "PLA / 3D PRINT"}</p>
+                <p className="text-[10px] md:text-[11px] tracking-[0.2em] opacity-80">{m.key === "iron" ? "IRON" : "樹脂 / 3D PRINT"}</p>
                 <p className="mt-1 text-[14px] md:text-lg font-bold whitespace-nowrap">{m.label}で探す</p>
                 <p className="mt-2 text-[13px] leading-relaxed opacity-90 hidden md:block">{m.lead}</p>
               </div>
@@ -38,7 +38,7 @@ export default function CollectionNav({ current, compact = false }: { current?: 
           ))}
         </nav>
       ) : (
-        /* 2026-09-27 増澤さん指示: カテゴリも背景イメージ付きボタンに（アイアン/PLAのチップは重複するので無し） */
+        /* 2026-09-27 増澤さん指示: カテゴリも背景イメージ付きボタンに（素材チップは重複するので無し） */
         <nav aria-label="カテゴリ" className="mt-3 md:mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
           {CATEGORIES.map((c) => (
             <Link key={c.key} href={`/collections/${c.key}`} className="group relative block aspect-[16/10] md:aspect-[4/3] overflow-hidden rounded-sm">
