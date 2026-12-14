@@ -7,32 +7,23 @@ import ShokuyokuAppBanner from "./ShokuyokuAppBanner";
 import { PRODUCTS, publicProducts, HOME_FEATURED_SLUGS, yen, withUtm } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import Link from "next/link";
-import HomeSlider from "@/app/components/HomeSlider";
 import PlantFinder from "@/app/components/PlantFinder";
-import { type ColorKey, shownImageFor, listingColors, shownProductAlt, colorLabel } from "@/app/lib/colors";
+import { shownImageFor, shownProductAlt } from "@/app/lib/colors";
 import { useState, useEffect } from "react";
 import { CATEGORY_VIDEOS } from "@/app/lib/videos";
 import { WHOLESALE_MAILTO } from "@/app/lib/contact";
 
 const SHOP = "https://shop.zukeplants.com";
 
-// 2026-08-22 増澤さん要望: ホームでブラック/ホワイトを切り替え。商品画像とライフスタイル写真が連動する。
-// BASE 本店も各商品ページ内でブラック/ホワイトの2種展開のため、リンク先URLは色に関わらず同じ。
-
 // 2026-09-26 増澤さん指示「LPとBASEの商品を紐づける／並び順もBASEを正に」: products.ts（BASE順・baseUrl）から生成
 // 2026-10-14 増澤さん「人気なものは上に・数も絞る」: ホームは HOME_FEATURED_SLUGS の8点のみ（全商品は /products へ）
 const products = HOME_FEATURED_SLUGS.map((s) => PRODUCTS.find((p) => p.slug === s)!).filter(Boolean).map((p) => ({ name: p.fullName, price: yen(p.price), slug: p.slug, isNew: p.isNew, url: withUtm(p.baseUrl) }));
-
-// 2026-09-27: 色判定は app/lib/colors.ts に共通化（全商品4色切替）
-const lifestyleImage = (color: ColorKey | null) => `/lifestyle-hex-${color === "white" ? "white" : "black"}.jpg`;
-
 
 export default function BaseClone({ showLifestyle = false }: { showLifestyle?: boolean }) {
   const [open, setOpen] = useState(false);
   // 2026-10-18 増澤さん「トップの動画は各カテゴリの動画をランダムに」: 初回描画は鉢の動画（SSRと一致させる）→ 表示後にランダムで差し替え
   const [hero, setHero] = useState(CATEGORY_VIDEOS.pot);
   useEffect(() => { const v = Object.values(CATEGORY_VIDEOS); setHero(v[Math.floor(Math.random() * v.length)]); }, []);
-  const [color, setColor] = useState<ColorKey | null>(null);
 
   return (
     <div className="min-h-screen w-full min-w-0 bg-white text-[#222] flex flex-col">
@@ -71,7 +62,6 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
         </nav>
       </header>
 
-      {/* min-w-0: 横スライダーの中身でページ全体が横にはみ出さない */}
       <main className="flex-1 min-w-0">
         {/* 組み立て動画（2026-09-24 増澤さん要望: 横動画をヘッダー下に）。自動再生・無音・ループ */}
         <section aria-label="PLANTS POLE の組み立てムービー" className="w-full bg-white">
@@ -84,50 +74,23 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
             aria-label={hero.label}
           />
         </section>
-        {/* 2026-11-22 増澤さん（11:05 JST）: 動画の直下。診断は2026-12-02から商品一覧の下 */}
-        <HomeSlider />
         {/* 六角ロゴ。SEO: ページに h1 が1つも無かったため、見た目を変えずにロゴを h1 にした */}
         {/* 2026-09-24 増澤さん指示: ロゴ画像はホームから外し、動画冒頭に移動。h1 は SEO のため sr-only で維持 */}
-        {/* 2026-11-22: 動画と診断のあいだの余白は HomeSlider が持つ。h1 自体は画面に出さない */}
         <h1 className="sr-only">
           ZUKE｜インテリアに馴染む園芸支柱 PLANTS POLE — 観葉植物・インテリアグリーンを魅せる支柱
         </h1>
 
-        {/* カラースイッチ（2026-08-22 増澤さん要望） */}
-        <div className="flex flex-col items-center gap-3 pb-10">
-          <div role="radiogroup" aria-label="カラーを選ぶ" className="flex items-center gap-3">
-            {listingColors(products.map((p) => p.slug)).map((c) => (
-              <button
-                key={c.key}
-                type="button"
-                role="radio"
-                aria-checked={color === c.key}
-                aria-label={c.label}
-                onClick={() => setColor(c.key)}
-                className={`w-7 h-7 rounded-full border transition-all ${
-                  color === c.key
-                    ? "border-[#222] ring-1 ring-[#222] ring-offset-2"
-                    : "border-gray-300 hover:border-gray-400"
-                }`}
-                style={{ backgroundColor: c.swatch }}
-              />
-            ))}
-          </div>
-          <p className="text-[11px] tracking-[0.15em] text-gray-500">
-            {colorLabel(color)}
-          </p>
-        </div>
-
-        {/* 商品グリッド */}
-        <section aria-label="商品一覧" className="px-4 md:px-8 max-w-5xl mx-auto pb-20">
+        {/* 商品グリッド。2026-12-14: 動画直下の横送りスライダーと、その下の色の丸を外した。
+            商品写真は色を選ぶ前の1枚目。動画とのあいだは、詰めすぎない程度の余白だけ残す */}
+        <section aria-label="商品一覧" className="px-4 md:px-8 max-w-5xl mx-auto pt-10 pb-20 md:pt-14">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
             {products.map((p) => (
               <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="block group">
                 <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
                   {/* 2026-10-10 EC店長#7597: その商品に扱いの無い色はBASEの1枚目＋色名なしのalt（colors.ts の soldColors 準拠） */}
                   <Image
-                    src={shownImageFor(p.slug, color)}
-                    alt={shownProductAlt(p.slug, p.name, color)}
+                    src={shownImageFor(p.slug, null)}
+                    alt={shownProductAlt(p.slug, p.name, null)}
                     fill
                     className="object-contain group-hover:opacity-90 transition-opacity"
                     sizes="(max-width: 1024px) 50vw, 25vw"
@@ -159,14 +122,15 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
       <section className="px-6 pb-16 max-w-5xl mx-auto text-center">
         <h2 className="text-[15px] font-bold tracking-[0.1em]">&ldquo;魅せる&rdquo;園芸支柱 PLANTS POLE</h2>
 
-        {/* 2026-08-22 増澤さん指定のライフスタイル写真。カラースイッチと連動。
+        {/* 2026-08-22 増澤さん指定のライフスタイル写真。
             横型写真なので横コンテナで扱う（縦型を横コンテナに入れない: mistakes 2026-05-21）。
-            showLifestyle は page.tsx が public/ の実ファイル有無を見て渡す＝画像未配置なら表示しない */}
+            showLifestyle は page.tsx が public/ の実ファイル有無を見て渡す＝画像未配置なら表示しない。
+            2026-12-14: ホームの色切り替えを外したので、黒の写真のまま */}
         {showLifestyle && (
           <div className="mt-8 relative w-full max-w-lg mx-auto aspect-square overflow-hidden bg-[#f5f4f2]">
             <Image
-              src={lifestyleImage(color)}
-              alt={`コンクリート壁の棚に飾った PLANTS POLE（${colorLabel(color) || "ブラック"}）と蔓性の観葉植物。六角形の影が壁に映るインテリアグリーンの実例`}
+              src="/lifestyle-hex-black.jpg"
+              alt="コンクリート壁の棚に飾った PLANTS POLE（ブラック）と蔓性の観葉植物。六角形の影が壁に映るインテリアグリーンの実例"
               fill
               sizes="(max-width: 640px) 100vw, 512px"
               className="object-cover"
