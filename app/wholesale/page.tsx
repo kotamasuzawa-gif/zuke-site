@@ -7,7 +7,8 @@ import { PRODUCTS, publicProducts, yen } from "@/app/lib/products";
 // 卸売はアイアン支柱のみ（樹脂製は BASE 専売・2026-10-01 方針）
 // 2026-10-16: BtoC向けのまとめ買いセット（isSet）は、1商品1ロット（10本）単位の卸売ラインナップに混ぜない
 const WHOLESALE_PRODUCTS = PRODUCTS.filter((p) => p.kind === "iron" && !p.isSet);
-// 2026-10-18 増澤さん「3Dプリンタ商品を卸対象にして」: 樹脂製品も卸対象（卸はブラック・ライトグレーの2色のみ）
+// 2026-10-18 増澤さん「3Dプリンタ商品を卸対象にして」: 樹脂製品も卸対象。
+// 2026-12-02・12-13: 色は商品ごと。支柱「2つの六角形」「3つの六角形」は4色、上り棒セットは3色。ほかは商品データの販売色。
 // 2026-11-19: 卸の条件が決まっていない商品（notWholesale・HEX POT BOLD）は出さない
 const WHOLESALE_PLA = publicProducts().filter((p) => p.kind === "pla" && !p.notWholesale);
 import { WHOLESALE_EMAIL, WHOLESALE_MAILTO, WHOLESALE_MAIL_FIELDS } from "@/app/lib/contact";
@@ -187,7 +188,7 @@ export default function WholesalePage() {
               ))}
             </ul>
             <p className="mt-4 text-[13px] leading-loose text-gray-500">
-              3Dプリントの樹脂製品の卸でのお取り扱いはブラック・ライトグレーの2色です。ご注文のタイミングによって在庫を切らしている場合があり、その際はお届けまでの日数をご案内します。
+              3Dプリントの樹脂製品の卸でのお取り扱いは、商品によって色が異なります。樹脂の支柱「2つの六角形」「3つの六角形」はブラック・ホワイト・ライトグレー・ライトブルーの4色、上り棒セットはブラック・ホワイト・ライトグレーの3色、六角形ハンギング鉢はブラック・ライトグレー・ホワイトの3色、ソイルスティックとミニ土入れスコップはブラック・ライトグレーの2色です。ご注文のタイミングによって在庫を切らしている場合があり、その際はお届けまでの日数をご案内します。
             </p>
           </div>
           <p className="mt-6 text-[14px]">
