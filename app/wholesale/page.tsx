@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
-import { PRODUCTS, publicProducts, yen } from "@/app/lib/products";
+import { PRODUCTS, publicProducts, productBySlug, yen } from "@/app/lib/products";
 import { PLA_SIX } from "@/app/lib/colors";
 
 const PLA_SIX_DOT = PLA_SIX.map((c) => c.label).join("・");
@@ -12,8 +12,12 @@ const PLA_SIX_DOT = PLA_SIX.map((c) => c.label).join("・");
 const WHOLESALE_PRODUCTS = PRODUCTS.filter((p) => p.kind === "iron" && !p.isSet);
 // 2026-10-18 増澤さん「3Dプリンタ商品を卸対象にして」: 樹脂製品も卸対象。
 // 2026-12-02・12-13: 色は商品ごと。支柱「2つの六角形」「3つの六角形」は4色、上り棒セットは3色。ほかは商品データの販売色。
-// 2026-11-19: 卸の条件が決まっていない商品（notWholesale・HEX POT BOLD）は出さない
+// 2026-11-19: notWholesale の商品は出さない。2026-12-14 オーナー決定で HEX POT は卸対象（フラグを外した）。
 const WHOLESALE_PLA = publicProducts().filter((p) => p.kind === "pla" && !p.notWholesale);
+const hexpotColorLine = (slug: string, label: string) => {
+  const names = productBySlug(slug)?.colorNames ?? [];
+  return `${label}は${names.join("・")}`;
+};
 import { WHOLESALE_EMAIL, WHOLESALE_MAILTO, WHOLESALE_MAIL_FIELDS } from "@/app/lib/contact";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
@@ -22,8 +26,9 @@ import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 const TITLE = "卸売・仕入れのご案内";
 // 2026-12-14 増澤さん: 樹脂の支柱（「2つの六角形」「3つの六角形」）だけ合計30本。
 // 鉄製品と、上り棒セット・六角形ハンギング鉢・ソイルスティック・ミニ土入れスコップは1商品10本のまま。
+// HEX POT は最小ロットなし。納期はほかの樹脂製品と同じ受注後10営業日以内。
 const DESCRIPTION =
-  "園芸店・植物店・インテリアショップ・雑貨店さま向けに、六角形デザインの園芸支柱 PLANTS POLE と、3Dプリントの六角鉢・登り棒などの樹脂製品を卸売しています。鉄製品、上り棒セット、六角形ハンギング鉢、ソイルスティック、ミニ土入れスコップは1商品1ロット（10本）単位。樹脂の支柱「2つの六角形」「3つの六角形」は1回のご注文で合計30本から（種類・色の組み合わせ自由）。卸価格などの条件は、お取引要綱としてメールでお送りします。";
+  "園芸店・植物店・インテリアショップ・雑貨店さま向けに、六角形デザインの園芸支柱 PLANTS POLE と、3Dプリントの六角鉢・登り棒などの樹脂製品を卸売しています。鉄製品、上り棒セット、六角形ハンギング鉢、ソイルスティック、ミニ土入れスコップは1商品1ロット（10本）単位。樹脂の支柱「2つの六角形」「3つの六角形」は1回のご注文で合計30本から（種類・色の組み合わせ自由）。HEX POT BOLD・HEX POT LEAN に最小ロットはなく、納期は受注後10営業日以内です。卸価格などの条件は、お取引要綱としてメールでお送りします。";
 
 export const metadata: Metadata = {
   title: `${TITLE}｜園芸支柱 PLANTS POLE`,
@@ -65,10 +70,10 @@ const TERMS: { label: string; value: string }[] = [
   {
     label: "最小ロット",
     value:
-      "鉄製品、上り棒セット、六角形ハンギング鉢、ソイルスティック、ミニ土入れスコップは1商品につき1ロット（10本）単位。樹脂の支柱「2つの六角形」「3つの六角形」は1回のご注文で合計30本から（種類・色の組み合わせ自由）",
+      "鉄製品、上り棒セット、六角形ハンギング鉢、ソイルスティック、ミニ土入れスコップは1商品につき1ロット（10本）単位。樹脂の支柱「2つの六角形」「3つの六角形」は1回のご注文で合計30本から（種類・色の組み合わせ自由）。HEX POT BOLD・HEX POT LEAN に最小ロットはありません",
   },
   { label: "お支払い", value: "月末締め・翌月末までの請求書払い（銀行振込。振込手数料はお客様のご負担となります）" },
-  { label: "発送", value: "在庫がある場合は、ご注文後3営業日以内に発送します。初回のお取引は、ご入金確認後3営業日以内の発送です" },
+  { label: "発送", value: "在庫がある場合は、ご注文後3営業日以内に発送します。初回のお取引は、ご入金確認後3営業日以内の発送です。HEX POT BOLD・HEX POT LEAN は受注後10営業日以内に発送します（ほかの樹脂製品と同じです）" },
   { label: "送料", value: "ご注文の卸価格合計が22,000円（税込）以上の場合は送料当方負担（元払い）。22,000円未満の場合、送料はお客様のご負担です" },
   { label: "不良品・破損", value: "到着後7日以内にご連絡いただいた場合は交換いたします。お客様のご都合による返品はお受けしておりません" },
   { label: "価格", value: "価格は改定する場合があります" },
@@ -175,7 +180,16 @@ export default function WholesalePage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.image} alt={p.name} loading="lazy" className="aspect-square w-full bg-gray-50 object-cover" />
                     <span className="mt-2 block text-[13px] leading-snug">{p.name}</span>
-                    <span className="mt-1 block text-[13px] text-gray-600">{yen(p.price)}</span>
+                    <span className="mt-1 block text-[13px] text-gray-600">
+                      {p.sizes && p.sizes.length > 1
+                        ? p.sizes.map((s, i, sizes) => (
+                            <span key={s.label} className="whitespace-nowrap">
+                              {s.label} {yen(s.price)}
+                              {i < sizes.length - 1 ? "／" : ""}
+                            </span>
+                          ))
+                        : yen(p.price)}
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -191,13 +205,22 @@ export default function WholesalePage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.image} alt={p.name} loading="lazy" className="aspect-square w-full bg-gray-50 object-cover" />
                     <span className="mt-2 block text-[13px] leading-snug">{p.name}</span>
-                    <span className="mt-1 block text-[13px] text-gray-600">{yen(p.price)}</span>
+                    <span className="mt-1 block text-[13px] text-gray-600">
+                      {p.sizes && p.sizes.length > 1
+                        ? p.sizes.map((s, i, sizes) => (
+                            <span key={s.label} className="whitespace-nowrap">
+                              {s.label} {yen(s.price)}
+                              {i < sizes.length - 1 ? "／" : ""}
+                            </span>
+                          ))
+                        : yen(p.price)}
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
             <p className="mt-4 text-[13px] leading-loose text-gray-500">
-              3Dプリントの樹脂製品の卸でのお取り扱いは、商品によって色が異なります。樹脂の支柱「2つの六角形」「3つの六角形」は、ブラック・ホワイト・ライトグレー・ライトブルーの4色に、{PLA_SIX_DOT}の6色を加えた色です。上り棒セットはブラック・ホワイト・ライトグレーの3色に、この6色を加えた色です。六角形ハンギング鉢はブラック・ライトグレー・ホワイトの3色に、この6色を加えた色です。ソイルスティックとミニ土入れスコップはブラック・ライトグレーの2色に、この6色を加えた色です。ご注文のタイミングによって在庫を切らしている場合があり、その際はお届けまでの日数をご案内します。
+              3Dプリントの樹脂製品の卸でのお取り扱いは、商品によって色が異なります。樹脂の支柱「2つの六角形」「3つの六角形」は、ブラック・ホワイト・ライトグレー・ライトブルーの4色に、{PLA_SIX_DOT}の6色を加えた色です。上り棒セットはブラック・ホワイト・ライトグレーの3色に、この6色を加えた色です。六角形ハンギング鉢はブラック・ライトグレー・ホワイトの3色に、この6色を加えた色です。ソイルスティックとミニ土入れスコップはブラック・ライトグレーの2色に、この6色を加えた色です。{hexpotColorLine("hexpot-lean", "HEX POT LEAN（M・S）")}です。{hexpotColorLine("hexpot-bold", "HEX POT BOLD（M・S）")}です。HEX POT に最小ロットはなく、納期は受注後10営業日以内です（ほかの樹脂製品と同じです）。ご注文のタイミングによって在庫を切らしている場合があり、その際はお届けまでの日数をご案内します。
             </p>
           </div>
           <p className="mt-6 text-[14px]">

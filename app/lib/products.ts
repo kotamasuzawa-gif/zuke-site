@@ -496,7 +496,6 @@ export const PRODUCTS: Product[] = [
     kind: "pla",
     category: "pot",
     isNew: true,
-    notWholesale: true,
     name: "HEX POT BOLD",
     fullName: "HEX POT BOLD M／HEX POT BOLD S",
     shortTitle: "HEX POT BOLD M {price}／HEX POT BOLD S 1,980円｜ぼってりした六角形のスリット鉢",
@@ -634,7 +633,8 @@ export const PRODUCTS: Product[] = [
     // 色はブラック／ホワイトマーブル／半透明ライトブルー。ライトグレーとホワイトは無い。
     // 半透明ライトブルーの単色写真は添付に無く、公開ページにも無いので載せない。
     // 写真は公開ページの5枚の前に、増澤さん指定の1枚目（半透明ライトブルーとホワイトマーブルの並び）を置く。合計6枚。動画は載せない。
-    // 支柱の差込口は無いので、カテゴリ pot の既定 title は使わず shortTitle を指定。卸の条件は未定。
+    // 支柱の差込口は無いので、カテゴリ pot の既定 title は使わず shortTitle を指定。
+    // 2026-12-14 オーナー決定: 卸の対象。最小ロットは無し。納期はほかの樹脂製品と同じ受注後10営業日以内。
     // 2026-11-20 増澤さん承認: 今の大きさを Lサイズ（当時の商品名 HEX POT LEAN L・BASE 166191532・3,780円）と明記し、
     // Sサイズ（HEX POT LEAN S・BASE 166527777・2,480円）を同じページに追加。ページURLは /products/hexpot-lean のまま。
     // 2026-11-22 増澤さん承認: 大きい方の表記を Mサイズ（HEX POT LEAN M）に変更。寸法・価格・BASEのリンク・ページURL・画像ファイルは変えない。表示タイトルは sizes から組み立てる。
@@ -642,7 +642,6 @@ export const PRODUCTS: Product[] = [
     kind: "pla",
     category: "pot",
     isNew: true,
-    notWholesale: true,
     name: "HEX POT LEAN",
     fullName: "HEX POT LEAN M／HEX POT LEAN S",
     shortTitle: "HEX POT LEAN M {price}／HEX POT LEAN S 1,980円｜本体・外せる底部・格子付き受け皿",
