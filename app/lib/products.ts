@@ -489,8 +489,8 @@ export const PRODUCTS: Product[] = [
     notWholesale: true,
     name: "HEX POT BOLD",
     fullName: "HEX POT BOLD M／HEX POT BOLD S",
-    shortTitle: "HEX POT BOLD M {price}／HEX POT BOLD S 2,480円｜ぼってりした六角形のスリット鉢",
-    price: 3780,
+    shortTitle: "HEX POT BOLD M {price}／HEX POT BOLD S 1,980円｜ぼってりした六角形のスリット鉢",
+    price: 2980,
     image: "/products/product-hexpot-bold-base.webp",
     ogImage: "/products/product-hexpot-bold-og-wide.jpg",
     ogWidth: 1200,
@@ -501,7 +501,7 @@ export const PRODUCTS: Product[] = [
       {
         name: "HEX POT BOLD M",
         label: "Mサイズ",
-        price: 3780,
+        price: 2980,
         baseUrl: `${SHOP}/items/166371542`,
         lines: [
           "本体：対辺117mm（角から角まで135mm）、高さ77mm",
@@ -514,7 +514,7 @@ export const PRODUCTS: Product[] = [
       {
         name: "HEX POT BOLD S",
         label: "Sサイズ",
-        price: 2480,
+        price: 1980,
         baseUrl: `${SHOP}/items/166527833`,
         lines: [
           "本体：対辺94mm（角から角まで108mm）、高さ62mm",
@@ -526,7 +526,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     summary:
-      "3Dプリントで作った、ぼってりした形の六角形スリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT BOLD M（Mサイズ）は対辺117mm・高さ77mm・土の量約650ml、3,780円。HEX POT BOLD S（Sサイズ）は対辺94mm・高さ62mm・土の量約320ml、2,480円。ホワイトマーブル／ブラック。ご注文から7日以内に発送します。",
+      "3Dプリントで作った、ぼってりした形の六角形スリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT BOLD M（Mサイズ）は対辺117mm・高さ77mm・土の量約650ml、2,980円。HEX POT BOLD S（Sサイズ）は対辺94mm・高さ62mm・土の量約320ml、1,980円。ホワイトマーブル／ブラック。ご注文から7日以内に発送します。",
     lead:
       "3Dプリントで作った、ぼってりした形の六角形スリット鉢です。本体、外せる底部、格子、受け皿の4つがセットになっています。HEX POT BOLD M（Mサイズ）と HEX POT BOLD S（Sサイズ）があります。",
     height: "Mサイズ 本体77mm・セット104mm／Sサイズ 本体62mm・セット83mm",
@@ -629,8 +629,8 @@ export const PRODUCTS: Product[] = [
     notWholesale: true,
     name: "HEX POT LEAN",
     fullName: "HEX POT LEAN M／HEX POT LEAN S",
-    shortTitle: "HEX POT LEAN M {price}／HEX POT LEAN S 2,480円｜本体・外せる底部・格子付き受け皿",
-    price: 3780,
+    shortTitle: "HEX POT LEAN M {price}／HEX POT LEAN S 1,980円｜本体・外せる底部・格子付き受け皿",
+    price: 2980,
     image: "/products/product-hexpot-lean-base.webp",
     ogImage: "/products/product-hexpot-lean-og-wide.jpg",
     ogWidth: 1200,
@@ -641,7 +641,7 @@ export const PRODUCTS: Product[] = [
       {
         name: "HEX POT LEAN M",
         label: "Mサイズ",
-        price: 3780,
+        price: 2980,
         baseUrl: `${SHOP}/items/166191532`,
         lines: [
           "本体：対辺90mm、高さ100mm",
@@ -652,7 +652,7 @@ export const PRODUCTS: Product[] = [
       {
         name: "HEX POT LEAN S",
         label: "Sサイズ",
-        price: 2480,
+        price: 1980,
         baseUrl: `${SHOP}/items/166527777`,
         lines: [
           "本体：対辺72mm、高さ86mm",
@@ -664,9 +664,9 @@ export const PRODUCTS: Product[] = [
       },
     ],
     summary:
-      "3Dプリントで作った六角形のスリット鉢。本体・外せる底部・格子付き受け皿の3つのセットです。HEX POT LEAN M（Mサイズ）は対辺90mm・高さ100mm・セットの高さ134mm、3,780円。HEX POT LEAN S（Sサイズ）は対辺72mm・高さ86mm・セットの高さ107mm・土の量約315ml、2,480円。ブラック／ホワイトマーブル／半透明ライトブルー。ご注文から7日以内に発送します。",
+      "3Dプリントで作った六角形のスリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT LEAN M（Mサイズ）は対辺90mm・高さ100mm・セットの高さ134mm、2,980円。HEX POT LEAN S（Sサイズ）は対辺72mm・高さ86mm・セットの高さ107mm・土の量約315ml、1,980円。ブラック／ホワイトマーブル／半透明ライトブルー。ご注文から7日以内に発送します。",
     lead:
-      "3Dプリントで作った六角形のスリット鉢です。本体、外せる底部、格子付きの受け皿の3つがセットになっています。HEX POT LEAN M（Mサイズ）と HEX POT LEAN S（Sサイズ）があります。",
+      "3Dプリントで作った六角形のスリット鉢です。本体、外せる底部、格子、受け皿の4つがセットになっています。HEX POT LEAN M（Mサイズ）と HEX POT LEAN S（Sサイズ）があります。",
     height: "Mサイズ 本体100mm・セット134mm／Sサイズ 本体86mm・セット107mm",
     width: "Mサイズ 対辺90mm／Sサイズ 対辺72mm・受け皿96mm",
     material: "3Dプリント",
@@ -703,7 +703,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         heading: "セット内容",
-        paragraphs: ["本体、外せる底部、格子付き受け皿"],
+        paragraphs: ["本体、外せる底部、格子、受け皿"],
       },
       {
         heading: "ご注意",
