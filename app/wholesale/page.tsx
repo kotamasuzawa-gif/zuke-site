@@ -182,7 +182,12 @@ export default function WholesalePage() {
                     <span className="mt-2 block text-[13px] leading-snug">{p.name}</span>
                     <span className="mt-1 block text-[13px] text-gray-600">
                       {p.sizes && p.sizes.length > 1
-                        ? p.sizes.map((s) => `${s.label} ${yen(s.price)}`).join("／")
+                        ? p.sizes.map((s, i, sizes) => (
+                            <span key={s.label} className="whitespace-nowrap">
+                              {s.label} {yen(s.price)}
+                              {i < sizes.length - 1 ? "／" : ""}
+                            </span>
+                          ))
                         : yen(p.price)}
                     </span>
                   </Link>
@@ -202,7 +207,12 @@ export default function WholesalePage() {
                     <span className="mt-2 block text-[13px] leading-snug">{p.name}</span>
                     <span className="mt-1 block text-[13px] text-gray-600">
                       {p.sizes && p.sizes.length > 1
-                        ? p.sizes.map((s) => `${s.label} ${yen(s.price)}`).join("／")
+                        ? p.sizes.map((s, i, sizes) => (
+                            <span key={s.label} className="whitespace-nowrap">
+                              {s.label} {yen(s.price)}
+                              {i < sizes.length - 1 ? "／" : ""}
+                            </span>
+                          ))
                         : yen(p.price)}
                     </span>
                   </Link>
