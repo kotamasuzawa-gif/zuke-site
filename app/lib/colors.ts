@@ -1,5 +1,15 @@
 // 2026-09-26 商品画像のカラー切替（ホーム・商品一覧・カテゴリページで共通）
-export type ColorKey = "black" | "white" | "lightgray" | "lightblue";
+export type ColorKey =
+  | "black"
+  | "white"
+  | "lightgray"
+  | "lightblue"
+  | "lilac-purple"
+  | "lemon-yellow"
+  | "apple-green"
+  | "bone-white"
+  | "ice-blue"
+  | "sakura-pink";
 export const COLORS: { key: ColorKey; label: string; swatch: string }[] = [
   { key: "black", label: "ブラック", swatch: "#222" },
   { key: "white", label: "ホワイト", swatch: "#EDEAE3" },
@@ -13,6 +23,30 @@ export const LIGHT_BLUE: { key: ColorKey; label: string; swatch: string } = {
   swatch: "#8EC8E8",
 };
 export const COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [...COLORS, LIGHT_BLUE];
+// 2026-12-14: 植欲ポットと同じ6色。一覧の色ボタン（COLORS / COLOR_DEFS）には足さない。
+// 写真が無い商品（アイアンなど）で押すと画像が割れるため。商品ページの soldColors だけに出す。
+export const PLA_SIX: { key: ColorKey; label: string; swatch: string }[] = [
+  { key: "lilac-purple", label: "リラキューパープル", swatch: "#b9a3d6" },
+  { key: "lemon-yellow", label: "レモンイエロー", swatch: "#f1e14a" },
+  { key: "apple-green", label: "アップルグリーン", swatch: "#8fcf5a" },
+  { key: "bone-white", label: "ボーンホワイト", swatch: "#efe9dc" },
+  { key: "ice-blue", label: "アイスブルー", swatch: "#A3D8E1" },
+  { key: "sakura-pink", label: "サクラピンク", swatch: "#E8AFCF" },
+];
+export const ALL_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [...COLOR_DEFS, ...PLA_SIX];
+const PLA_SIX_KEYS = new Set<ColorKey>(PLA_SIX.map((c) => c.key));
+export const isPlaSixColor = (color: ColorKey | null): color is ColorKey =>
+  color !== null && PLA_SIX_KEYS.has(color);
+const PLA_SIX_SLUGS = new Set([
+  "scoop",
+  "soilstick",
+  "noboribo",
+  "hexhanging",
+  "hexpot-bold",
+  "hexpot-lean",
+  "pole3pla",
+  "pole2pla",
+]);
 // アイアン支柱はブラック/ホワイトのみ。六角鉢は3色。樹脂版支柱はライトブルーを含む4色（soldColors）
 export const FOUR_COLORS = new Set<string>(["pole3pla", "pole2pla", "hexpot"]);
 // 2026-09-27 増澤さん指示: 全商品でオレンジ/ライトグレーにも切り替える（アイアン・花瓶もCodexで色替え画像を用意）
@@ -36,6 +70,9 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
 };
 export const productImage = (slug: string, color: ColorKey) =>
   COLOR_IMAGE[slug]?.[color] ?? `/products/product-${slug}-${hasColor(slug, color) ? color : "black"}.webp`;
+// M は product-{slug}-{color}.webp。S など別サイズは product-{slug}-{sizeKey}-{color}.webp。
+export const sizedProductImage = (slug: string, color: ColorKey, sizeKey?: string) =>
+  !sizeKey || sizeKey === "m" ? productImage(slug, color) : `/products/product-${slug}-${sizeKey}-${color}.webp`;
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 最初に見せる写真は BASE の1枚目（product-<slug>-base.webp）。
 // 色のボタンを押したときだけ、その色の写真に切り替える（color が null の間は BASE の写真）
 // 2026-12-13 上り棒セットの1枚目を販売停止前の base.webp（黒）に戻した。白写真への差し替えは 2026-12-05 の販売停止に伴うもの。
@@ -51,7 +88,7 @@ const BASE_IMAGE: Record<string, string> = {
 };
 export const baseImage = (slug: string) => BASE_IMAGE[slug] ?? `/products/product-${slug}-base.webp`;
 export const shownImage = (slug: string, color: ColorKey | null) => (color ? productImage(slug, color) : baseImage(slug));
-export const colorLabel = (color: ColorKey | null) => COLOR_DEFS.find((c) => c.key === color)?.label ?? "";
+export const colorLabel = (color: ColorKey | null) => ALL_COLOR_DEFS.find((c) => c.key === color)?.label ?? "";
 // 2026-09-29 商品詳細ページの色切替。購入ページなので BASE で実際に選べるバリエーションだけ出す
 // （BASE の Meta フィードの種類と一致させる。BASE 側で色を増減したらここも更新）
 const SOLD_COLORS: Record<string, ColorKey[]> = {
@@ -60,13 +97,14 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   hex2: ["black", "white"],
   uneune: ["black", "white"],
   // 2026-11-22 オレンジ終了。ミニ土入れスコップは ブラック／ライトグレー の2色（白なし）
-  scoop: ["black", "lightgray"],
+  // 2026-12-14: 植欲ポットと同じ6色を追加（既存2色の写真はそのまま）
+  scoop: ["black", "lightgray", ...PLA_SIX.map((c) => c.key)],
   // 2026-11-22 オレンジ終了。ソイルスティックは ブラック／ライトグレー の2色（白なし）
-  soilstick: ["black", "lightgray"],
+  soilstick: ["black", "lightgray", ...PLA_SIX.map((c) => c.key)],
   // 2026-11-22 オレンジ終了。2026-12-05 にブラックを止め、2026-12-13 増澤さん「登り棒はブラック再販して」で3色に戻した。
-  noboribo: ["black", "lightgray", "white"],
+  noboribo: ["black", "lightgray", "white", ...PLA_SIX.map((c) => c.key)],
   // 2026-11-22 オレンジ終了。六角形ハンギング鉢はブラック／ライトグレー／ホワイトの3色
-  hexhanging: ["black", "lightgray", "white"],
+  hexhanging: ["black", "lightgray", "white", ...PLA_SIX.map((c) => c.key)],
   // 2026-10-16 2本セット（BASE 162185287）はブラック／ホワイトを選べるが、2本そろいの色違い写真が無い
   // （BASEの5枚もブラックの実写＋カラー説明図）。無い写真を合成して出さないので色ボタンは出さず1枚目のみ
   // 2026-10-24 壁掛け六角鉢セットは4色販売だが実写はブラックのみ。無い写真を合成しないので色ボタンは出さない
@@ -74,13 +112,14 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   hexwallpot: [],
   hexwallplate: [],
   // 2026-11-19 HEX POT BOLD はホワイトマーブル／ブラック。HEX POT LEAN（hexpot-lean）はブラック／ホワイトマーブル／半透明ライトブルー。
-  // COLORS に「ホワイトマーブル」「半透明ライトブルー」が無いので色ボタンは出さず、
-  // 商品ページの「写真」欄（gallery）に BASE と同じ順で並べる。ライトグレーとホワイトは販売していない。
-  "hexpot-bold": [],
-  "hexpot-lean": [],
-  // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色
-  pole3pla: ["black", "white", "lightgray", "lightblue"],
-  pole2pla: ["black", "white", "lightgray", "lightblue"],
+  // COLORS に「ホワイトマーブル」「半透明ライトブルー」が無いので、その色はボタンに出さず写真欄に残す。
+  // 2026-12-14: 植欲ポットと同じ6色のボタンを足す。M の写真が色ボタン、S は商品の colorSizes。
+  "hexpot-bold": PLA_SIX.map((c) => c.key),
+  "hexpot-lean": PLA_SIX.map((c) => c.key),
+  // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色（PETG）
+  // 2026-12-14: 同じ6色を PLA として追加。既存4色の写真と素材表記は残す。
+  pole3pla: ["black", "white", "lightgray", "lightblue", ...PLA_SIX.map((c) => c.key)],
+  pole2pla: ["black", "white", "lightgray", "lightblue", ...PLA_SIX.map((c) => c.key)],
 };
 export const soldColors = (slug: string): ColorKey[] => SOLD_COLORS[slug] ?? COLORS.map((c) => c.key);
 // 2026-10-10 EC店長#7597: ホーム・商品一覧・カテゴリの色ボタンは全4色固定なので、その商品に存在しない配色を押すと
@@ -101,7 +140,8 @@ const LIGHTBLUE_SLUGS = new Set(["pole3pla", "pole2pla"]);
 export const hasColorPhoto = (slug: string, color: ColorKey | null): color is ColorKey =>
   color !== null
   && !(NO_PHOTO_COLORS[slug] ?? []).includes(color)
-  && (color !== "lightblue" || LIGHTBLUE_SLUGS.has(slug));
+  && (color !== "lightblue" || LIGHTBLUE_SLUGS.has(slug))
+  && (!PLA_SIX_KEYS.has(color) || PLA_SIX_SLUGS.has(slug));
 /** そのページにライトブルーの商品があるときだけ4色目のボタンを出す */
 export const listingColors = (slugs: string[]) =>
   slugs.some((s) => soldColors(s).includes("lightblue")) ? COLOR_DEFS : COLORS;

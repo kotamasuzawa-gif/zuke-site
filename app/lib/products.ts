@@ -1,6 +1,10 @@
 // 商品マスタ（単一の正）。スペックは BASE 本店の商品ページ実記載と一致させること。
 // 2026-08-22 SEO強化: 商品ごとの内部ページを新設し、ここを共通データ源にした。
 import { POLE2PLA_PUBLISHED } from "./publish";
+import { PLA_SIX } from "./colors";
+
+const PLA_SIX_SLASH = PLA_SIX.map((c) => c.label).join("／");
+const PLA_SIX_COMMA = PLA_SIX.map((c) => c.label).join("、");
 
 export type MaterialKind = "iron" | "pla";
 export type CategoryKey = "pole" | "climb" | "hanging" | "pot" | "tool";
@@ -211,7 +215,13 @@ export type Product = {
    * 色の名前が COLORS（ブラック／ホワイト／ライトグレー）に無い商品（ホワイトマーブル）は
    * 色ボタンで写真を切り替えられないので、BASE の写真を順に並べて見せる。JSON-LD の image にも使う。
    */
-  gallery?: { src: string; alt: string }[];
+  gallery?: { src: string; alt: string; imageColor?: boolean }[];
+  /**
+   * 色ボタンでサイズを切り替える（HEX POT の M/S）。2026-12-14。
+   * key が "m" の写真は product-{slug}-{color}.webp。
+   * それ以外は product-{slug}-{key}-{color}.webp。
+   */
+  colorSizes?: { key: string; label: string }[];
   /**
    * BASE で選べる色の名前（COLORS に無い色名の商品だけ。JSON-LD の color に使う）。2026-11-19 新設。
    */
@@ -508,7 +518,7 @@ export const PRODUCTS: Product[] = [
           "セットの高さ：104mm",
           "受け皿：一辺120mm、高さ16mm",
           "土の量：約650ml（4号鉢弱が目安）",
-          "カラー：ホワイトマーブル、ブラック",
+          `カラー：ホワイトマーブル、ブラック、${PLA_SIX_COMMA}`,
         ],
       },
       {
@@ -521,18 +531,22 @@ export const PRODUCTS: Product[] = [
           "セットの高さ：83mm",
           "受け皿：96mm",
           "土の量：約320ml",
-          "カラー：ブラック、ホワイトマーブル",
+          `カラー：ブラック、ホワイトマーブル、${PLA_SIX_COMMA}`,
         ],
       },
     ],
     summary:
-      "3Dプリントで作った、ぼってりした形の六角形スリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT BOLD M（Mサイズ）は対辺117mm・高さ77mm・土の量約650ml、2,980円。HEX POT BOLD S（Sサイズ）は対辺94mm・高さ62mm・土の量約320ml、1,980円。ホワイトマーブル／ブラック。ご注文から7日以内に発送します。",
+      `3Dプリントで作った、ぼってりした形の六角形スリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT BOLD M（Mサイズ）は対辺117mm・高さ77mm・土の量約650ml、2,980円。HEX POT BOLD S（Sサイズ）は対辺94mm・高さ62mm・土の量約320ml、1,980円。ホワイトマーブル／ブラック／${PLA_SIX_SLASH}。ご注文から7日以内に発送します。`,
     lead:
       "3Dプリントで作った、ぼってりした形の六角形スリット鉢です。本体、外せる底部、格子、受け皿の4つがセットになっています。HEX POT BOLD M（Mサイズ）と HEX POT BOLD S（Sサイズ）があります。",
     height: "Mサイズ 本体77mm・セット104mm／Sサイズ 本体62mm・セット83mm",
     width: "Mサイズ 対辺117mm（角から角まで135mm）／Sサイズ 対辺94mm（角から角まで108mm）・受け皿96mm",
     material: "3Dプリント",
-    colorNames: ["ホワイトマーブル", "ブラック"],
+    colorNames: ["ホワイトマーブル", "ブラック", ...PLA_SIX.map((c) => c.label)],
+    colorSizes: [
+      { key: "m", label: "Mサイズ" },
+      { key: "s", label: "Sサイズ" },
+    ],
     details: [
       {
         heading: "サイズ",
@@ -573,7 +587,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         heading: "カラー",
-        paragraphs: ["ホワイトマーブル、ブラック（Mサイズ・Sサイズとも）"],
+        paragraphs: [`ホワイトマーブル、ブラック、${PLA_SIX_COMMA}（Mサイズ・Sサイズとも）`],
       },
       {
         heading: "ご注意",
@@ -603,11 +617,13 @@ export const PRODUCTS: Product[] = [
       { src: "/products/hexpot-bold/06-black-pot-front.webp", alt: "HEX POT BOLD（ブラック）の本体を正面から見たところ" },
       { src: "/products/hexpot-bold/07-black-pot-angle.webp", alt: "HEX POT BOLD（ブラック）の本体を斜めから見たところ" },
       { src: "/products/hexpot-bold/08-black-base.webp", alt: "HEX POT BOLD（ブラック）の受け皿と格子" },
+      { src: "/products/product-hexpot-bold-6colors.webp", alt: `HEX POT BOLD M の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-hexpot-bold-s-6colors.webp", alt: `HEX POT BOLD S の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
     plants: ["Mサイズは土の量約650ml（4号鉢弱）。Sサイズは約320ml"],
     scenes: [
       "ぼってりした六角形の鉢を、受け皿ごと棚やテーブルに置く",
-      "ホワイトマーブル／ブラックの2色から選ぶ",
+      `ホワイトマーブル、ブラック、${PLA_SIX_COMMA}から選ぶ`,
       "外せる底部と格子で、底のスリットから水を抜く",
     ],
   },
@@ -646,7 +662,7 @@ export const PRODUCTS: Product[] = [
         lines: [
           "本体：対辺90mm、高さ100mm",
           "セットの高さ：134mm",
-          "カラー：ブラック、ホワイトマーブル、半透明ライトブルー",
+          `カラー：ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}`,
         ],
       },
       {
@@ -659,18 +675,22 @@ export const PRODUCTS: Product[] = [
           "セットの高さ：107mm",
           "受け皿：96mm",
           "土の量：約315ml",
-          "カラー：ブラック、ホワイトマーブル、半透明ライトブルー",
+          `カラー：ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}`,
         ],
       },
     ],
     summary:
-      "3Dプリントで作った六角形のスリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT LEAN M（Mサイズ）は対辺90mm・高さ100mm・セットの高さ134mm、2,980円。HEX POT LEAN S（Sサイズ）は対辺72mm・高さ86mm・セットの高さ107mm・土の量約315ml、1,980円。ブラック／ホワイトマーブル／半透明ライトブルー。ご注文から7日以内に発送します。",
+      `3Dプリントで作った六角形のスリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT LEAN M（Mサイズ）は対辺90mm・高さ100mm・セットの高さ134mm、2,980円。HEX POT LEAN S（Sサイズ）は対辺72mm・高さ86mm・セットの高さ107mm・土の量約315ml、1,980円。ブラック／ホワイトマーブル／半透明ライトブルー／${PLA_SIX_SLASH}。ご注文から7日以内に発送します。`,
     lead:
       "3Dプリントで作った六角形のスリット鉢です。本体、外せる底部、格子、受け皿の4つがセットになっています。HEX POT LEAN M（Mサイズ）と HEX POT LEAN S（Sサイズ）があります。",
     height: "Mサイズ 本体100mm・セット134mm／Sサイズ 本体86mm・セット107mm",
     width: "Mサイズ 対辺90mm／Sサイズ 対辺72mm・受け皿96mm",
     material: "3Dプリント",
-    colorNames: ["ブラック", "ホワイトマーブル", "半透明ライトブルー"],
+    colorNames: ["ブラック", "ホワイトマーブル", "半透明ライトブルー", ...PLA_SIX.map((c) => c.label)],
+    colorSizes: [
+      { key: "m", label: "Mサイズ" },
+      { key: "s", label: "Sサイズ" },
+    ],
     details: [
       {
         heading: "サイズ",
@@ -692,13 +712,13 @@ export const PRODUCTS: Product[] = [
           "HEX POT LEAN M（Mサイズ）",
           "本体：対辺90mm、高さ100mm",
           "受け皿を含むセットの高さ：134mm",
-          "カラー：ブラック、ホワイトマーブル、半透明ライトブルー",
+          `カラー：ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}`,
           "HEX POT LEAN S（Sサイズ）",
           "本体：対辺72mm、高さ86mm",
           "受け皿を含むセットの高さ：107mm",
           "受け皿：96mm",
           "土の量：約315ml",
-          "カラー：ブラック、ホワイトマーブル、半透明ライトブルー",
+          `カラー：ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}`,
         ],
       },
       {
@@ -730,11 +750,13 @@ export const PRODUCTS: Product[] = [
       { src: "/products/hexpot-lean/04-whitemarble-top.webp", alt: "HEX POT LEAN（ホワイトマーブル）を真上から見たところ。底の格子が見える" },
       { src: "/products/hexpot-lean/05-whitemarble-saucer.webp", alt: "HEX POT LEAN（ホワイトマーブル）の格子と受け皿" },
       { src: "/products/hexpot-lean/06-whitemarble-bottom.webp", alt: "HEX POT LEAN（ホワイトマーブル）の外せる底部" },
+      { src: "/products/product-hexpot-lean-6colors.webp", alt: `HEX POT LEAN M の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-hexpot-lean-s-6colors.webp", alt: `HEX POT LEAN S の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
     plants: ["支柱を差さずに育てる株"],
     scenes: [
       "Mサイズ（対辺90mm・高さ100mm）か、Sサイズ（対辺72mm・高さ86mm）を、格子付きの受け皿に乗せる",
-      "ブラック、ホワイトマーブル、半透明ライトブルーから選ぶ",
+      `ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}から選ぶ`,
     ],
   },
   {
@@ -759,7 +781,7 @@ export const PRODUCTS: Product[] = [
     ogImageSquare: "/products/product-noboribo-og.jpg",
     baseUrl: `${SHOP}/items/162757270`,
     summary:
-      "水苔やネコチップを詰めて使う、六角形の登り棒（モス支柱）。3つの六角形をつなぎ、専用の六角鉢の差込口に挿せば自立。受け皿付き。モンステラやポトスが気根を伸ばしながら上へ登ります。PLA樹脂・3Dプリント製、ブラック／ライトグレー／ホワイトの3色。",
+      `水苔やネコチップを詰めて使う、六角形の登り棒（モス支柱）。3つの六角形をつなぎ、専用の六角鉢の差込口に挿せば自立。受け皿付き。モンステラやポトスが気根を伸ばしながら上へ登ります。PLA樹脂・3Dプリント製、ブラック／ライトグレー／ホワイト／${PLA_SIX_SLASH}。`,
     lead:
       "3つの六角形の箱に水苔（ネコチップでも）を詰めて、辺のアリ溝でつなぐだけの水苔ポール。前面は六角格子のシールドで押さえ、脚を専用の六角鉢の差込口に挿せば自立します。水やりは上の六角形の穴から。水苔が湿り気を保ち、モンステラやポトスの気根をしっかり支えます。セット内容は六角形3個（下＝脚付き／中／上）、シールド3枚、登り棒用六角鉢1個、六角受け皿1枚。水苔・植物は付属しません。PLA樹脂でひとつずつ3Dプリントしています。",
     // 2026-10-24 product-dev: 旧「六角鉢 約95mm」は鉢単体の高さで、一覧カードの「高さ」欄に出ると
@@ -803,7 +825,7 @@ export const PRODUCTS: Product[] = [
         heading: "サイズの目安と、向いている株",
         paragraphs: [
           "六角形1個は外形 約6.9cm・奥行き 約1.7cm、登り棒用六角鉢は高さ 約9.5cm・対辺 約6.9cm です。小ぶりなサイズなので、モンステラ・アダンソニーなどの小型種や、ポトス、ラフィドフォラといった気根を出す蔓性植物を、株分けや挿し木から育て始める段階に向きます。葉がすでに大きく育った株でも、水苔に気根を掴ませながら登らせていく使い方ができます。",
-          "六角形は PLANTS POLE シリーズと同じ大きさなので、ほかの支柱と並べて飾っても統一感が出ます。カラーはブラック／ライトグレー／ホワイトの3色で、セット内のパーツはすべて同じ色でお届けします。",
+          `六角形は PLANTS POLE シリーズと同じ大きさなので、ほかの支柱と並べて飾っても統一感が出ます。カラーはブラック／ライトグレー／ホワイトと、${PLA_SIX_SLASH}です。セット内のパーツはすべて同じ色でお届けします。`,
           "色で迷ったときはライトグレーが扱いやすい色です。やや青みのあるグレーで鉢まわりが明るく見え、葉の緑と伸びてきた気根の色が素直に出ます。はっきり引き締めたいならブラック、やわらかくまとめたいならホワイト（少し黄みのオフホワイト）を選んでください。",
         ],
       },
@@ -814,6 +836,9 @@ export const PRODUCTS: Product[] = [
           "PLA樹脂でひとつずつ3Dプリントしているため、表面にわずかな積層の跡や細かな色ムラがあります。汚れたらパーツを外して水で洗い、よく乾かしてから組み直してください。",
         ],
       },
+    ],
+    gallery: [
+      { src: "/products/product-noboribo-6colors.webp", alt: `PLANTS POLE 上り棒セット "3つの六角形" の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -833,7 +858,7 @@ export const PRODUCTS: Product[] = [
     ogHeight: 630,
     baseUrl: `${SHOP}/items/163355667`,
     summary:
-      "S字フックで吊るして飾る、六角形のハンギング鉢。水苔やネコチップを詰めて、ホヤ・リプサリス・ポトスの小苗など垂れ下がる着生植物を育てられます。PLA樹脂・3Dプリント製、ブラック／ライトグレー／ホワイトの3色。",
+      `S字フックで吊るして飾る、六角形のハンギング鉢。水苔やネコチップを詰めて、ホヤ・リプサリス・ポトスの小苗など垂れ下がる着生植物を育てられます。PLA樹脂・3Dプリント製、ブラック／ライトグレー／ホワイト／${PLA_SIX_SLASH}。`,
     lead:
       "上の頂点の吊り輪（穴 φ8mm）に S字フックを掛けるだけ。正面の下半分はスライド式のシールドで、下から差し込むとカチッと固定され、上半分がポケットの口になります。側面・底・背面の下側に水抜き穴がたくさん開いていて、水苔が蒸れにくい作りです。背面に「ZUKE Plants Pole」の刻印入り。セット内容は本体1個とシールド1枚（S字フック・水苔・植物は付属しません）。屋内向けです（PLA樹脂は約60℃から変形します）。",
     height: "約10.4cm（吊り輪を含む）",
@@ -844,6 +869,9 @@ export const PRODUCTS: Product[] = [
       "カーテンレールや壁のフックに S字フックで吊るす",
       "水苔に着生植物を植えて、葉を垂らして育てる",
       "水抜き穴が多く、吊るしたままでも水苔が蒸れにくい",
+    ],
+    gallery: [
+      { src: "/products/product-hexhanging-6colors.webp", alt: `PLANTS POLE 六角形ハンギング鉢の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -977,7 +1005,7 @@ export const PRODUCTS: Product[] = [
     ogImageSquare: "/products/product-soilstick-og.jpg",
     baseUrl: `${SHOP}/items/162230038`,
     summary:
-      "植え替えのときに、根のすき間へ土を落とし込むための土入れ棒。片側は先の尖った突き棒、反対側は平たいヘラの両頭タイプ。全長約18cm、六角形の持ち手にZUKE刻印。PLA樹脂・3Dプリント製、ブラック／ライトグレーの2色。",
+      `植え替えのときに、根のすき間へ土を落とし込むための土入れ棒。片側は先の尖った突き棒、反対側は平たいヘラの両頭タイプ。全長約18cm、六角形の持ち手にZUKE刻印。PLA樹脂・3Dプリント製、ブラック／ライトグレー／${PLA_SIX_SLASH}。`,
     lead:
       "突き棒（長さ約6cm）で鉢の土をつつくと、根と根のすき間や鉢の縁まで土が行き渡り、植え替え後の空洞を減らせます。反対側のヘラ（長さ約5cm・幅約14mm）は、表面の土をならしたり、少しだけすくって足したりするのに便利です。中央は手になじむ六角形の持ち手で、ZUKEの刻印入り。PLA樹脂でひとつずつ3Dプリントしています。",
     height: "全長 約180mm（突き棒 約60mm／持ち手 約70mm／ヘラ 約50mm）",
@@ -1007,10 +1035,13 @@ export const PRODUCTS: Product[] = [
       {
         heading: "持ち手とお手入れ",
         paragraphs: [
-          "中央の持ち手は太さ約9mmの六角形で、指で回したときに向きが分かり、机に置いても転がりません。持ち手にはZUKEの刻印が入っています。ブラック／ライトグレーの2色から選べます。",
+          `中央の持ち手は太さ約9mmの六角形で、指で回したときに向きが分かり、机に置いても転がりません。持ち手にはZUKEの刻印が入っています。ブラック／ライトグレーと、${PLA_SIX_SLASH}から選べます。`,
           "使い終わったら水で洗い、よく乾かしてから保管してください。PLA樹脂（3Dプリント・マット仕上げ）なので、熱湯や食器洗い乾燥機、夏の車内など高温になる場所は避けてください（PLA樹脂は約60℃から変形します）。",
         ],
       },
+    ],
+    gallery: [
+      { src: "/products/product-soilstick-6colors.webp", alt: `PLANTS POLE ソイルスティックの6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -1031,7 +1062,7 @@ export const PRODUCTS: Product[] = [
     ogImageSquare: "/products/product-scoop-og.jpg",
     baseUrl: `${SHOP}/items/162202851`,
     summary:
-      "植え替えや寄せ植えのときに、鉢のすき間へ土を少しずつ入れられる小さな土入れスコップ。直径約3cm・長さ約14cm、先端は斜めカットの注ぎ口。裏面と底はふるい穴で微塵を落とせます。PLA樹脂・3Dプリント製、ブラック／ライトグレーの2色。",
+      `植え替えや寄せ植えのときに、鉢のすき間へ土を少しずつ入れられる小さな土入れスコップ。直径約3cm・長さ約14cm、先端は斜めカットの注ぎ口。裏面と底はふるい穴で微塵を落とせます。PLA樹脂・3Dプリント製、ブラック／ライトグレー／${PLA_SIX_SLASH}。`,
     lead:
       "先端を斜めにカットした注ぎ口で、小さな鉢や六角鉢、寄せ植えのすき間など狭いところにも狙って土を入れられます。裏面と底はφ2.2mmの穴が並んだふるい状になっていて、すくった土の細かな微塵（みじん）を振るい落としながら使えます。下部にZUKEのロゴ入り。PLA樹脂でひとつずつ3Dプリントしています。",
     height: "長さ約140mm（注ぎ口の斜めカット部 約75mm）",
@@ -1042,6 +1073,9 @@ export const PRODUCTS: Product[] = [
       "小さな鉢の植え替えで、根のすき間に土を足す",
       "六角鉢など、口の小さな鉢への土入れに",
       "軽く振って微塵を落とし、水はけのよい用土に",
+    ],
+    gallery: [
+      { src: "/products/product-scoop-6colors.webp", alt: `PLANTS POLE ミニ土入れスコップの6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -1089,7 +1123,7 @@ export const PRODUCTS: Product[] = [
     category: "pole",
     name: 'PLANTS POLE "3つの六角形" 22cm 樹脂版',
     fullName: 'PLANTS POLE "3つの六角形" 22cm 樹脂版',
-    shortTitle: 'PLANTS POLE "3つの六角形" 22cm 樹脂版 {price}｜PETG・4色',
+    shortTitle: 'PLANTS POLE "3つの六角形" 22cm 樹脂版 {price}｜PETG 4色・PLA 6色',
     price: 330,
     image: "/products/product-pole3pla-black-wb1213.webp",
     ogImage: "/products/product-pole3pla-black-wb1213.webp",
@@ -1101,22 +1135,23 @@ export const PRODUCTS: Product[] = [
       { src: "/products/product-pole3pla-lightgray-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトグレー）' },
       { src: "/products/product-pole3pla-lightblue-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトブルー）' },
       { src: "/products/product-pole3pla-lay.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版のブラックとホワイト' },
+      { src: "/products/product-pole3pla-6colors.webp", alt: `PLANTS POLE "3つの六角形" 22cm 樹脂版の6色（${PLA_SIX_COMMA}・PLA樹脂）`, imageColor: true },
     ],
     baseUrl: `${SHOP}/items/159046672`,
     summary:
-      "ホヤや小ぶりの蔓性植物向けの、PETGを3Dプリントした植物支柱です。全長約22cm、幅約9.4cm、重さ約7g。ブラック／ホワイト／ライトグレー／ライトブルーの4色。ご注文後に製作し、発送の目安は5営業日ほどです。",
+      `ホヤや小ぶりの蔓性植物向けの、PETGを3Dプリントした植物支柱です。全長約22cm、幅約9.4cm、重さ約7g。ブラック／ホワイト／ライトグレー／ライトブルーの4色（PETG）に、PLA樹脂の${PLA_SIX_SLASH}を加えた色です。ご注文後に製作し、発送の目安は5営業日ほどです。`,
     lead:
-      "軽くて4色から選べる、3Dプリント樹脂製の植物支柱です（全長約22cm）。ホヤや小ぶりの蔓性植物の支えに使えます。お届けは支柱1本のみです（写真の鉢・受け皿・植物は付属しません）。",
+      "軽くて、PETGの4色と PLA樹脂の6色から選べる、3Dプリント樹脂製の植物支柱です（全長約22cm）。ホヤや小ぶりの蔓性植物の支えに使えます。お届けは支柱1本のみです（写真の鉢・受け皿・植物は付属しません）。",
     pageStockNote:
       "ご注文を受けてから1本ずつ3Dプリントで製作します。発送の目安はご注文から5営業日ほどです。",
     height: "約22cm",
     heightLabel: "全長",
     width: "約9.4cm（脚の間隔 約6cm）",
     weight: "約7g",
-    material: "PETG（3Dプリント。ライトブルーは半透明）",
+    material: `PETG（3Dプリント。ライトブルーは半透明）。${PLA_SIX_SLASH}は PLA樹脂`,
     extraSpecs: [
       { label: "挿し込み部", value: "約63mm（脚先から付け根まで）" },
-      { label: "耐熱の目安", value: "約70℃" },
+      { label: "耐熱の目安", value: "PETGの4色は約70℃。PLA樹脂の6色は約60℃" },
     ],
     plants: ["ホヤ", "小ぶりの蔓性植物", "育ちはじめの若い株"],
     scenes: [
@@ -1129,7 +1164,7 @@ export const PRODUCTS: Product[] = [
         heading: "アイアン製の「3つの六角形」（880円）との違い",
         paragraphs: [
           "素材と重さ：こちらは PETG、アイアン製はアイアンスチールです。樹脂版は約7gで、アイアン製より軽いので、小さな鉢や吊り鉢まわりでも鉢ごと倒れにくくなります。",
-          "選べる色：樹脂版はブラック／ホワイト／ライトグレー／ライトブルーの4色、アイアン製はブラック／ホワイトの2色です。",
+          `選べる色：樹脂版のブラック／ホワイト／ライトグレー／ライトブルーは PETG の4色です。ほかに PLA樹脂の${PLA_SIX_SLASH}があります。アイアン製はブラック／ホワイトの2色です。`,
           "価格：この樹脂版は330円（税込）。アイアン製880円よりお手頃です。高さはどちらも約22cmです。",
         ],
       },
@@ -1137,13 +1172,14 @@ export const PRODUCTS: Product[] = [
         heading: "1鉢に何本そろえるか",
         paragraphs: [
           "3〜4号鉢に1本（330円）／5号鉢に2本（660円）／6号鉢以上に3本（990円）。いずれも税込です。",
-          "2本・3本ご入用のときは、買い物かごで数量を選んでください。色はブラック／ホワイト／ライトグレー／ライトブルー。同じ色でそろえても、1本だけ差し色にしても構いません。",
+          `2本・3本ご入用のときは、買い物かごで数量を選んでください。色はブラック／ホワイト／ライトグレー／ライトブルー（PETG）と、${PLA_SIX_SLASH}（PLA樹脂）です。同じ色でそろえても、1本だけ差し色にしても構いません。`,
         ],
       },
       {
         heading: "重さ・耐候性・お手入れ",
         paragraphs: [
-          "重さは約7gです。屋内向けです。直射日光が強く当たる窓辺・夏の車内・屋外に置いたままにしないでください（耐熱の目安は約70℃です）。",
+          "重さは約7gです。屋内向けです。直射日光が強く当たる窓辺・夏の車内・屋外に置いたままにしないでください（PETGの4色の耐熱の目安は約70℃です）。",
+          `リラキューパープル、レモンイエロー、アップルグリーン、ボーンホワイト、アイスブルー、サクラピンクは PLA樹脂です。耐熱の目安は約60℃です。ブラック、ホワイト、ライトグレー、ライトブルーは PETG のままです。`,
           "濡れても傷みません。土に挿したままご使用いただけます。お手入れは乾いた布、または水で湿らせた布で拭いてください。",
           "3Dプリント品のため、表面にわずかな積層の跡や細かな色ムラがあります。",
         ],
@@ -1153,7 +1189,7 @@ export const PRODUCTS: Product[] = [
             {
               heading: "樹脂版シリーズの選び方",
               paragraphs: [
-                "樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色です。3つの六角形（330円・税込）は全長約22cm／幅約9.4cm。いまご覧の商品です。",
+                `樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色（PETG）に、PLA樹脂の${PLA_SIX_SLASH}を加えた色です。3つの六角形（330円・税込）は全長約22cm／幅約9.4cm。いまご覧の商品です。`,
                 "同じ色の2サイズを1本ずつそろえると、3つの六角形 330円＋2つの六角形 220円＝550円です。",
               ],
               link: {
@@ -1178,7 +1214,7 @@ export const PRODUCTS: Product[] = [
     category: "pole",
     name: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版',
     fullName: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版',
-    shortTitle: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版 {price}｜PETG・4色',
+    shortTitle: 'PLANTS POLE "2つの六角形" 19.5cm 樹脂版 {price}｜PETG 4色・PLA 6色',
     price: 220,
     image: "/products/product-pole2pla-black-wb1213.webp",
     ogImage: "/products/product-pole2pla-black-wb1213.webp",
@@ -1186,19 +1222,22 @@ export const PRODUCTS: Product[] = [
     ogHeight: 1200,
     baseUrl: `${SHOP}/items/159046887`,
     summary:
-      "高さ約19.5cmの、PETGを3Dプリントした小さな植物支柱です。亀甲竜やこれから蔓を伸ばす株に。幅約9.4cm、重さ約6g。ブラック／ホワイト／ライトグレー／ライトブルーの4色。",
+      `高さ約19.5cmの、PETGを3Dプリントした小さな植物支柱です。亀甲竜やこれから蔓を伸ばす株に。幅約9.4cm、重さ約6g。ブラック／ホワイト／ライトグレー／ライトブルーの4色（PETG）に、PLA樹脂の${PLA_SIX_SLASH}を加えた色です。`,
     lead:
-      "高さ約19.5cmの、3Dプリント樹脂製の小さな植物支柱です。亀甲竜やこれから蔓を伸ばす株に、4色から選べます。お届けは支柱1本のみです（写真の鉢・受け皿・植物は付属しません）。",
+      "高さ約19.5cmの、3Dプリント樹脂製の小さな植物支柱です。亀甲竜やこれから蔓を伸ばす株に、PETGの4色と PLA樹脂の6色から選べます。お届けは支柱1本のみです（写真の鉢・受け皿・植物は付属しません）。",
     pageStockNote:
       "ご注文を受けてから1本ずつ3Dプリントで製作します。発送の目安はご注文から5営業日ほどです。",
     height: "約19.5cm",
     heightLabel: "高さ",
     width: "約9.4cm（脚の間隔 約6cm）",
     weight: "約6g",
-    material: "PETG（3Dプリント。ライトブルーは半透明）",
+    material: `PETG（3Dプリント。ライトブルーは半透明）。${PLA_SIX_SLASH}は PLA樹脂`,
     extraSpecs: [
       { label: "挿し込み部", value: "約90mm（脚先から付け根まで）" },
-      { label: "耐熱の目安", value: "約70℃" },
+      { label: "耐熱の目安", value: "PETGの4色は約70℃。PLA樹脂の6色は約60℃" },
+    ],
+    gallery: [
+      { src: "/products/product-pole2pla-6colors.webp", alt: `PLANTS POLE "2つの六角形" 19.5cm 樹脂版の6色（${PLA_SIX_COMMA}・PLA樹脂）`, imageColor: true },
     ],
     plants: ["亀甲竜", "背の低い蔓性植物", "これから蔓を伸ばす株"],
     scenes: ["小鉢のワンポイントとして", "色違いの支柱として", "複数の鉢に並べて、色でそろえる"],
@@ -1206,7 +1245,7 @@ export const PRODUCTS: Product[] = [
       {
         heading: "樹脂版シリーズの選び方",
         paragraphs: [
-          "六角形2連・高さ約19.5cmの樹脂版 PLANTS POLE。PETG・3Dプリント製で軽く、色が選べます。樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色です。2つの六角形（220円・税込）は高さ約19.5cm。いまご覧の商品です。",
+          `六角形2連・高さ約19.5cmの樹脂版 PLANTS POLE。PETG・3Dプリント製で軽く、色が選べます。樹脂版は全2サイズで、どのサイズもブラック／ホワイト／ライトグレー／ライトブルーの4色（PETG）に、PLA樹脂の${PLA_SIX_SLASH}を加えた色です。2つの六角形（220円・税込）は高さ約19.5cm。いまご覧の商品です。`,
         ],
         link: {
           before: "3つの六角形（330円・税込）全長約22cm／幅約9.4cmは ",
@@ -1218,7 +1257,8 @@ export const PRODUCTS: Product[] = [
       {
         heading: "重さ・耐候性・お手入れ",
         paragraphs: [
-          "重さは約6gです。屋内向けです（耐熱の目安は約70℃）。濡れても傷みません。お手入れは乾いた布か、水で湿らせた布で拭いてください。",
+          "重さは約6gです。屋内向けです（PETGの4色の耐熱の目安は約70℃）。濡れても傷みません。お手入れは乾いた布か、水で湿らせた布で拭いてください。",
+          "リラキューパープル、レモンイエロー、アップルグリーン、ボーンホワイト、アイスブルー、サクラピンクは PLA樹脂です。耐熱の目安は約60℃です。ブラック、ホワイト、ライトグレー、ライトブルーは PETG のままです。",
           "3Dプリント品のため、表面にわずかな積層の跡や細かな色ムラがあります。",
         ],
       },

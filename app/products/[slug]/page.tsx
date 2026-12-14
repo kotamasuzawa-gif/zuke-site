@@ -7,7 +7,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import { PRODUCTS, CATEGORIES, PAIRINGS, productBySlug, publicProducts, isPublicProduct, yen, SHIPPING, withUtm, type CategoryKey } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import ProductColorImage from "@/app/components/ProductColorImage";
-import { soldColors, colorLabel, productImage, baseImage, shownProductAlt, type ColorKey } from "@/app/lib/colors";
+import { soldColors, colorLabel, productImage, sizedProductImage, baseImage, shownProductAlt, type ColorKey } from "@/app/lib/colors";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 // 2026-09-29 SEO R4: title の後半を固定の「観葉植物の園芸支柱」にしていたため、花瓶・鉢・留め具のページでも
@@ -84,6 +84,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ? p.gallery.map((g) => `${SITE}${g.src}`)
     : sold.length ? sold.map((c) => `${SITE}${productImage(p.slug, c)}`) : [`${SITE}${baseImage(p.slug)}`];
   const sizeImages = (p.details ?? []).flatMap((d) => d.images ?? []).map((im) => `${SITE}${im.src}`);
+  const galleryPhotos = p.gallery?.filter((g) => !g.imageColor) ?? [];
+  const galleryImageColors = p.gallery?.filter((g) => g.imageColor) ?? [];
+  // 2026-12-14: ギャラリーに無い色写真（追加6色、HEX POT の S）も image に入れる
+  const sizedColorImages = (p.colorSizes ?? [])
+    .filter((s) => s.key !== "m")
+    .flatMap((s) => sold.map((c) => `${SITE}${sizedProductImage(p.slug, c, s.key)}`));
+  const imageList = [...new Set([
+    `${SITE}${p.image}`,
+    ...galleryImages.filter((u) => u !== `${SITE}${p.image}`),
+    ...sold.map((c) => `${SITE}${productImage(p.slug, c)}`),
+    ...sizedColorImages,
+    ...sizeImages,
+  ])];
   // 2026-10-23 EC店長#12795: 全商品 InStock のハードコードをやめ、products.ts の soldOut で分岐。
   // 2026-10-23 SEO(#12803): 品切れの間は自社の商品ページを行き先にする。
   const offerFor = (price: number, url: string, name?: string) => ({
@@ -107,7 +120,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       // 2026-10-06 SEO: 色ボタンを出さない商品（丸鉢スタンドセット等・sold が空）は image が [] になりリッチリザルト対象外だった → BASE の1枚目で補う
       // 2026-11-19: 写真欄（gallery）がある商品は、その写真（BASE と同じ順）を登録する
       // 2026-11-20: M/S の寸法写真も登録する
-      image: [`${SITE}${p.image}`, ...galleryImages.filter((u) => u !== `${SITE}${p.image}`), ...sizeImages],
+      image: imageList,
       description: p.summary,
       sku: p.slug,
       url: `${SITE}/products/${p.slug}`,
@@ -159,6 +172,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             colors={sold}
             initial={(p.image.match(/-(black|white|lightgray)\.webp$/)?.[1] as ColorKey | undefined) ?? sold[0]}
             defaultImage={p.initialImage}
+            colorSizes={p.colorSizes}
           />
 
           <div>
@@ -378,13 +392,27 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         {p.gallery && p.gallery.length > 0 && (
           <section className="mt-16" aria-label="写真">
             <h2 className="text-base font-bold">写真</h2>
-            <ul className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-              {p.gallery.map((g) => (
-                <li key={g.src} className="relative aspect-square bg-[#fbfbfb]">
-                  <Image src={g.src} alt={g.alt} fill className="object-contain" sizes="(max-width: 768px) 50vw, 25vw" />
-                </li>
-              ))}
-            </ul>
+            {galleryPhotos.length > 0 && (
+              <ul className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                {galleryPhotos.map((g) => (
+                  <li key={g.src} className="relative aspect-square bg-[#fbfbfb]">
+                    <Image src={g.src} alt={g.alt} fill className="object-contain" sizes="(max-width: 768px) 50vw, 25vw" />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {galleryImageColors.length > 0 && (
+              <>
+                <ul className={`${galleryPhotos.length > 0 ? "mt-4" : "mt-6"} grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4`}>
+                  {galleryImageColors.map((g) => (
+                    <li key={g.src} className="relative aspect-square bg-[#fbfbfb]">
+                      <Image src={g.src} alt={g.alt} fill className="object-contain" sizes="(max-width: 768px) 50vw, 25vw" />
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-[13px] text-gray-500">写真は色のイメージです</p>
+              </>
+            )}
             {p.colorNames && p.colorNames.length > 0 && (
               <p className="mt-3 text-[13px] text-gray-500">カラー：{p.colorNames.join("、")}</p>
             )}
