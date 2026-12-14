@@ -4,6 +4,8 @@ export type ColorKey =
   | "white"
   | "lightgray"
   | "lightblue"
+  | "whitemarble"
+  | "translucent-blue"
   | "lilac-purple"
   | "lemon-yellow"
   | "apple-green"
@@ -23,6 +25,12 @@ export const LIGHT_BLUE: { key: ColorKey; label: string; swatch: string } = {
   swatch: "#8EC8E8",
 };
 export const COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [...COLORS, LIGHT_BLUE];
+// 2026-12-14: HEX POT だけの色名。一覧の色ボタン（COLORS / COLOR_DEFS）には足さない。
+// ホワイトマーブルはホワイトではなく、半透明ライトブルーはライトブルーではない。
+export const HEXPOT_ORIGINAL: { key: ColorKey; label: string; swatch: string }[] = [
+  { key: "whitemarble", label: "ホワイトマーブル", swatch: "#d4d2cd" },
+  { key: "translucent-blue", label: "半透明ライトブルー", swatch: "#4ea3e6" },
+];
 // 2026-12-14: 植欲ポットと同じ6色。一覧の色ボタン（COLORS / COLOR_DEFS）には足さない。
 // 写真が無い商品（アイアンなど）で押すと画像が割れるため。商品ページの soldColors だけに出す。
 export const PLA_SIX: { key: ColorKey; label: string; swatch: string }[] = [
@@ -33,7 +41,7 @@ export const PLA_SIX: { key: ColorKey; label: string; swatch: string }[] = [
   { key: "ice-blue", label: "アイスブルー", swatch: "#A3D8E1" },
   { key: "sakura-pink", label: "サクラピンク", swatch: "#E8AFCF" },
 ];
-export const ALL_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [...COLOR_DEFS, ...PLA_SIX];
+export const ALL_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [...COLOR_DEFS, ...HEXPOT_ORIGINAL, ...PLA_SIX];
 const PLA_SIX_KEYS = new Set<ColorKey>(PLA_SIX.map((c) => c.key));
 export const isPlaSixColor = (color: ColorKey | null): color is ColorKey =>
   color !== null && PLA_SIX_KEYS.has(color);
@@ -67,12 +75,29 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
     lightgray: "/products/product-pole2pla-lightgray-wb1213.webp",
     lightblue: "/products/product-pole2pla-lightblue-wb1213.webp",
   },
+  // 2026-12-14: HEX POT の従来色。新規の写真は足さず、商品ページに既にあるファイルを使う。
+  // 半透明ライトブルーの単色写真は無く、商品の1枚目（半透明ライトブルーとホワイトマーブルの並び）を使う。
+  // M/S 別の商品写真は従来色には無いので、サイズが S でも同じファイルを出す。
+  "hexpot-bold": {
+    whitemarble: "/products/hexpot-bold/01-whitemarble-front.webp",
+    black: "/products/hexpot-bold/05-black-set.webp",
+  },
+  "hexpot-lean": {
+    black: "/products/hexpot-lean/03-black-angle.webp",
+    whitemarble: "/products/hexpot-lean/02-whitemarble-front.webp",
+    "translucent-blue": "/products/product-hexpot-lean-base.webp",
+  },
 };
 export const productImage = (slug: string, color: ColorKey) =>
   COLOR_IMAGE[slug]?.[color] ?? `/products/product-${slug}-${hasColor(slug, color) ? color : "black"}.webp`;
 // M は product-{slug}-{color}.webp。S など別サイズは product-{slug}-{sizeKey}-{color}.webp。
-export const sizedProductImage = (slug: string, color: ColorKey, sizeKey?: string) =>
-  !sizeKey || sizeKey === "m" ? productImage(slug, color) : `/products/product-${slug}-${sizeKey}-${color}.webp`;
+export const sizedProductImage = (slug: string, color: ColorKey, sizeKey?: string) => {
+  if (!sizeKey || sizeKey === "m") return productImage(slug, color);
+  // HEX POT の従来色は S 用の商品写真が無い。無いパスを作ると画像が割れるので、ある写真のままにする。
+  const mapped = COLOR_IMAGE[slug]?.[color];
+  if ((slug === "hexpot-bold" || slug === "hexpot-lean") && mapped) return mapped;
+  return `/products/product-${slug}-${sizeKey}-${color}.webp`;
+};
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 最初に見せる写真は BASE の1枚目（product-<slug>-base.webp）。
 // 色のボタンを押したときだけ、その色の写真に切り替える（color が null の間は BASE の写真）
 // 2026-12-13 上り棒セットの1枚目を販売停止前の base.webp（黒）に戻した。白写真への差し替えは 2026-12-05 の販売停止に伴うもの。
@@ -111,11 +136,11 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   "hexwall-set": [],
   hexwallpot: [],
   hexwallplate: [],
-  // 2026-11-19 HEX POT BOLD はホワイトマーブル／ブラック。HEX POT LEAN（hexpot-lean）はブラック／ホワイトマーブル／半透明ライトブルー。
-  // COLORS に「ホワイトマーブル」「半透明ライトブルー」が無いので、その色はボタンに出さず写真欄に残す。
-  // 2026-12-14: 植欲ポットと同じ6色のボタンを足す。M の写真が色ボタン、S は商品の colorSizes。
-  "hexpot-bold": PLA_SIX.map((c) => c.key),
-  "hexpot-lean": PLA_SIX.map((c) => c.key),
+  // 2026-11-19 HEX POT BOLD はホワイトマーブル／ブラック。HEX POT LEAN はブラック／ホワイトマーブル／半透明ライトブルー。
+  // 2026-12-14: 従来色を先に、追加の6色をその後ろに出す。ボタンの並びは商品ごとにこの配列の順（ALL_COLOR_DEFS の順ではない）。
+  // 追加6色だけ M/S の写真がある。従来色は COLOR_IMAGE の既存写真。
+  "hexpot-bold": ["whitemarble", "black", ...PLA_SIX.map((c) => c.key)],
+  "hexpot-lean": ["black", "whitemarble", "translucent-blue", ...PLA_SIX.map((c) => c.key)],
   // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色（ライトブルーは半透明）
   // 2026-12-14: 同じ6色を追加。既存4色の写真はそのまま。素材名はサイトに出さない。
   pole3pla: ["black", "white", "lightgray", "lightblue", ...PLA_SIX.map((c) => c.key)],
@@ -137,11 +162,13 @@ const NO_PHOTO_COLORS: Record<string, ColorKey[]> = {
   "hexpot-lean": ["black", "white", "lightgray"],
 };
 const LIGHTBLUE_SLUGS = new Set(["pole3pla", "pole2pla"]);
+const HEXPOT_ORIGINAL_KEYS = new Set<ColorKey>(HEXPOT_ORIGINAL.map((c) => c.key));
 export const hasColorPhoto = (slug: string, color: ColorKey | null): color is ColorKey =>
   color !== null
   && !(NO_PHOTO_COLORS[slug] ?? []).includes(color)
   && (color !== "lightblue" || LIGHTBLUE_SLUGS.has(slug))
-  && (!PLA_SIX_KEYS.has(color) || PLA_SIX_SLUGS.has(slug));
+  && (!PLA_SIX_KEYS.has(color) || PLA_SIX_SLUGS.has(slug))
+  && (!HEXPOT_ORIGINAL_KEYS.has(color) || Boolean(COLOR_IMAGE[slug]?.[color]));
 /** そのページにライトブルーの商品があるときだけ4色目のボタンを出す */
 export const listingColors = (slugs: string[]) =>
   slugs.some((s) => soldColors(s).includes("lightblue")) ? COLOR_DEFS : COLORS;
