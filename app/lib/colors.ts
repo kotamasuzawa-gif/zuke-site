@@ -101,6 +101,7 @@ export const sizedProductImage = (slug: string, color: ColorKey, sizeKey?: strin
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 最初に見せる写真は BASE の1枚目（product-<slug>-base.webp）。
 // 色のボタンを押したときだけ、その色の写真に切り替える（color が null の間は BASE の写真）
 // 2026-12-13 上り棒セットの1枚目を販売停止前の base.webp（黒）に戻した。白写真への差し替えは 2026-12-05 の販売停止に伴うもの。
+// 2026-12-22: 上り棒セットの代表画像は白背景の黒単体（product-noboribo-base.webp）。植物が絡んだアップは商品ページ写真欄の最後尾。
 // 2026-12-13: アイアン4型の1枚目と、樹脂版2連・3連の1枚目（黒）を白背景の BASE 写真に差し替え。
 // 同じファイル名のまま中身を替えると /_next/image が古い絵を出すため、ファイル名を分けた。
 const BASE_IMAGE: Record<string, string> = {

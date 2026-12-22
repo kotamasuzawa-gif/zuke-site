@@ -84,8 +84,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ? p.gallery.map((g) => `${SITE}${g.src}`)
     : sold.length ? sold.map((c) => `${SITE}${productImage(p.slug, c)}`) : [`${SITE}${baseImage(p.slug)}`];
   const sizeImages = (p.details ?? []).flatMap((d) => d.images ?? []).map((im) => `${SITE}${im.src}`);
-  const galleryPhotos = p.gallery?.filter((g) => !g.imageColor) ?? [];
-  const galleryImageColors = p.gallery?.filter((g) => g.imageColor) ?? [];
+  const galleryHasColorImages = p.gallery?.some((g) => g.imageColor) ?? false;
   // 2026-12-14: ギャラリーに無い色写真（追加6色、HEX POT の S）も image に入れる
   const sizedColorImages = (p.colorSizes ?? [])
     .filter((s) => s.key !== "m")
@@ -389,29 +388,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         )}
 
         {/* 2026-11-19: 色ボタンで切り替えられない色名（ホワイトマーブル）の商品は、BASE と同じ順で写真を並べる */}
+        {/* 2026-12-22: 色イメージ写真を後ろの別グリッドへ分けず、gallery の配列順のまま出す。上り棒セットは植物アップを最後尾にするため */}
         {p.gallery && p.gallery.length > 0 && (
           <section className="mt-16" aria-label="写真">
             <h2 className="text-base font-bold">写真</h2>
-            {galleryPhotos.length > 0 && (
-              <ul className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-                {galleryPhotos.map((g) => (
-                  <li key={g.src} className="relative aspect-square bg-[#fbfbfb]">
-                    <Image src={g.src} alt={g.alt} fill className="object-contain" sizes="(max-width: 768px) 50vw, 25vw" />
-                  </li>
-                ))}
-              </ul>
-            )}
-            {galleryImageColors.length > 0 && (
-              <>
-                <ul className={`${galleryPhotos.length > 0 ? "mt-4" : "mt-6"} grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4`}>
-                  {galleryImageColors.map((g) => (
-                    <li key={g.src} className="relative aspect-square bg-[#fbfbfb]">
-                      <Image src={g.src} alt={g.alt} fill className="object-contain" sizes="(max-width: 768px) 50vw, 25vw" />
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-[13px] text-gray-500">写真は色のイメージです</p>
-              </>
+            <ul className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+              {p.gallery.map((g) => (
+                <li key={g.src} className="relative aspect-square bg-[#fbfbfb]">
+                  <Image src={g.src} alt={g.alt} fill className="object-contain" sizes="(max-width: 768px) 50vw, 25vw" />
+                </li>
+              ))}
+            </ul>
+            {galleryHasColorImages && (
+              <p className="mt-3 text-[13px] text-gray-500">写真は色のイメージです</p>
             )}
             {p.colorNames && p.colorNames.length > 0 && (
               <p className="mt-3 text-[13px] text-gray-500">カラー：{p.colorNames.join("、")}</p>
