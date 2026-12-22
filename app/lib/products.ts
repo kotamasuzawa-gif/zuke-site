@@ -772,6 +772,7 @@ export const PRODUCTS: Product[] = [
     price: 3980,
     // 2026-12-13 ブラック再販。1枚目とOGは販売停止前（29e4a17 の直前）の黒写真へ戻した。
     // 停止中は product-noboribo-white.webp を1枚目・OG（1200×1200）にしていた。画像ファイルは上書きしていない。
+    // 2026-12-22: BASE の1枚目は白背景の黒単体。一覧・商品ページ・OG の代表画像も同じ白背景の黒単体のままにする。
     image: "/products/product-noboribo-base.webp",
     ogImage: "/products/product-noboribo-og-wide.jpg",
     ogWidth: 1200,
@@ -786,7 +787,8 @@ export const PRODUCTS: Product[] = [
     // 19.5/35/39cm の支柱より小さく見えていた。BASE 4枚目のサイズ図の確定値（全高 約28.5cm）に差し替え。
     height: "全高 約28.5cm（受け皿の底〜一番上の六角形まで）",
     width: "六角形・鉢 対辺約69mm／受け皿は鉢に合わせた六角形",
-    // 2026-10-24 product-dev: BASE 162757270 の4枚目と同じ図（本番の実バイトを自前ホストに保存）
+    // 2026-10-24 product-dev: BASE 162757270 のサイズ図（全高 約28.5cm）。本番の実バイトを自前ホストに保存。
+    // 2026-12-22: BASE ではこの図が3枚目。写真欄にも同じ図を出す。
     sizeImage: {
       src: "/products/base-162757270-04-size.jpg",
       alt: 'PLANTS POLE 上り棒セット "3つの六角形" の寸法図。全高 約28.5cm、六角鉢の高さ 9.5cm、六角形1個の外形 6.9cm。',
@@ -835,8 +837,22 @@ export const PRODUCTS: Product[] = [
         ],
       },
     ],
+    // 2026-12-22: BASE と同じ順。白背景の黒単体・白単体・サイズ図などを先に出し、
+    // 植物が絡んだ黒の上り棒アップは最後尾。BASE 5枚目の線画は「全高 約21.7cm」で、
+    // 商品記載の全高 約28.5cm と食い違うため写真欄には載せない。
     gallery: [
+      { src: "/products/product-noboribo-base.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ブラック）を白背景で正面から見たところ' },
+      { src: "/products/product-noboribo-white.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ホワイト）を白背景で正面から見たところ' },
+      { src: "/products/base-162757270-04-size.jpg", alt: 'PLANTS POLE 上り棒セット "3つの六角形" の寸法図。全高 約28.5cm、六角鉢の高さ 9.5cm、六角形1個の外形 6.9cm。' },
+      { src: "/products/noboribo/04-lightgray-white.jpg", alt: "上り棒セットのライトグレーとホワイトの違い。ライトグレーはやや青みのあるグレー、ホワイトは少し黄みのオフホワイト" },
       { src: "/products/product-noboribo-6colors.webp", alt: `PLANTS POLE 上り棒セット "3つの六角形" の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-noboribo-lilac-purple.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（リラキューパープル）。写真は色のイメージです', imageColor: true },
+      { src: "/products/product-noboribo-lemon-yellow.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（レモンイエロー）。写真は色のイメージです', imageColor: true },
+      { src: "/products/product-noboribo-apple-green.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（アップルグリーン）。写真は色のイメージです', imageColor: true },
+      { src: "/products/product-noboribo-bone-white.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ボーンホワイト）。写真は色のイメージです', imageColor: true },
+      { src: "/products/product-noboribo-ice-blue.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（アイスブルー）。写真は色のイメージです', imageColor: true },
+      { src: "/products/product-noboribo-sakura-pink.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（サクラピンク）。写真は色のイメージです', imageColor: true },
+      { src: "/products/noboribo/13-inuse-closeup.jpg", alt: "植物の茎が絡んだブラックの上り棒セットのアップ。六角格子の内側に水苔が見える" },
     ],
   },
   {
