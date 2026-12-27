@@ -387,6 +387,37 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
+        {/* 2026-12-27: HEX POT LEAN / BOLD の新型3D映像。サイズ選択の下・写真欄の上に全幅で出す。
+            既存の howtoVideo（右カラム・操作なし）とは別に、一時停止・シーク・拡大ができるよう controls を付ける。 */}
+        {p.productVideo && (
+          <section className="mt-16" aria-label={p.productVideo.heading}>
+            <h2 className="text-base font-bold">{p.productVideo.heading}</h2>
+            <figure className="m-0 mt-6 w-full max-w-full">
+              <div className="aspect-video w-full max-w-full overflow-hidden bg-[#f4f4f4]">
+                <video
+                  className="block h-full w-full max-w-full object-contain"
+                  src={p.productVideo.src}
+                  poster={p.productVideo.poster}
+                  width={1920}
+                  height={1080}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="metadata"
+                  aria-label={p.productVideo.label}
+                >
+                  お使いのブラウザでは動画を再生できません。
+                </video>
+              </div>
+              <figcaption className="mt-3 text-[13px] leading-relaxed text-gray-500">
+                {p.productVideo.caption}
+              </figcaption>
+            </figure>
+          </section>
+        )}
+
         {/* 2026-11-19: 色ボタンで切り替えられない色名（ホワイトマーブル）の商品は、BASE と同じ順で写真を並べる */}
         {/* 2026-12-22: 色イメージ写真を後ろの別グリッドへ分けず、gallery の配列順のまま出す。上り棒セットは植物アップを最後尾にするため */}
         {p.gallery && p.gallery.length > 0 && (
