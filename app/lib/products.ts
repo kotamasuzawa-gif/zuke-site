@@ -491,6 +491,7 @@ export const PRODUCTS: Product[] = [
     // 2026-11-20 増澤さん承認: 今の大きさを Lサイズ（当時の商品名 HEX POT BOLD L・BASE 166371542・3,780円）と明記し、
     // Sサイズ（HEX POT BOLD S・BASE 166527833・2,480円）を同じページに追加。ページURLは /products/hexpot-bold のまま。
     // 2026-11-22 増澤さん承認: 大きい方の表記を Mサイズ（HEX POT BOLD M）に変更。寸法・価格・BASEのリンク・ページURL・画像ファイルは変えない。表示タイトルは sizes から組み立てる。
+    // 2026-12-27: 正規仕様（差し込み口付き）の確定STL計測寸法へ更新。写真・価格・カラーは変えない。
     slug: "hexpot-bold",
     kind: "pla",
     category: "pot",
@@ -512,10 +513,12 @@ export const PRODUCTS: Product[] = [
         price: 2980,
         baseUrl: `${SHOP}/items/166371542`,
         lines: [
-          "本体：対辺117mm（角から角まで135mm）、高さ77mm",
-          "セットの高さ：104mm",
-          "受け皿：一辺120mm、高さ16mm",
-          "土の量：約650ml（4号鉢弱が目安）",
+          "本体外寸：対辺71.01mm（角から角まで81.06mm）",
+          "内寸開口部：対辺65.41mm（角から角まで74.59mm）",
+          "内側の深さ目安：90.6mm",
+          "本体高さ：77.0mm",
+          "セット全高：104.0mm",
+          "受け皿外寸：95.33×94.68×16.0mm",
           `カラー：ホワイトマーブル、ブラック、${PLA_SIX_COMMA}`,
         ],
       },
@@ -525,21 +528,27 @@ export const PRODUCTS: Product[] = [
         price: 1980,
         baseUrl: `${SHOP}/items/166527833`,
         lines: [
-          "本体：対辺94mm（角から角まで108mm）、高さ62mm",
-          "セットの高さ：83mm",
-          "受け皿：96mm",
-          "土の量：約320ml",
+          "本体外寸：対辺69.86mm（角から角まで79.92mm）",
+          "内寸開口部：対辺65.38mm（角から角まで74.75mm）",
+          "内側の深さ目安：72.5mm",
+          "本体高さ：61.6mm",
+          "セット全高：83.2mm",
+          "受け皿外寸：93.82×93.17×12.8mm",
           `カラー：ブラック、ホワイトマーブル、${PLA_SIX_COMMA}`,
         ],
       },
     ],
     summary:
-      `3Dプリントで作った、ぼってりした形の六角形スリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT BOLD M（Mサイズ）は対辺117mm・高さ77mm・土の量約650ml、2,980円。HEX POT BOLD S（Sサイズ）は対辺94mm・高さ62mm・土の量約320ml、1,980円。ホワイトマーブル／ブラック／${PLA_SIX_SLASH}。ご注文から7日以内に発送します。`,
+      `3Dプリントで作った、ぼってりした形の六角形スリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。内側の向かい合う2面に、樹脂版「2つの六角形」「3つの六角形」を差し込める差し込み口（深さ30mm）があります。HEX POT BOLD M（Mサイズ）は本体外寸の対辺71.01mm・本体高さ77.0mm・セット全高104.0mm、2,980円。HEX POT BOLD S（Sサイズ）は本体外寸の対辺69.86mm・本体高さ61.6mm・セット全高83.2mm、1,980円。受け皿は HEX POT LEAN とサイズ共通です。ホワイトマーブル／ブラック／${PLA_SIX_SLASH}。ご注文から7日以内に発送します。`,
     lead:
-      "3Dプリントで作った、ぼってりした形の六角形スリット鉢です。本体、外せる底部、格子、受け皿の4つがセットになっています。HEX POT BOLD M（Mサイズ）と HEX POT BOLD S（Sサイズ）があります。",
-    height: "Mサイズ 本体77mm・セット104mm／Sサイズ 本体62mm・セット83mm",
-    width: "Mサイズ 対辺117mm（角から角まで135mm）／Sサイズ 対辺94mm（角から角まで108mm）・受け皿96mm",
+      "3Dプリントで作った、ぼってりした形の六角形スリット鉢です。本体、外せる底部、格子、受け皿の4つがセットになっています。内側の向かい合う2面に、樹脂版「2つの六角形」「3つの六角形」をそのまま差し込める差し込み口（深さ30mm）があります。HEX POT BOLD M（Mサイズ）と HEX POT BOLD S（Sサイズ）があります。",
+    height: "Mサイズ 本体77.0mm・セット104.0mm／Sサイズ 本体61.6mm・セット83.2mm",
+    width: "Mサイズ 対辺71.01mm（角から角まで81.06mm）／Sサイズ 対辺69.86mm（角から角まで79.92mm）",
     material: "3Dプリント",
+    extraSpecs: [
+      { label: "差し込み口", value: "深さ30mm・向かい合う2面。樹脂版「2つの六角形」「3つの六角形」を差し込めます" },
+      { label: "受け皿", value: "LEANとサイズ共通。Mは95.33×94.68×16.0mm、Sは93.82×93.17×12.8mm。側面ロゴは「ZUKE」" },
+    ],
     colorNames: ["ホワイトマーブル", "ブラック", ...PLA_SIX.map((c) => c.label)],
     colorSizes: [
       { key: "m", label: "Mサイズ" },
@@ -551,28 +560,32 @@ export const PRODUCTS: Product[] = [
         images: [
           {
             src: "/products/hexpot-bold/09-bold-l-s-pair-dim-l.webp",
-            alt: "HEX POT BOLD のMサイズとSサイズを並べた寸法写真（ホワイトマーブル）。左のMサイズ（HEX POT BOLD M）はセットの高さ104mm、右のSサイズ（HEX POT BOLD S）は83mm",
+            alt: "HEX POT BOLD のMサイズとSサイズを並べた寸法写真（ホワイトマーブル）",
             width: 1200,
             height: 1200,
           },
           {
             src: "/products/hexpot-bold/10-bold-s-dim.webp",
-            alt: "HEX POT BOLD S（Sサイズ・ホワイトマーブル）の寸法。本体の対辺94mm、セットの高さ83mm、受け皿96mm",
+            alt: "HEX POT BOLD S（Sサイズ・ホワイトマーブル）の寸法写真",
             width: 1200,
             height: 1200,
           },
         ],
         paragraphs: [
           "HEX POT BOLD M（Mサイズ）",
-          "本体：対辺117mm（角から角まで135mm）、高さ77mm",
-          "受け皿を含むセットの高さ：104mm",
-          "受け皿：一辺120mm、高さ16mm",
-          "土の量：約650ml（4号鉢弱が目安です）",
+          "本体外寸：対辺71.01mm（角から角まで81.06mm）",
+          "内寸開口部：対辺65.41mm（角から角まで74.59mm）",
+          "内側の深さ目安：90.6mm",
+          "本体高さ：77.0mm",
+          "受け皿を含むセット全高：104.0mm",
+          "受け皿外寸：95.33×94.68×16.0mm（HEX POT LEAN Mと共通）",
           "HEX POT BOLD S（Sサイズ）",
-          "本体：対辺94mm（角から角まで108mm）、高さ62mm",
-          "受け皿を含むセットの高さ：83mm",
-          "受け皿：96mm",
-          "土の量：約320ml",
+          "本体外寸：対辺69.86mm（角から角まで79.92mm）",
+          "内寸開口部：対辺65.38mm（角から角まで74.75mm）",
+          "内側の深さ目安：72.5mm",
+          "本体高さ：61.6mm",
+          "受け皿を含むセット全高：83.2mm",
+          "受け皿外寸：93.82×93.17×12.8mm（HEX POT LEAN Sと共通）",
         ],
       },
       {
@@ -581,6 +594,14 @@ export const PRODUCTS: Product[] = [
           "本体、外せる底部、格子、受け皿",
           "底部は本体に差し込み、ひねって留めます。",
           "底のスリットには鉢底ネットを敷いてお使いください。",
+          "受け皿は HEX POT LEAN とサイズ共通です。Mサイズは HEX POT LEAN M と同じ受け皿、Sサイズは HEX POT LEAN S と同じ受け皿です。側面のロゴは「ZUKE」です。",
+        ],
+      },
+      {
+        heading: "差し込み口",
+        paragraphs: [
+          "内側の向かい合う2面に、六角形の樹脂支柱をそのまま差し込める差し込み口があります。深さは30mmで、Mサイズ・Sサイズとも共通です。",
+          "差し込めるのは、樹脂版「2つの六角形」と樹脂版「3つの六角形」です。支柱は付属しません。",
         ],
       },
       {
@@ -590,8 +611,7 @@ export const PRODUCTS: Product[] = [
       {
         heading: "ご注意",
         paragraphs: [
-          "支柱の差込口はありません。",
-          "本体の角が受け皿より少し外に出ています。水やりは鉢の内側に向けてください。",
+          "水やりは鉢の内側に向けてください。",
         ],
         // BASE の最後の2行（商品名と https://shop.zukeplants.com/items/166191532）は、サイト内の商品ページへのリンクにする
         link: {
@@ -618,9 +638,10 @@ export const PRODUCTS: Product[] = [
       { src: "/products/product-hexpot-bold-6colors.webp", alt: `HEX POT BOLD M の6色（${PLA_SIX_COMMA}）`, imageColor: true },
       { src: "/products/product-hexpot-bold-s-6colors.webp", alt: `HEX POT BOLD S の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
-    plants: ["Mサイズは土の量約650ml（4号鉢弱）。Sサイズは約320ml"],
+    plants: ["樹脂版の支柱を差して育てる株", "ホヤ", "小ぶりの蔓性植物"],
     scenes: [
       "ぼってりした六角形の鉢を、受け皿ごと棚やテーブルに置く",
+      "内側の差し込み口に、樹脂版「2つの六角形」または「3つの六角形」を差す",
       `ホワイトマーブル、ブラック、${PLA_SIX_COMMA}から選ぶ`,
       "外せる底部と格子で、底のスリットから水を抜く",
     ],
@@ -637,6 +658,7 @@ export const PRODUCTS: Product[] = [
     // 2026-11-20 増澤さん承認: 今の大きさを Lサイズ（当時の商品名 HEX POT LEAN L・BASE 166191532・3,780円）と明記し、
     // Sサイズ（HEX POT LEAN S・BASE 166527777・2,480円）を同じページに追加。ページURLは /products/hexpot-lean のまま。
     // 2026-11-22 増澤さん承認: 大きい方の表記を Mサイズ（HEX POT LEAN M）に変更。寸法・価格・BASEのリンク・ページURL・画像ファイルは変えない。表示タイトルは sizes から組み立てる。
+    // 2026-12-27: 正規仕様（差し込み口付き）の確定STL計測寸法へ更新。写真・価格・カラーは変えない。
     slug: "hexpot-lean",
     kind: "pla",
     category: "pot",
@@ -658,8 +680,12 @@ export const PRODUCTS: Product[] = [
         price: 2980,
         baseUrl: `${SHOP}/items/166191532`,
         lines: [
-          "本体：対辺90mm、高さ100mm",
-          "セットの高さ：134mm",
+          "本体外寸：対辺71.01mm（角から角まで81.06mm）",
+          "内寸開口部：対辺65.41mm（角から角まで74.59mm）",
+          "内側の深さ目安：120.6mm",
+          "本体高さ：107.0mm",
+          "セット全高：134.0mm",
+          "受け皿外寸：95.33×94.68×16.0mm",
           `カラー：ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}`,
         ],
       },
@@ -669,21 +695,27 @@ export const PRODUCTS: Product[] = [
         price: 1980,
         baseUrl: `${SHOP}/items/166527777`,
         lines: [
-          "本体：対辺72mm、高さ86mm",
-          "セットの高さ：107mm",
-          "受け皿：96mm",
-          "土の量：約315ml",
+          "本体外寸：対辺69.86mm（角から角まで79.92mm）",
+          "内寸開口部：対辺65.38mm（角から角まで74.75mm）",
+          "内側の深さ目安：96.5mm",
+          "本体高さ：85.6mm",
+          "セット全高：107.2mm",
+          "受け皿外寸：93.82×93.17×12.8mm",
           `カラー：ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}`,
         ],
       },
     ],
     summary:
-      `3Dプリントで作った六角形のスリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。HEX POT LEAN M（Mサイズ）は対辺90mm・高さ100mm・セットの高さ134mm、2,980円。HEX POT LEAN S（Sサイズ）は対辺72mm・高さ86mm・セットの高さ107mm・土の量約315ml、1,980円。ブラック／ホワイトマーブル／半透明ライトブルー／${PLA_SIX_SLASH}。ご注文から7日以内に発送します。`,
+      `3Dプリントで作った六角形のスリット鉢。本体・外せる底部・格子・受け皿の4つのセットです。内側の向かい合う2面に、樹脂版「2つの六角形」「3つの六角形」を差し込める差し込み口（深さ30mm）があります。HEX POT LEAN M（Mサイズ）は本体外寸の対辺71.01mm・本体高さ107.0mm・セット全高134.0mm、2,980円。HEX POT LEAN S（Sサイズ）は本体外寸の対辺69.86mm・本体高さ85.6mm・セット全高107.2mm、1,980円。受け皿は HEX POT BOLD とサイズ共通です。ブラック／ホワイトマーブル／半透明ライトブルー／${PLA_SIX_SLASH}。ご注文から7日以内に発送します。`,
     lead:
-      "3Dプリントで作った六角形のスリット鉢です。本体、外せる底部、格子、受け皿の4つがセットになっています。HEX POT LEAN M（Mサイズ）と HEX POT LEAN S（Sサイズ）があります。",
-    height: "Mサイズ 本体100mm・セット134mm／Sサイズ 本体86mm・セット107mm",
-    width: "Mサイズ 対辺90mm／Sサイズ 対辺72mm・受け皿96mm",
+      "3Dプリントで作った六角形のスリット鉢です。本体、外せる底部、格子、受け皿の4つがセットになっています。内側の向かい合う2面に、樹脂版「2つの六角形」「3つの六角形」をそのまま差し込める差し込み口（深さ30mm）があります。HEX POT LEAN M（Mサイズ）と HEX POT LEAN S（Sサイズ）があります。",
+    height: "Mサイズ 本体107.0mm・セット134.0mm／Sサイズ 本体85.6mm・セット107.2mm",
+    width: "Mサイズ 対辺71.01mm（角から角まで81.06mm）／Sサイズ 対辺69.86mm（角から角まで79.92mm）",
     material: "3Dプリント",
+    extraSpecs: [
+      { label: "差し込み口", value: "深さ30mm・向かい合う2面。樹脂版「2つの六角形」「3つの六角形」を差し込めます" },
+      { label: "受け皿", value: "BOLDとサイズ共通。Mは95.33×94.68×16.0mm、Sは93.82×93.17×12.8mm。側面ロゴは「ZUKE」" },
+    ],
     colorNames: ["ブラック", "ホワイトマーブル", "半透明ライトブルー", ...PLA_SIX.map((c) => c.label)],
     colorSizes: [
       { key: "m", label: "Mサイズ" },
@@ -695,38 +727,54 @@ export const PRODUCTS: Product[] = [
         images: [
           {
             src: "/products/hexpot-lean/07-lean-l-s-pair-dim-l.webp",
-            alt: "HEX POT LEAN のMサイズとSサイズを並べた寸法写真（ホワイトマーブル）。左のMサイズ（HEX POT LEAN M）はセットの高さ134mm、右のSサイズ（HEX POT LEAN S）は107mm",
+            alt: "HEX POT LEAN のMサイズとSサイズを並べた寸法写真（ホワイトマーブル）",
             width: 1200,
             height: 1200,
           },
           {
             src: "/products/hexpot-lean/08-lean-s-set-dim.webp",
-            alt: "HEX POT LEAN S（Sサイズ・ホワイトマーブル）の寸法。本体の対辺72mm、セットの高さ107mm、受け皿96mm",
+            alt: "HEX POT LEAN S（Sサイズ・ホワイトマーブル）の寸法写真",
             width: 1200,
             height: 1200,
           },
         ],
         paragraphs: [
           "HEX POT LEAN M（Mサイズ）",
-          "本体：対辺90mm、高さ100mm",
-          "受け皿を含むセットの高さ：134mm",
+          "本体外寸：対辺71.01mm（角から角まで81.06mm）",
+          "内寸開口部：対辺65.41mm（角から角まで74.59mm）",
+          "内側の深さ目安：120.6mm",
+          "本体高さ：107.0mm",
+          "受け皿を含むセット全高：134.0mm",
+          "受け皿外寸：95.33×94.68×16.0mm（HEX POT BOLD Mと共通）",
           `カラー：ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}`,
           "HEX POT LEAN S（Sサイズ）",
-          "本体：対辺72mm、高さ86mm",
-          "受け皿を含むセットの高さ：107mm",
-          "受け皿：96mm",
-          "土の量：約315ml",
+          "本体外寸：対辺69.86mm（角から角まで79.92mm）",
+          "内寸開口部：対辺65.38mm（角から角まで74.75mm）",
+          "内側の深さ目安：96.5mm",
+          "本体高さ：85.6mm",
+          "受け皿を含むセット全高：107.2mm",
+          "受け皿外寸：93.82×93.17×12.8mm（HEX POT BOLD Sと共通）",
           `カラー：ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}`,
         ],
       },
       {
         heading: "セット内容",
-        paragraphs: ["本体、外せる底部、格子、受け皿"],
+        paragraphs: [
+          "本体、外せる底部、格子、受け皿",
+          "受け皿は HEX POT BOLD とサイズ共通です。Mサイズは HEX POT BOLD M と同じ受け皿、Sサイズは HEX POT BOLD S と同じ受け皿です。側面のロゴは「ZUKE」です。",
+        ],
+      },
+      {
+        heading: "差し込み口",
+        paragraphs: [
+          "内側の向かい合う2面に、六角形の樹脂支柱をそのまま差し込める差し込み口があります。深さは30mmで、Mサイズ・Sサイズとも共通です。",
+          "差し込めるのは、樹脂版「2つの六角形」と樹脂版「3つの六角形」です。支柱は付属しません。",
+        ],
       },
       {
         heading: "ご注意",
         paragraphs: [
-          "支柱の差込口はありません。支柱を立てたい場合は、ほかの六角鉢シリーズをご覧ください。",
+          "水やりは鉢の内側に向けてください。",
         ],
         // 公開ページの説明文には無い。増澤さん「LEAN側からもBOLDを案内してよい」のため、ご注意のあとに1行だけ足す。
         link: {
@@ -751,9 +799,10 @@ export const PRODUCTS: Product[] = [
       { src: "/products/product-hexpot-lean-6colors.webp", alt: `HEX POT LEAN M の6色（${PLA_SIX_COMMA}）`, imageColor: true },
       { src: "/products/product-hexpot-lean-s-6colors.webp", alt: `HEX POT LEAN S の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
-    plants: ["支柱を差さずに育てる株"],
+    plants: ["樹脂版の支柱を差して育てる株", "ホヤ", "小ぶりの蔓性植物"],
     scenes: [
-      "Mサイズ（対辺90mm・高さ100mm）か、Sサイズ（対辺72mm・高さ86mm）を、格子付きの受け皿に乗せる",
+      "Mサイズ（対辺71.01mm・本体高さ107.0mm）か、Sサイズ（対辺69.86mm・本体高さ85.6mm）を、格子付きの受け皿に乗せる",
+      "内側の差し込み口に、樹脂版「2つの六角形」または「3つの六角形」を差す",
       `ブラック、ホワイトマーブル、半透明ライトブルー、${PLA_SIX_COMMA}から選ぶ`,
     ],
   },
@@ -1317,7 +1366,7 @@ export const CATEGORIES: { key: CategoryKey; label: string; lead: string }[] = [
   { key: "climb", label: "登り棒", lead: "水苔やネコチップを詰めて、気根を這わせて育てる六角形の登り棒（モス支柱）。専用の六角鉢に挿して自立します。" },
   // 2026-10-18 増澤さん「LPに新しくハンギングカテゴリを追加」
   { key: "hanging", label: "ハンギング", lead: "S字フックで吊るして、水苔で着生植物を育てる六角形のハンギング鉢。" },
-  { key: "pot", label: "鉢・セット", lead: "支柱の差込口付き六角鉢と受け皿、支柱とのセット。差込口のない六角形のスリット鉢「HEX POT BOLD」と「HEX POT LEAN」も。" },
+  { key: "pot", label: "鉢・セット", lead: "支柱の差込口付き六角鉢と受け皿、支柱とのセット。樹脂版の支柱を差し込める六角形のスリット鉢「HEX POT BOLD」と「HEX POT LEAN」も。" },
   { key: "tool", label: "園芸道具", lead: "小鉢の植え替え・土入れに使う、3Dプリント製の小さな道具。" },
 ];
 export type CollectionKey = MaterialKind | CategoryKey;
@@ -1349,7 +1398,7 @@ const COLLECTION_SEO: Record<CollectionKey, { seoTitle: string; seoDescription: 
   },
   pot: {
     seoTitle: "支柱が差せる六角鉢・鉢と支柱のセット",
-    seoDescription: "鉢の内側に支柱の差込口がある六角形の鉢と受け皿、PLANTS POLE とのセット。差し込むだけで支柱が固定でき、植物タグ用のポケット付き。樹脂・3Dプリント製で、小さな蔓性植物や若い株に。",
+    seoDescription: "鉢の内側に支柱の差込口がある六角形の鉢と受け皿、PLANTS POLE とのセット。差し込むだけで支柱が固定できます。樹脂版の支柱を差し込める六角形スリット鉢「HEX POT BOLD」「HEX POT LEAN」もあります。樹脂・3Dプリント製で、小さな蔓性植物や若い株に。",
   },
   tool: {
     seoTitle: "小鉢用の土入れスコップ・園芸道具",
@@ -1417,10 +1466,24 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   pole3pla: [
     { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
     { slug: "pole2pla", note: "同じ樹脂版の2連（約19.5cm）。小鉢に" },
+    { slug: "hexpot-lean", note: "内側の差し込み口に、そのまま差し込めます" },
+    { slug: "hexpot-bold", note: "内側の差し込み口に、そのまま差し込めます" },
   ],
   pole2pla: [
     { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
     { slug: "pole3pla", note: "同じ樹脂版の3連（約22cm）" },
+    { slug: "hexpot-lean", note: "内側の差し込み口に、そのまま差し込めます" },
+    { slug: "hexpot-bold", note: "内側の差し込み口に、そのまま差し込めます" },
+  ],
+  "hexpot-lean": [
+    { slug: "pole2pla", note: "内側の差し込み口に、そのまま差し込めます" },
+    { slug: "pole3pla", note: "内側の差し込み口に、そのまま差し込めます" },
+    { slug: "hexpot-bold", note: "同じ差し込み口付き。ぼってりした形のスリット鉢" },
+  ],
+  "hexpot-bold": [
+    { slug: "pole2pla", note: "内側の差し込み口に、そのまま差し込めます" },
+    { slug: "pole3pla", note: "内側の差し込み口に、そのまま差し込めます" },
+    { slug: "hexpot-lean", note: "同じ差し込み口付き。縦長の形のスリット鉢" },
   ],
   noboribo: [
     { slug: "scoop", note: "六角鉢への土入れに" },
