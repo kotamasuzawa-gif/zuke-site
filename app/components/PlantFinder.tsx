@@ -70,13 +70,13 @@ const TREE: Step = {
     { id: "climb", label: "気根を這わせて大きく育てたい", sub: "水苔を詰める登り棒（モス支柱）", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
     { id: "hang", label: "吊るして飾りたい", sub: "S字フックで窓辺や棚に", result: { slugs: ["hexhanging", "hexwall-set", "hexwallplate"], collection: "hanging", collectionLabel: "ハンギング" } },
     {
-      id: "pot", label: "鉢ごとそろえたい", sub: "HEX POT LEAN・HEX POT BOLD",
+      id: "pot", label: "鉢ごとそろえたい", sub: "HEX POT LEAN S 支柱セット（差込口付き）",
       next: {
         en: "SET",
-        q: "支柱もいっしょに？",
+        q: "どんな育て方ですか？",
         options: [
-          { id: "set", label: "鉢と支柱のセット", sub: "届いてすぐ仕立てられる", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
-          { id: "only", label: "鉢だけ", sub: "Sサイズは樹脂版の支柱と合わせる", result: { slugs: ["hexpot-lean", "hexpot-bold"], collection: "pot", collectionLabel: "鉢・セット", note: "Sサイズ（LEAN S・BOLD S）は差込口付きで受け皿共通です。Mサイズに支柱の差込口はありません。" } },
+          { id: "set", label: "鉢と支柱をそろえる", sub: "樹脂版「3つの六角形」付き", result: { slugs: ["hexpot-lean"], collection: "pot", collectionLabel: "鉢・セット", note: "HEX POT は HEX POT LEAN S 支柱セット（差込口付き・2,200円）のみです。同色の樹脂版「3つの六角形」が1本付属します。" } },
+          { id: "climbset", label: "気根を這わせる", sub: "上り棒セット", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
         ],
       },
     },

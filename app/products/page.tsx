@@ -12,12 +12,12 @@ import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 export const metadata: Metadata = {
   title: "PLANTS POLE 全商品一覧｜園芸支柱・HEX POT",
   description:
-    "ZUKE の PLANTS POLE 全商品一覧。アイアンスチール製の園芸支柱4型、3Dプリント樹脂版の支柱、HEX POT LEAN・HEX POT BOLD。モンステラ・ポトス・ホヤ・亀甲竜などの観葉植物に。",
+    "ZUKE の PLANTS POLE 全商品一覧。アイアンスチール製の園芸支柱4型、3Dプリント樹脂版の支柱、HEX POT LEAN S 支柱セット（差込口付き・2,200円）。モンステラ・ポトス・ホヤ・亀甲竜などの観葉植物に。",
   alternates: { canonical: "/products" },
   openGraph: {
     ...OG_BASE,
     title: "PLANTS POLE 商品一覧｜ZUKE",
-    description: "観葉植物をインテリアに馴染むように仕立てる園芸支柱と、HEX POT LEAN・HEX POT BOLD。",
+    description: "観葉植物をインテリアに馴染むように仕立てる園芸支柱と、HEX POT LEAN S 支柱セット（差込口付き・2,200円）。",
     url: "/products",
     // 2026-10-11 design/SEO(#7916): 汎用 og.jpg だったので商品一覧専用のカード型OGに
     images: [{ url: "/og/og-products.jpg", width: 1200, height: 630, alt: "PLANTS POLE 全商品一覧｜園芸支柱・HEX POT" }],
@@ -65,7 +65,7 @@ export default function ProductsPage() {
         </h1>
         <p className="mt-4 text-[15px] leading-loose text-gray-700 max-w-2xl">
           ZUKE の PLANTS POLE は、&ldquo;魅せる&rdquo;園芸支柱です。植物を支えるという実用性に、六角形のデザインを加えました。
-          アイアン支柱はアイアンスチール製で、高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。ほかに、樹脂を3Dプリントした支柱と、HEX POT LEAN・HEX POT BOLD を展開しています。
+          アイアン支柱はアイアンスチール製で、高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。ほかに、樹脂を3Dプリントした支柱と、HEX POT LEAN S 支柱セット（差込口付き・2,200円）を展開しています。
           モンステラ・ポトス・ホヤ・亀甲竜など蔓性の観葉植物を、インテリアグリーンとして美しく仕立てられます。
         </p>
 

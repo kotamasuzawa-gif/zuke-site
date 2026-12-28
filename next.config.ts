@@ -70,6 +70,10 @@ const nextConfig: NextConfig = {
       // discontinuedRedirects より前に置き、商品一覧ではなく /collections/pot へ着地させる。
       { source: "/products/hexpot", destination: "/collections/pot", statusCode: 301 },
       { source: "/hexpot", destination: "/collections/pot", statusCode: 301 },
+      // 2026-12-28 販売停止: HEX POT LEAN M / HEX POT BOLD S / HEX POT BOLD M。
+      // 近い残商品は HEX POT LEAN S 支柱セットなので、鉢カテゴリへ 301。
+      { source: "/products/hexpot-bold", destination: "/collections/pot", statusCode: 301 },
+      { source: "/hexpot-bold", destination: "/collections/pot", statusCode: 301 },
       ...pole2Redirects,
       ...pole1Redirects,
       ...discontinuedRedirects,

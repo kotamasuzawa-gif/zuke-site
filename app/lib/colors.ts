@@ -50,7 +50,6 @@ const PLA_SIX_SLUGS = new Set([
   "soilstick",
   "noboribo",
   "hexhanging",
-  "hexpot-bold",
   "hexpot-lean",
   "pole3pla",
   "pole2pla",
@@ -75,21 +74,19 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
     lightgray: "/products/product-pole2pla-lightgray-wb1213.webp",
     lightblue: "/products/product-pole2pla-lightblue-wb1213.webp",
   },
-  // 2026-12-14: HEX POT の従来色。新規の写真は足さず、商品ページに既にあるファイルを使う。
-  // 半透明ライトブルーの単色写真は無く、商品の1枚目（半透明ライトブルーとホワイトマーブルの並び）を使う。
-  // BOLD の従来色は S でも同じファイルを出す。LEAN S は LEAN_S_COLOR_IMAGE を使う。
-  "hexpot-bold": {
-    whitemarble: "/products/hexpot-bold/01-whitemarble-front.webp",
-    black: "/products/hexpot-bold/05-black-set.webp",
-  },
+  // 2026-12-28: HEX POT は LEAN S 支柱セットのみ。承認済みの差込口付き写真を使う。
   "hexpot-lean": {
-    black: "/products/hexpot-lean/03-black-angle.webp",
-    whitemarble: "/products/hexpot-lean/02-whitemarble-front.webp",
-    "translucent-blue": "/products/product-hexpot-lean-base.webp",
+    black: "/products/hexpot-lean/s-01-black.webp",
+    white: "/products/hexpot-lean/s-02-white.webp",
+    lightgray: "/products/hexpot-lean/s-03-light-gray.webp",
+    "lilac-purple": "/products/hexpot-lean/s-04-lilac-purple.webp",
+    "lemon-yellow": "/products/hexpot-lean/s-05-lemon-yellow.webp",
+    "apple-green": "/products/hexpot-lean/s-06-apple-green.webp",
+    "bone-white": "/products/hexpot-lean/s-07-bone-white.webp",
+    "ice-blue": "/products/hexpot-lean/s-08-ice-blue.webp",
+    "sakura-pink": "/products/hexpot-lean/s-09-sakura-pink.webp",
   },
 };
-// 2026-12-28: HEX POT LEAN S（差込口付き）の承認写真。M の従来写真は COLOR_IMAGE のまま残す。
-// S の白系・グレー系はホワイト／ライトグレー。M のホワイトマーブル／半透明ライトブルーとは別色。
 const LEAN_S_COLOR_IMAGE: Partial<Record<ColorKey, string>> = {
   black: "/products/hexpot-lean/s-01-black.webp",
   white: "/products/hexpot-lean/s-02-white.webp",
@@ -103,44 +100,27 @@ const LEAN_S_COLOR_IMAGE: Partial<Record<ColorKey, string>> = {
 };
 export const LEAN_S_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [
   { key: "black", label: "ブラック", swatch: "#222" },
-  { key: "white", label: "ホワイト（白系）", swatch: "#EDEAE3" },
-  { key: "lightgray", label: "ライトグレー（グレー系）", swatch: "#C9CACB" },
+  { key: "white", label: "ホワイト", swatch: "#EDEAE3" },
+  { key: "lightgray", label: "ライトグレー", swatch: "#C9CACB" },
   ...PLA_SIX,
 ];
-export const LEAN_M_COLORS: ColorKey[] = ["black", "whitemarble", "translucent-blue", ...PLA_SIX.map((c) => c.key)];
 export const LEAN_S_COLORS: ColorKey[] = LEAN_S_COLOR_DEFS.map((c) => c.key);
 export const soldColorsForSize = (slug: string, sizeKey?: string): ColorKey[] => {
-  if (slug === "hexpot-lean" && sizeKey === "s") return LEAN_S_COLORS;
+  if (slug === "hexpot-lean") return LEAN_S_COLORS;
   return soldColors(slug);
 };
-export const leanSizeColorLabel = (color: ColorKey | null, sizeKey?: string) => {
+export const leanSizeColorLabel = (color: ColorKey | null, _sizeKey?: string) => {
   if (!color) return "";
-  if (sizeKey === "s") return LEAN_S_COLOR_DEFS.find((c) => c.key === color)?.label ?? colorLabel(color);
-  return colorLabel(color);
-};
-export const mapLeanColorForSize = (color: ColorKey, toSize: string): ColorKey => {
-  if (toSize === "s") {
-    if (color === "whitemarble") return "white";
-    if (color === "translucent-blue") return "lightgray";
-  }
-  if (toSize === "m") {
-    if (color === "white") return "whitemarble";
-    if (color === "lightgray") return "translucent-blue";
-  }
-  return color;
+  return LEAN_S_COLOR_DEFS.find((c) => c.key === color)?.label ?? colorLabel(color);
 };
 export const productImage = (slug: string, color: ColorKey) =>
   COLOR_IMAGE[slug]?.[color] ?? `/products/product-${slug}-${hasColor(slug, color) ? color : "black"}.webp`;
 // M は product-{slug}-{color}.webp。S など別サイズは product-{slug}-{sizeKey}-{color}.webp。
 export const sizedProductImage = (slug: string, color: ColorKey, sizeKey?: string) => {
   if (!sizeKey || sizeKey === "m") return productImage(slug, color);
-  // 2026-12-28: LEAN S は承認済みの差込口付き写真へ切り替える。M の従来写真は変えない。
-  if (slug === "hexpot-lean" && sizeKey === "s") {
+  if (slug === "hexpot-lean") {
     return LEAN_S_COLOR_IMAGE[color] ?? productImage(slug, color);
   }
-  // HEX POT BOLD の従来色は S 用の商品写真が無い。無いパスを作ると画像が割れるので、ある写真のままにする。
-  const mapped = COLOR_IMAGE[slug]?.[color];
-  if (slug === "hexpot-bold" && mapped) return mapped;
   return `/products/product-${slug}-${sizeKey}-${color}.webp`;
 };
 // 2026-10-05 増澤さん「LPがBASEの写真と一緒じゃない。BASEを正にして」: 最初に見せる写真は BASE の1枚目（product-<slug>-base.webp）。
@@ -184,12 +164,8 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   "hexwall-set": [],
   hexwallpot: [],
   hexwallplate: [],
-  // 2026-11-19 HEX POT BOLD はホワイトマーブル／ブラック。HEX POT LEAN はブラック／ホワイトマーブル／半透明ライトブルー。
-  // 2026-12-14: 従来色を先に、追加の6色をその後ろに出す。ボタンの並びは商品ごとにこの配列の順（ALL_COLOR_DEFS の順ではない）。
-  // 追加6色だけ M/S の写真がある。従来色は COLOR_IMAGE の既存写真。
-  "hexpot-bold": ["whitemarble", "black", ...PLA_SIX.map((c) => c.key)],
-  // M の販売色。S は soldColorsForSize でホワイト／ライトグレーに切り替える。
-  "hexpot-lean": ["black", "whitemarble", "translucent-blue", ...PLA_SIX.map((c) => c.key)],
+  // 2026-12-28: HEX POT は LEAN S の9色のみ。括弧書きの色系統は付けない。
+  "hexpot-lean": ["black", "white", "lightgray", ...PLA_SIX.map((c) => c.key)],
   // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色（ライトブルーは半透明）
   // 2026-12-14: 同じ6色を追加。既存4色の写真はそのまま。素材名はサイトに出さない。
   pole3pla: ["black", "white", "lightgray", "lightblue", ...PLA_SIX.map((c) => c.key)],
@@ -206,8 +182,7 @@ const NO_PHOTO_COLORS: Record<string, ColorKey[]> = {
   "hexwall-set": ["black", "white", "lightgray"],
   hexwallpot: ["black", "white", "lightgray"],
   hexwallplate: ["black", "white", "lightgray"],
-  // 2026-11-19 HEX POT BOLD / HEX POT LEAN は色別の一覧用写真を作っていない（色名もホワイトマーブルなど）。一覧で色を押しても1枚目のまま
-  "hexpot-bold": ["black", "white", "lightgray"],
+  // 2026-12-28: HEX POT LEAN S は承認済みの色写真がある。一覧の共通3色ボタンでは1枚目のままにする。
   "hexpot-lean": ["black", "white", "lightgray"],
 };
 const LIGHTBLUE_SLUGS = new Set(["pole3pla", "pole2pla"]);

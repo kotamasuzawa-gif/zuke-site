@@ -65,7 +65,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) notFound();
-  if (p.slug === "hexpot") redirect("/collections/pot");
+  if (p.slug === "hexpot" || p.slug === "hexpot-bold") redirect("/collections/pot");
   if (p.discontinued) redirect("/products");
   if (!isPublicProduct(p.slug)) redirect("/products/pole3pla");
 
@@ -435,7 +435,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <p className="mt-3 text-[13px] text-gray-500">写真は色のイメージです</p>
             )}
             {p.colorNames && p.colorNames.length > 0 && (
-              <p className="mt-3 text-[13px] text-gray-500">カラー：{p.colorNames.join(p.slug === "hexpot-lean" ? "。" : "、")}</p>
+              <p className="mt-3 text-[13px] text-gray-500">カラー：{p.colorNames.join("、")}</p>
             )}
           </section>
         )}
