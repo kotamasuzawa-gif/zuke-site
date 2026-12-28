@@ -16,7 +16,7 @@ const TITLE_SUFFIX: Record<CategoryKey, string> = {
   pole: "観葉植物の園芸支柱",
   climb: "水苔を詰める登り棒（モス支柱）",
   hanging: "S字フックで吊るす六角形のハンギング鉢",
-  pot: "支柱が差せる六角鉢",
+  pot: "六角形のスリット鉢",
   tool: "小鉢用の土入れスコップ",
 };
 
@@ -65,6 +65,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) notFound();
+  if (p.slug === "hexpot") redirect("/collections/pot");
   if (p.discontinued) redirect("/products");
   if (!isPublicProduct(p.slug)) redirect("/products/pole3pla");
 

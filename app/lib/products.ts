@@ -397,14 +397,14 @@ export const PRODUCTS: Product[] = [
       "高さ約19.5cmの「2つの六角形」との2本立てなら、同じ色で小鉢と大きめの鉢を揃えられます。一緒にご注文いただくと送料は1配送分でお届けします。",
     // 2026-10-27 EC店長#14267: 本品はアイアン＝黒・白の2色のみで、BASE の在庫はブラックが0（10/27 実読）。
     // 黒で探しているお客様の行き先がこのページから無く、本文1行目のリンク先（2本セット 162185287）も在庫0。
-    // 色で選びたい人＝樹脂版（4色）、鉢までそろえたい人＝差込口付きの六角鉢（3色）へ常設で振る。
+    // 色で選びたい人＝樹脂版（4色）、鉢までそろえたい人＝HEX POT LEAN へ常設で振る。
     // 上り棒セット3,980円は外した（880円の単品を見ているお客様に4.5倍は飛びすぎ）。
-    // 2026-12-01: 六角鉢セットは廃盤のため、残る「六角鉢＋受け皿」へ差し替え。
+    // 2026-12-01: 六角鉢セットは廃盤。2026-12-02: 旧「六角鉢＋受け皿」も廃盤のため HEX POT LEAN へ差し替え。
     altPicks: {
       lead: "お好みの色で選びたい方・鉢までそろえたい方は、こちらもどうぞ。",
       items: [
         { slug: "pole3pla", note: "同じ3連の樹脂版。ブラック／ホワイト／ライトグレー／ライトブルーの4色" },
-        { slug: "hexpot", note: "差込口付きの六角鉢と受け皿。同じ3色から選べます" },
+        { slug: "hexpot-lean", note: "内側の差し込み口に、樹脂版の支柱をそのまま差し込めます" },
       ],
     },
   },
@@ -1382,7 +1382,7 @@ export const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 // 2026-09-26 増澤さん指示: 「アイアンで探す／樹脂で探す」の導線と、支柱・鉢・拡張・道具のカテゴリページ（2026-10-11 花瓶は廃止）
 export const MATERIALS: { key: MaterialKind; label: string; lead: string; image: string }[] = [
   { key: "iron", label: "アイアン支柱", lead: "職人が曲げるアイアンスチール製。細く、強く、植物の陰になる存在感。", image: "/products/product-hex5-black.webp" },
-  { key: "pla", label: "樹脂製品", lead: "3Dプリントの六角鉢・樹脂支柱。軽く、色を選べます。樹脂版の支柱は4色です。", image: "/products/product-pole3pla-black.webp" },
+  { key: "pla", label: "樹脂製品", lead: "3Dプリントの HEX POT LEAN・HEX POT BOLD と樹脂支柱。軽く、色を選べます。樹脂版の支柱は4色です。", image: "/products/product-pole3pla-black.webp" },
 ];
 export const CATEGORIES: { key: CategoryKey; label: string; lead: string }[] = [
   { key: "pole", label: "支柱", lead: "蔓性植物を立ち上げる PLANTS POLE。アイアンと樹脂版。" },
@@ -1390,7 +1390,7 @@ export const CATEGORIES: { key: CategoryKey; label: string; lead: string }[] = [
   { key: "climb", label: "登り棒", lead: "水苔やネコチップを詰めて、気根を這わせて育てる六角形の登り棒（モス支柱）。専用の六角鉢に挿して自立します。" },
   // 2026-10-18 増澤さん「LPに新しくハンギングカテゴリを追加」
   { key: "hanging", label: "ハンギング", lead: "S字フックで吊るして、水苔で着生植物を育てる六角形のハンギング鉢。" },
-  { key: "pot", label: "鉢・セット", lead: "支柱の差込口付き六角鉢と受け皿、支柱とのセット。樹脂版の支柱を差し込める六角形のスリット鉢「HEX POT BOLD」と「HEX POT LEAN」も。" },
+  { key: "pot", label: "鉢・セット", lead: "樹脂版の支柱を差し込める六角形のスリット鉢「HEX POT LEAN」と「HEX POT BOLD」。受け皿付きです。" },
   { key: "tool", label: "園芸道具", lead: "小鉢の植え替え・土入れに使う、3Dプリント製の小さな道具。" },
 ];
 export type CollectionKey = MaterialKind | CategoryKey;
@@ -1409,8 +1409,8 @@ const COLLECTION_SEO: Record<CollectionKey, { seoTitle: string; seoDescription: 
     seoDescription: "アイアン支柱（アイアンスチール製の園芸支柱）PLANTS POLE。六角形を2つ・3つ・5つ連ねた3型と、横に広がる株を整える「うねうね」の全4型。高さ約19.5〜39cm・¥770〜¥1,320。モンステラ・ポトス・アロカシアなどに。",
   },
   pla: {
-    seoTitle: "3Dプリントの六角鉢・樹脂支柱",
-    seoDescription: "樹脂を3Dプリントでつくる、支柱の差込口付き六角鉢・受け皿・樹脂版支柱。軽く、色を選べます。アイアンの PLANTS POLE と同じ六角形のデザインです。",
+    seoTitle: "3Dプリントの HEX POT・樹脂支柱",
+    seoDescription: "樹脂を3Dプリントでつくる、HEX POT LEAN・HEX POT BOLD と樹脂版支柱。軽く、色を選べます。アイアンの PLANTS POLE と同じ六角形のデザインです。",
   },
   climb: {
     seoTitle: "登り棒（モス支柱）｜水苔を詰める六角形の支柱",
@@ -1421,8 +1421,8 @@ const COLLECTION_SEO: Record<CollectionKey, { seoTitle: string; seoDescription: 
     seoDescription: "S字フックで吊るして飾る六角形のハンギング鉢。水苔やネコチップを詰めて、ホヤ・リプサリス・ポトスの小苗など着生植物を育てられます。樹脂・3Dプリント製、ブラック／ライトグレー／ホワイトの3色。",
   },
   pot: {
-    seoTitle: "支柱が差せる六角鉢・鉢と支柱のセット",
-    seoDescription: "鉢の内側に支柱の差込口がある六角形の鉢と受け皿、PLANTS POLE とのセット。差し込むだけで支柱が固定できます。樹脂版の支柱を差し込める六角形スリット鉢「HEX POT BOLD」「HEX POT LEAN」もあります。樹脂・3Dプリント製で、小さな蔓性植物や若い株に。",
+    seoTitle: "HEX POT LEAN・HEX POT BOLD｜六角形のスリット鉢",
+    seoDescription: "樹脂版の支柱を差し込める六角形スリット鉢「HEX POT LEAN」「HEX POT BOLD」。本体・外せる底部・格子・受け皿のセットです。樹脂・3Dプリント製で、小さな蔓性植物や若い株に。",
   },
   tool: {
     seoTitle: "小鉢用の土入れスコップ・園芸道具",
@@ -1444,12 +1444,6 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   "hexwall-set": [{ slug: "hexwallpot", note: "空いている位置に鉢を買い足す（1個 1,100円）" }, { slug: "hexwallplate", note: "プレートを足して面を広げる（2,480円）" }],
   hexwallpot: [{ slug: "hexwall-set", note: "壁掛けプレートと鉢3個のセット（5,500円）" }, { slug: "hexwallplate", note: "鉢を掛ける壁掛けプレート（2,480円）" }],
   hexwallplate: [{ slug: "hexwallpot", note: "プレートに掛ける壁掛け六角鉢（1個 1,100円）" }, { slug: "hexwall-set", note: "プレート＋鉢3個のセット（5,500円）" }],
-  hexpot: [
-    { slug: "hex3", note: "鉢の差込口に挿すだけで固定（アイアン3連）" },
-    { slug: "hex2", note: "鉢の差込口に挿すだけで固定（アイアン2連）" },
-    { slug: "pole3pla", note: "鉢と色をそろえられる樹脂版（4色）" },
-    { slug: "pole2pla", note: "小鉢に合うコンパクトな樹脂版（約19.5cm・4色）" },
-  ],
   // 2026-10-16 EC店長#10314 で (a) 承認: hex3・hex5 の「3つ＋5つ」は 2本セット(1,980円)が単品2点(2,200円)より
   // 220円安い。両ページともセットを先頭に出す。価格はカード側が product.price から出すので note には書かない
   // （値上げ・値下げでズレないため）。在庫数もハードコードしない＝セットが品切れになっても導線が嘘にならない。
@@ -1458,7 +1452,6 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   // 台帳が黒 -14／白 -4 の両方マイナスで棚から組成できず、発注とBASE在庫合わせも見送り済み（在庫#12793）。
   // 復活の見込みが無いあいだ、セット先頭＝全導線の一等地を在庫0に使っていた。セットが組めるようになったら戻す。
   hex3: [
-    { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
     { slug: "pole3pla", note: "同じ3連の樹脂版。軽く、4色から選べます" },
     // 2026-10-10 SEO: BASEの複数点注文は「3つ＋2つ」の組み合わせが最多（9/27・10/9）。相互に導線を出す
     { slug: "hex2", note: "高さ違い（約19.5cm）を隣の小鉢に。2点で合計1,650円" },
@@ -1474,7 +1467,6 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
     { slug: "hex2", note: "いちばん低い約19.5cm。大株の隣の小鉢に、もう1本添えるなら" },
   ],
   hex2: [
-    { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
     { slug: "hex3", note: "高さ違い（約22cm）を並べて。2点で合計1,650円" },
   ],
   // 2026-10-16 SEO: うねうね(1,320円・在庫24)だけ PAIRINGS が無く、商品ページに「組み合わせて使う」が
@@ -1488,13 +1480,11 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
     { slug: "hex2", note: "さらに低い約19.5cm。小さめの鉢の足元に動きを足す" },
   ],
   pole3pla: [
-    { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
     { slug: "pole2pla", note: "同じ樹脂版の2連（約19.5cm）。小鉢に" },
     { slug: "hexpot-lean", note: "内側の差し込み口に、そのまま差し込めます" },
     { slug: "hexpot-bold", note: "内側の差し込み口に、そのまま差し込めます" },
   ],
   pole2pla: [
-    { slug: "hexpot", note: "差込口付きの六角鉢に挿して固定" },
     { slug: "pole3pla", note: "同じ樹脂版の3連（約22cm）" },
     { slug: "hexpot-lean", note: "内側の差し込み口に、そのまま差し込めます" },
     { slug: "hexpot-bold", note: "内側の差し込み口に、そのまま差し込めます" },
@@ -1515,10 +1505,12 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   ],
   soilstick: [
     { slug: "scoop", note: "土入れはスコップ、仕上げのつつき・ならしはスティックで" },
-    { slug: "hexpot", note: "口の小さな六角鉢の植え替えに" },
+    { slug: "hexpot-lean", note: "HEX POT LEAN への植え替えに" },
+    { slug: "hexpot-bold", note: "HEX POT BOLD への植え替えに" },
   ],
   scoop: [
-    { slug: "hexpot", note: "口の小さな六角鉢への土入れに" },
-    { slug: "pole3pla", note: "差込口付きの六角鉢に合わせる樹脂版支柱（3連）" },
+    { slug: "hexpot-lean", note: "HEX POT LEAN への土入れに" },
+    { slug: "hexpot-bold", note: "HEX POT BOLD への土入れに" },
+    { slug: "pole3pla", note: "HEX POT に合わせる樹脂版支柱（3連）" },
   ],
 };
