@@ -63,7 +63,7 @@ const TREE: Step = {
         q: "どちらの質感が好きですか？",
         options: [
           { id: "iron", label: "アイアン", sub: "細く強い。植物の陰になる存在感", next: IRON_SIZE },
-          { id: "pla", label: "樹脂（3Dプリント）", sub: "軽くて、4色から選べます", next: PLA_SIZE },
+          { id: "pla", label: "樹脂（3Dプリント）", sub: "軽くて、10色から選べます", next: PLA_SIZE },
         ],
       },
     },
@@ -90,7 +90,7 @@ const TREE: Step = {
         collectionLabel: "樹脂製品",
         note: POLE2PLA_PUBLISHED
           ? "高さが足りないときは、はじめから2連（約19.5cm）か3連（約22cm）の樹脂版を選んでください。"
-          : "高さが足りないときは、はじめから3連（約22cm・4色）の樹脂版を選んでください。",
+          : "高さが足りないときは、はじめから3連（約22cm・10色）の樹脂版を選んでください。",
       },
     },
     { id: "tool", label: "植え替えの道具がほしい", sub: "小鉢用のスコップ・スティック", result: { slugs: ["scoop", "soilstick"], collection: "tool", collectionLabel: "園芸道具" } },
