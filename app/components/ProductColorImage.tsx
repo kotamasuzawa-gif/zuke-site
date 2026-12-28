@@ -14,7 +14,8 @@ export default function ProductColorImage({ slug, name, colors, defaultImage, co
   const [color, setColor] = useState<ColorKey | null>(null);
   const [sizeKey, setSizeKey] = useState(colorSizes?.[0]?.key ?? "m");
   const sizeLabel = colorSizes?.find((s) => s.key === sizeKey)?.label;
-  const showSize = Boolean(color && colorSizes && colorSizes.length > 1 && isPlaSixColor(color));
+  // LEAN は従来色も M/S で写真が違う。BOLD の従来色はこれまでどおりサイズ切替なし。
+  const showSize = Boolean(color && colorSizes && colorSizes.length > 1 && (slug === "hexpot-lean" || isPlaSixColor(color)));
   const src = color === null ? (defaultImage ?? shownImage(slug, null)) : sizedProductImage(slug, color, showSize ? sizeKey : "m");
   // 一覧用の hasColorPhoto は HEX POT の従来色を「写真なし」にしている。商品ページで選んだ色名は alt に残す。
   const altBase = color ? `${name}（${colorLabel(color)}）` : shownProductAlt(slug, name, null);
