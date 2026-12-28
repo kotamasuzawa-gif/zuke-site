@@ -24,7 +24,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   // 2026-09-29 SEO R4: ファーストビューの組み立て動画のポスターを優先読み込み（LCP 候補）。
   // 以前は下部のライフスタイル写真に priority が付いていて、こちらと帯域を取り合っていた
-  preload("/video/hexpot-lean-bold-3d-poster.webp", { as: "image", fetchPriority: "high" });
+  preload("/products/noboribo-howto-poster.jpg", { as: "image", fetchPriority: "high" });
   return (
     <>
       <JsonLd />

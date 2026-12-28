@@ -37,6 +37,9 @@ const DISCONTINUED_ITEM_IDS = new Set(
     .map(itemIdOf)
     .filter((v): v is string => !!v),
 );
+// 2026-12-28 販売停止: HEX POT LEAN M / BOLD S / BOLD M。鉢カテゴリへ 301。
+const POT_CATEGORY_ITEM_IDS = new Set(["159048204", "166191532", "166527833", "166371542"]);
+for (const id of POT_CATEGORY_ITEM_IDS) DISCONTINUED_ITEM_IDS.add(id);
 
 /** from / utm_content は自分で付けている値だけを通す（ログと転送先に任意文字列を混ぜない） */
 const sanitizeTag = (v: string | null) => (v && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : null);
@@ -47,7 +50,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ item
   const { itemId } = await params;
 
   // 不正な item_id はショップトップへ（404 を見せるより購入可能なページに着地させる）
-  if (!ALLOWED_ITEM_IDS.has(itemId)) {
+  if (!ALLOWED_ITEM_IDS.has(itemId) && !POT_CATEGORY_ITEM_IDS.has(itemId)) {
     return NextResponse.redirect(SHOP, { status: 302, headers: { "cache-control": "no-store" } });
   }
 
@@ -56,8 +59,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ item
 
   const soldOutSlug = SOLD_OUT_ITEM_SLUG.get(itemId);
   if (DISCONTINUED_ITEM_IDS.has(itemId)) {
-    // 旧「六角鉢＋受け皿」（159048204）は鉢カテゴリへ。ほかの廃盤は商品一覧へ。
-    const dest = itemId === "159048204" ? "/collections/pot" : "/products";
+    // 旧「六角鉢＋受け皿」と販売停止の HEX POT（LEAN M / BOLD S / BOLD M）は鉢カテゴリへ。ほかの廃盤は商品一覧へ。
+    const dest = POT_CATEGORY_ITEM_IDS.has(itemId) ? "/collections/pot" : "/products";
     return NextResponse.redirect(new URL(dest, req.nextUrl.origin), {
       status: 301,
       headers: { "cache-control": "no-store" },
