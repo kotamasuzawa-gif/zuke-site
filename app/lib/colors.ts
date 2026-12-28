@@ -136,8 +136,8 @@ const BASE_IMAGE: Record<string, string> = {
   uneune: "/products/product-uneune-base-wb1213.webp",
   pole2pla: "/products/product-pole2pla-black-wb1213.webp",
   pole3pla: "/products/product-pole3pla-black-wb1213.webp",
-  // 2026-12-28: 一覧の1枚目は BASE の LEAN S 1枚目（ブラック）に合わせる。
-  "hexpot-lean": "/products/hexpot-lean/s-01-black.webp",
+  // 2026-12-28: 一覧の1枚目は修正済みの支柱差し全体写真に合わせる。
+  "hexpot-lean": "/products/hexpot-lean/s-10-with-pole.webp",
 };
 export const baseImage = (slug: string) => BASE_IMAGE[slug] ?? `/products/product-${slug}-base.webp`;
 export const shownImage = (slug: string, color: ColorKey | null) => (color ? productImage(slug, color) : baseImage(slug));

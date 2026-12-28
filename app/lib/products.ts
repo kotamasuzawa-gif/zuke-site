@@ -506,13 +506,13 @@ export const PRODUCTS: Product[] = [
     fullName: "HEX POT LEAN S 支柱セット（差込口付き）",
     shortTitle: "HEX POT LEAN S 支柱セット（差込口付き） {price}｜差込口付き六角形スリット鉢",
     price: 2200,
-    // 2026-12-28: 一覧・商品ページの1枚目と OG を、承認済み LEAN S のブラック写真に合わせる。1枚目の差し替えは別途。
-    image: "/products/hexpot-lean/s-01-black.webp",
-    initialImage: "/products/hexpot-lean/s-01-black.webp",
-    ogImage: "/products/product-hexpot-lean-og-wide-s1228.jpg",
+    // 2026-12-28: 一覧・商品ページの1枚目と OG を、修正済みの支柱差し全体写真に合わせる。
+    image: "/products/hexpot-lean/s-10-with-pole.webp",
+    initialImage: "/products/hexpot-lean/s-10-with-pole.webp",
+    ogImage: "/products/product-hexpot-lean-og-wide-s1228p.jpg",
     ogWidth: 1200,
     ogHeight: 630,
-    ogImageSquare: "/products/product-hexpot-lean-og-s1228.jpg",
+    ogImageSquare: "/products/product-hexpot-lean-og-s1228p.jpg",
     baseUrl: `${SHOP}/items/166527777`,
     summary:
       `3Dプリントで作った六角形のスリット鉢と、樹脂版支柱「3つの六角形」のセット。本体・外せる底部・格子・受け皿（側面ロゴ「ZUKE」）に、同色の樹脂版支柱「3つの六角形」1本が付きます。本体外寸は対辺69.86mm（角から角まで79.92mm）・高さ85.6mm、セット全高107.2mm。内側の向かい合う2面に差し込み口（深さ30mm）があります。カラーはブラック、ホワイト、ライトグレー、${PLA_SIX_COMMA}。2,200円（税込）。ご注文から7日以内に発送します。`,
@@ -571,6 +571,8 @@ export const PRODUCTS: Product[] = [
       },
     ],
     gallery: [
+      { src: "/products/hexpot-lean/s-10-with-pole.webp", alt: "HEX POT LEAN S（アップルグリーン）に樹脂版の支柱を差した全体" },
+      { src: "/products/hexpot-lean/s-11-angle-slots.webp", alt: "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
       { src: "/products/hexpot-lean/s-01-black.webp", alt: "HEX POT LEAN S（ブラック）を受け皿に乗せたところ。内側に差し込み口がある" },
       { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ" },
       { src: "/products/hexpot-lean/s-03-light-gray.webp", alt: "HEX POT LEAN S（ライトグレー）を受け皿に乗せたところ" },
@@ -580,8 +582,6 @@ export const PRODUCTS: Product[] = [
       { src: "/products/hexpot-lean/s-07-bone-white.webp", alt: "HEX POT LEAN S（ボーンホワイト）を受け皿に乗せたところ。写真は色のイメージです", imageColor: true },
       { src: "/products/hexpot-lean/s-08-ice-blue.webp", alt: "HEX POT LEAN S（アイスブルー）を受け皿に乗せたところ。写真は色のイメージです", imageColor: true },
       { src: "/products/hexpot-lean/s-09-sakura-pink.webp", alt: "HEX POT LEAN S（サクラピンク）を受け皿に乗せたところ。写真は色のイメージです", imageColor: true },
-      { src: "/products/hexpot-lean/s-10-with-pole.webp", alt: "HEX POT LEAN S（アップルグリーン）に樹脂版の支柱を差した全体" },
-      { src: "/products/hexpot-lean/s-11-angle-slots.webp", alt: "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
     ],
     plants: ["樹脂版の支柱を差して育てる株", "ホヤ", "小ぶりの蔓性植物"],
     scenes: [
