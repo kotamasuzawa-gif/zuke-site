@@ -70,13 +70,13 @@ const TREE: Step = {
     { id: "climb", label: "気根を這わせて大きく育てたい", sub: "水苔を詰める登り棒（モス支柱）", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
     { id: "hang", label: "吊るして飾りたい", sub: "S字フックで窓辺や棚に", result: { slugs: ["hexhanging", "hexwall-set", "hexwallplate"], collection: "hanging", collectionLabel: "ハンギング" } },
     {
-      id: "pot", label: "鉢ごとそろえたい", sub: "支柱の差込口付きの六角鉢",
+      id: "pot", label: "鉢ごとそろえたい", sub: "HEX POT LEAN・HEX POT BOLD",
       next: {
         en: "SET",
         q: "支柱もいっしょに？",
         options: [
           { id: "set", label: "鉢と支柱のセット", sub: "届いてすぐ仕立てられる", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
-          { id: "only", label: "鉢だけ", sub: "手持ちの支柱と合わせる", result: { slugs: ["hexpot"], collection: "pot", collectionLabel: "鉢・セット" } },
+          { id: "only", label: "鉢だけ", sub: "Sサイズは樹脂版の支柱と合わせる", result: { slugs: ["hexpot-lean", "hexpot-bold"], collection: "pot", collectionLabel: "鉢・セット", note: "Sサイズ（LEAN S・BOLD S）は差込口付きで受け皿共通です。Mサイズに支柱の差込口はありません。" } },
         ],
       },
     },

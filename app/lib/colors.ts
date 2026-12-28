@@ -56,7 +56,7 @@ const PLA_SIX_SLUGS = new Set([
   "pole2pla",
 ]);
 // アイアン支柱はブラック/ホワイトのみ。六角鉢は3色。樹脂版支柱はライトブルーを含む4色（soldColors）
-export const FOUR_COLORS = new Set<string>(["pole3pla", "pole2pla", "hexpot"]);
+export const FOUR_COLORS = new Set<string>(["pole3pla", "pole2pla"]);
 // 2026-09-27 増澤さん指示: 全商品でオレンジ/ライトグレーにも切り替える（アイアン・花瓶もCodexで色替え画像を用意）
 export const hasColor = (_slug: string, _color: ColorKey) => true;
 // 2026-12-03: 同じファイル名のまま中身を差し替えると /_next/image が古い絵を出す。
