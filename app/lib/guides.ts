@@ -333,7 +333,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "再発させないために",
         figures: [
-          { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "色を変えて2鉢並べると、棚の上でも単調になりません" },
+          { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "全9色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
         ],
         figuresPlacement: "afterPoints",
         body: [
@@ -662,7 +662,7 @@ export const GUIDES: Guide[] = [
         cta: { product: "hexpot-lean", label: "鉢と支柱の色をそろえるなら「HEX POT LEAN S 支柱セット（差込口付き）」をBASEで見る" },
         cta2: { product: "pole3pla", label: "鉢の色に合わせる「PLANTS POLE \"3つの六角形\" 22cm 樹脂版」も（別売の支柱・4色）" },
         figures: [
-          { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "色を変えて2鉢並べると、棚の上でも単調になりません" },
+          { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "全9色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
         ],
         body: [
           "支柱単体で考えず、鉢とセットで見るとまとまります。黒い鉢には黒い支柱、白い鉢やテラコッタには白い支柱、という具合に同系色でまとめるのが最も失敗しません。",
@@ -723,7 +723,7 @@ export const GUIDES: Guide[] = [
         cta: { product: "hexpot-lean", label: "同じ鉢を色違いで2つ並べる。「HEX POT LEAN S 支柱セット（差込口付き）」をBASEで見る" },
         cta2: { product: "pole3pla", label: "蔓を立ち上げるなら「PLANTS POLE \"3つの六角形\" 22cm 樹脂版」（4色）も" },
         figures: [
-          { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "色を変えて2鉢並べると、棚の上でも単調になりません" },
+          { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "全9色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
         ],
         figuresPlacement: "afterPoints",
         body: [
@@ -1122,7 +1122,7 @@ export const GUIDES: Guide[] = [
         heading: "小さめの鉢には低い支柱を",
         figures: [
           { src: "/guide/hex2-iron.webp", alt: "アイアン製 PLANTS POLE \"2つの六角形\"（高さ約19.5cm）を挿した小鉢", width: 1200, height: 1200, caption: "高さ約19.5cmの“2つの六角形”。デスクや棚の上の小鉢に収まるサイズです" },
-          { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "色を変えて2鉢並べると、棚の上でも単調になりません" },
+          { src: "/products/hexpot-lean/s-02-white.webp", alt: "HEX POT LEAN S（ホワイト）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "全9色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
         ],
         body: [
           "ポトスは小鉢で育てている方も多いはずです。鉢に対して支柱が高すぎると不安定になり、見た目のバランスも崩れます。",
