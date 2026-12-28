@@ -498,7 +498,8 @@ export const PRODUCTS: Product[] = [
 
   {
     // 2026-12-28 12:34 JST 増澤さん確定: HEX POT は「HEX POT LEAN S 支柱セット（差込口付き）」1商品のみ。
-    // 旧 LEAN M と BOLD S・M は販売停止。BASE 166527777 / 2,200円（税込）。
+    // 旧 LEAN M と BOLD S・M は販売停止。BASE 166527777。
+    // 2026-12-28 15:48 JST 増澤さん決定: 販売価格を 2,200円（税込）から 1,680円（税込）へ改定。
     slug: "hexpot-lean",
     kind: "pla",
     category: "pot",
@@ -506,7 +507,7 @@ export const PRODUCTS: Product[] = [
     name: "HEX POT LEAN S 支柱セット（差込口付き）",
     fullName: "HEX POT LEAN S 支柱セット（差込口付き）",
     shortTitle: "HEX POT LEAN S 支柱セット（差込口付き） {price}｜差込口付き六角形スリット鉢",
-    price: 2200,
+    price: 1680,
     // 2026-12-28: 一覧・商品ページの1枚目と OG を、ブラックの支柱付きセット写真に合わせる。
     image: "/products/hexpot-lean/set-01-black.webp",
     initialImage: "/products/hexpot-lean/set-01-black.webp",
@@ -516,7 +517,7 @@ export const PRODUCTS: Product[] = [
     ogImageSquare: "/products/product-hexpot-lean-og-s1228b.jpg",
     baseUrl: `${SHOP}/items/166527777`,
     summary:
-      `3Dプリントで作った六角形のスリット鉢と、樹脂版支柱「3つの六角形」のセット。本体・外せる底部・格子・受け皿（側面ロゴ「ZUKE」）に、同色の樹脂版支柱「3つの六角形」1本が付きます。本体外寸は対辺69.86mm（角から角まで79.92mm）・高さ85.6mm、セット全高107.2mm。内側の向かい合う2面に差し込み口（深さ30mm）があります。カラーは${LEAN_S_COMMA}。2,200円（税込）。ご注文から7日以内に発送します。`,
+      `3Dプリントで作った六角形のスリット鉢と、樹脂版支柱「3つの六角形」のセット。本体・外せる底部・格子・受け皿（側面ロゴ「ZUKE」）に、同色の樹脂版支柱「3つの六角形」1本が付きます。本体外寸は対辺69.86mm（角から角まで79.92mm）・高さ85.6mm、セット全高107.2mm。内側の向かい合う2面に差し込み口（深さ30mm）があります。カラーは${LEAN_S_COMMA}。1,680円（税込）。ご注文から7日以内に発送します。`,
     lead:
       "3Dプリントで作った六角形のスリット鉢に、同色の樹脂版支柱「3つの六角形」が付いたセットです。本体、外せる底部、格子、受け皿（側面ロゴ「ZUKE」）、樹脂版支柱「3つの六角形」1本がそろいます。内側の向かい合う2面に差し込み口（深さ30mm）があり、付属の支柱をそのまま差せます。",
     height: "本体85.6mm・セット全高107.2mm",
@@ -1149,7 +1150,7 @@ export const CATEGORIES: { key: CategoryKey; label: string; lead: string }[] = [
   { key: "climb", label: "登り棒", lead: "水苔やネコチップを詰めて、気根を這わせて育てる六角形の登り棒（モス支柱）。専用の六角鉢に挿して自立します。" },
   // 2026-10-18 増澤さん「LPに新しくハンギングカテゴリを追加」
   { key: "hanging", label: "ハンギング", lead: "S字フックで吊るして、水苔で着生植物を育てる六角形のハンギング鉢。" },
-  { key: "pot", label: "鉢・セット", lead: "六角形のスリット鉢「HEX POT LEAN S 支柱セット（差込口付き）」。受け皿付きで、同色の樹脂版支柱「3つの六角形」が1本付きます。2,200円（税込）。" },
+  { key: "pot", label: "鉢・セット", lead: "六角形のスリット鉢「HEX POT LEAN S 支柱セット（差込口付き）」。受け皿付きで、同色の樹脂版支柱「3つの六角形」が1本付きます。1,680円（税込）。" },
   { key: "tool", label: "園芸道具", lead: "小鉢の植え替え・土入れに使う、3Dプリント製の小さな道具。" },
 ];
 export type CollectionKey = MaterialKind | CategoryKey;
@@ -1169,7 +1170,7 @@ const COLLECTION_SEO: Record<CollectionKey, { seoTitle: string; seoDescription: 
   },
   pla: {
     seoTitle: "3Dプリントの HEX POT・樹脂支柱",
-    seoDescription: "樹脂を3Dプリントでつくる、HEX POT LEAN S 支柱セット（差込口付き・2,200円）と樹脂版支柱。軽く、色を選べます。アイアンの PLANTS POLE と同じ六角形のデザインです。",
+    seoDescription: "樹脂を3Dプリントでつくる、HEX POT LEAN S 支柱セット（差込口付き・1,680円）と樹脂版支柱。軽く、色を選べます。アイアンの PLANTS POLE と同じ六角形のデザインです。",
   },
   climb: {
     seoTitle: "登り棒（モス支柱）｜水苔を詰める六角形の支柱",
@@ -1181,7 +1182,7 @@ const COLLECTION_SEO: Record<CollectionKey, { seoTitle: string; seoDescription: 
   },
   pot: {
     seoTitle: "HEX POT LEAN S 支柱セット｜差込口付き六角形のスリット鉢",
-    seoDescription: "HEX POT は「HEX POT LEAN S 支柱セット（差込口付き・2,200円）」のみ。本体・外せる底部・格子・受け皿に、同色の樹脂版支柱「3つの六角形」が1本付きます。樹脂・3Dプリント製で、小さな蔓性植物や若い株に。",
+    seoDescription: "HEX POT は「HEX POT LEAN S 支柱セット（差込口付き・1,680円）」のみ。本体・外せる底部・格子・受け皿に、同色の樹脂版支柱「3つの六角形」が1本付きます。樹脂・3Dプリント製で、小さな蔓性植物や若い株に。",
   },
   tool: {
     seoTitle: "小鉢用の土入れスコップ・園芸道具",

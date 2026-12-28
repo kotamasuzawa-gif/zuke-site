@@ -75,7 +75,7 @@ const TREE: Step = {
         en: "SET",
         q: "どんな育て方ですか？",
         options: [
-          { id: "set", label: "鉢と支柱をそろえる", sub: "樹脂版「3つの六角形」付き", result: { slugs: ["hexpot-lean"], collection: "pot", collectionLabel: "鉢・セット", note: "HEX POT は HEX POT LEAN S 支柱セット（差込口付き・2,200円）のみです。同色の樹脂版「3つの六角形」が1本付属します。" } },
+          { id: "set", label: "鉢と支柱をそろえる", sub: "樹脂版「3つの六角形」付き", result: { slugs: ["hexpot-lean"], collection: "pot", collectionLabel: "鉢・セット", note: "HEX POT は HEX POT LEAN S 支柱セット（差込口付き・1,680円）のみです。同色の樹脂版「3つの六角形」が1本付属します。" } },
           { id: "climbset", label: "気根を這わせる", sub: "上り棒セット", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
         ],
       },
