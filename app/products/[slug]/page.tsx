@@ -7,7 +7,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import { PRODUCTS, CATEGORIES, PAIRINGS, productBySlug, publicProducts, isPublicProduct, yen, SHIPPING, withUtm, type CategoryKey } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import ProductColorImage from "@/app/components/ProductColorImage";
-import { soldColors, colorLabel, productImage, sizedProductImage, baseImage, shownProductAlt, type ColorKey } from "@/app/lib/colors";
+import { soldColors, soldColorsForSize, colorLabel, productImage, sizedProductImage, baseImage, shownProductAlt, type ColorKey } from "@/app/lib/colors";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 // 2026-09-29 SEO R4: title の後半を固定の「観葉植物の園芸支柱」にしていたため、花瓶・鉢・留め具のページでも
@@ -89,7 +89,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // 2026-12-14: ギャラリーに無い色写真（追加6色、HEX POT の S）も image に入れる
   const sizedColorImages = (p.colorSizes ?? [])
     .filter((s) => s.key !== "m")
-    .flatMap((s) => sold.map((c) => `${SITE}${sizedProductImage(p.slug, c, s.key)}`));
+    .flatMap((s) => soldColorsForSize(p.slug, s.key).map((c) => `${SITE}${sizedProductImage(p.slug, c, s.key)}`));
   const imageList = [...new Set([
     `${SITE}${p.image}`,
     ...galleryImages.filter((u) => u !== `${SITE}${p.image}`),
@@ -435,7 +435,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <p className="mt-3 text-[13px] text-gray-500">写真は色のイメージです</p>
             )}
             {p.colorNames && p.colorNames.length > 0 && (
-              <p className="mt-3 text-[13px] text-gray-500">カラー：{p.colorNames.join("、")}</p>
+              <p className="mt-3 text-[13px] text-gray-500">カラー：{p.colorNames.join(p.slug === "hexpot-lean" ? "。" : "、")}</p>
             )}
           </section>
         )}

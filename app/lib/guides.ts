@@ -429,7 +429,7 @@ export const GUIDES: Guide[] = [
         heading: "挿す位置は「鉢のふち寄り」",
         figures: [
           { src: "/guide/diag-hex3-leg-width.webp", alt: "\"3つの六角形\" の脚2本の幅が約8cmであることを示す説明図", width: 1080, height: 1080, caption: "土に挿す2本の脚の外側どうしの幅は約8cm。鉢のふちから2〜3cm内側に収まる鉢を選びます" },
-          { src: "/products/hexpot-lean/04-whitemarble-top.webp", alt: "HEX POT LEAN（ホワイトマーブル）を真上から見たところ。底の格子が見える", width: 1200, height: 1200, caption: "HEX POT LEAN。Sサイズは向かい合う2面の差し込み口に樹脂版の支柱を差します。Mサイズに差込口はありません" },
+          { src: "/products/hexpot-lean/s-11-angle-slots.webp", alt: "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある", width: 1200, height: 1200, caption: "HEX POT LEAN。Sサイズは向かい合う2面の差し込み口に樹脂版の支柱を差します。Mサイズに差込口はありません" },
         ],
         body: [
           "もっとも多い失敗が、株のすぐ横（鉢の中心付近）に挿してしまうことです。中心には主根が集まっているため、支柱が根を貫いて傷めるおそれがあります。株元から数cm離した鉢のふち寄りに、鉢底に届くくらいまでまっすぐ深く挿してください。",
@@ -509,7 +509,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "植え替えと同時が最適",
         figures: [
-          { src: "/products/hexpot-lean/02-whitemarble-front.webp", alt: "HEX POT LEAN（ホワイトマーブル）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "HEX POT LEAN。Sサイズは樹脂版の支柱を差し込み口へ差して使います。Mサイズに差込口はありません" },
+          { src: "/products/hexpot-lean/s-10-with-pole.webp", alt: "HEX POT LEAN S（アップルグリーン）に樹脂版の支柱を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN。Sサイズは樹脂版の支柱を差し込み口へ差して使います。Mサイズに差込口はありません" },
         ],
         body: [
           "すでに根が回っている鉢に後から挿すと、どうしても根に当たります。理想は植え替えのタイミングで、新しい土に株と支柱を同時に入れてしまうこと。根を避けて位置を決められるうえ、土を戻しながら固定できるので安定します。",
@@ -1282,12 +1282,12 @@ export const GUIDES: Guide[] = [
     keywords: ["支柱 鉢 セット", "観葉植物 鉢 支柱付き", "支柱 抜ける 対策", "六角形 鉢", "小さい鉢 支柱", "HEX POT"],
     lead:
       "支柱を鉢に挿すと、土が柔らかいうちは傾いたり、水やりのたびに抜けたりします。HEX POT の Sサイズ（LEAN S・BOLD S）は、内側の向かい合う2面に差し込み口があり、鉢そのもので樹脂版の支柱を固定します。Mサイズに支柱の差込口はありません。",
-    hero: { src: "/products/hexpot-lean/02-whitemarble-front.webp", alt: "HEX POT LEAN（ホワイトマーブル）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "HEX POT LEAN。受け皿に乗せた六角形のスリット鉢です" },
+    hero: { src: "/products/hexpot-lean/s-01-black.webp", alt: "HEX POT LEAN S（ブラック）を受け皿に乗せたところ。内側に差し込み口がある", width: 1200, height: 1200, caption: "HEX POT LEAN。受け皿に乗せた六角形のスリット鉢です" },
     sections: [
       {
         heading: "差し込み口の仕組み",
         figures: [
-          { src: "/products/hexpot-lean/04-whitemarble-top.webp", alt: "HEX POT LEAN（ホワイトマーブル）を真上から見たところ。底の格子が見える", width: 1200, height: 1200, caption: "HEX POT LEAN を真上から見たところ。Sサイズは内側の向かい合う2面に差し込み口があります。Mサイズに差込口はありません" },
+          { src: "/products/hexpot-lean/s-11-angle-slots.webp", alt: "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある", width: 1200, height: 1200, caption: "HEX POT LEAN S を斜め上から見たところ。内側の向かい合う2面に差し込み口があります。Mサイズに差込口はありません" },
           { src: "/products/hexpot-lean/07-lean-l-s-pair-dim-l.webp", alt: "HEX POT LEAN のMサイズとSサイズを並べた寸法写真（ホワイトマーブル）", width: 1200, height: 1200, caption: "HEX POT LEAN の Mサイズと Sサイズ。受け皿付きです" },
         ],
         cta: { product: "hexpot-lean", label: "「HEX POT LEAN」をBASEで見る（Sサイズは差し込み口付き）。支柱は樹脂版「3つの六角形」と組み合わせられます" },
@@ -1332,7 +1332,7 @@ export const GUIDES: Guide[] = [
         heading: "合う植物とサイズの目安",
         figures: [
           { src: "/products/hexpot-bold/09-bold-l-s-pair-dim-l.webp", alt: "HEX POT BOLD のMサイズとSサイズを並べた寸法写真（ホワイトマーブル）", width: 1200, height: 1200, caption: "HEX POT BOLD の Mサイズと Sサイズ" },
-          { src: "/products/hexpot-lean/08-lean-s-set-dim.webp", alt: "HEX POT LEAN S（Sサイズ・ホワイトマーブル）の寸法写真", width: 1200, height: 1200, caption: "HEX POT LEAN S。受け皿付きです" },
+          { src: "/products/hexpot-lean/s-01-black.webp", alt: "HEX POT LEAN S（ブラック）を受け皿に乗せたところ。内側に差し込み口がある", width: 1200, height: 1200, caption: "HEX POT LEAN S。受け皿付きです" },
         ],
         cta: { product: "pole2pla", label: "小さな株向けの樹脂版支柱「2つの六角形」（全長約19.5cm）をBASEで見る" },
         cta2: { product: "hexpot-bold", label: "ぼってりした形の「HEX POT BOLD」を見る" },
@@ -1395,7 +1395,7 @@ export const GUIDES: Guide[] = [
     keywords: ["3Dプリンター鉢 デメリット", "3Dプリント 植木鉢", "3Dプリンター 鉢", "樹脂 鉢 水", "樹脂 耐熱", "プラスチック 植木鉢 変形", "樹脂 植木鉢 熱", "植木鉢 浮かせる"],
     lead:
       "3Dプリント製の鉢は、軽くて色が選べ、少量でも作れるのが魅力です。一方で樹脂には熱に弱いという性質があり、置き場所を選びます。HEX POT LEAN と HEX POT BOLD を例に、向いている使い方と避けたい環境を整理します。",
-    hero: { src: "/products/hexpot-lean/01-blue-whitemarble.webp", alt: "HEX POT LEAN の半透明ライトブルーとホワイトマーブルを並べたところ。それぞれ受け皿に乗せている", width: 1200, height: 1200, caption: "HEX POT LEAN。明るい色は木の家具にもなじみます" },
+    hero: { src: "/products/hexpot-lean/s-01-black.webp", alt: "HEX POT LEAN S（ブラック）を受け皿に乗せたところ。内側に差し込み口がある", width: 1200, height: 1200, caption: "HEX POT LEAN。明るい色は木の家具にもなじみます" },
     sections: [
       {
         heading: "特徴：軽い・色が選べる・積層の風合い",
@@ -1442,7 +1442,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "向いている使い方",
         figures: [
-          { src: "/products/hexpot-lean/02-whitemarble-front.webp", alt: "HEX POT LEAN（ホワイトマーブル）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "HEX POT LEAN。Sサイズは樹脂版の支柱を差し込み口へ差して使います。Mサイズに差込口はありません" },
+          { src: "/products/hexpot-lean/s-10-with-pole.webp", alt: "HEX POT LEAN S（アップルグリーン）に樹脂版の支柱を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN。Sサイズは樹脂版の支柱を差し込み口へ差して使います。Mサイズに差込口はありません" },
         ],
         figuresPlacement: "afterPoints",
         // 2026-10-10 SEO(#7386): 見出し単位の購入導線の抜けを補完
@@ -1705,7 +1705,7 @@ export const GUIDES: Guide[] = [
     keywords: ["亀甲竜 支柱", "塊根植物 支柱", "亀甲竜 蔓 誘引", "コーデックス 仕立て", "亀甲竜 鉢 おすすめ", "塊根植物 インテリア", "亀甲竜 仕立て", "亀甲竜 ツル 細い", "亀甲竜 ツル だけ 伸びる", "亀甲竜 支柱なし", "亀甲竜 支柱 作り方", "亀甲竜 ツルだけ伸びる", "亀甲竜 つる"],
     lead:
       "亀甲竜は塊根の見た目が主役ですが、成長期に伸びる蔓は細く、1本で1m近くになることもあります。放っておくと隣の鉢に絡み、水やりのたびに引っかかります。塊根を隠さない低めの支柱に、ゆるく巻かせるのが扱いやすい仕立て方です。",
-    hero: { src: "/products/hexpot-lean/02-whitemarble-front.webp", alt: "HEX POT LEAN（ホワイトマーブル）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "HEX POT LEAN。鉢と受け皿をそろえると塊根が引き立ちます" },
+    hero: { src: "/products/hexpot-lean/s-01-black.webp", alt: "HEX POT LEAN S（ブラック）を受け皿に乗せたところ。内側に差し込み口がある", width: 1200, height: 1200, caption: "HEX POT LEAN。鉢と受け皿をそろえると塊根が引き立ちます" },
     // 2026-12-13: 旧 leadCta は廃盤の六角鉢（hexpot）で、公開チェックにより出ていなかった。
     // 亀甲竜は低い樹脂版（2連・3連）。アイアン2連は本文のCTAに残す。価格は products.ts。
     leadOffers: ["pole2pla", "pole3pla"],
@@ -1713,7 +1713,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "亀甲竜・塊根植物に向く支柱の条件",
         figures: [
-          { src: "/products/hexpot-lean/08-lean-s-set-dim.webp", alt: "HEX POT LEAN S（Sサイズ・ホワイトマーブル）の寸法写真", width: 1200, height: 1200, caption: "HEX POT LEAN S。受け皿付きです" },
+          { src: "/products/hexpot-lean/s-01-black.webp", alt: "HEX POT LEAN S（ブラック）を受け皿に乗せたところ。内側に差し込み口がある", width: 1200, height: 1200, caption: "HEX POT LEAN S。受け皿付きです" },
           { src: "/guide/pole2-caudex-mid.webp", alt: "亀甲竜の塊根から伸びた蔓が \"2つの六角形\" に巻き付いている", width: 1200, height: 1200, caption: "塊根の上で蔓が六角形の枠に巻き付いたところ。浅い鉢でもぐらつきません" },
         ],
         figuresPlacement: "afterPoints",
@@ -1737,7 +1737,7 @@ export const GUIDES: Guide[] = [
         // FAQ「支柱はいつ立てればいいですか？」だけだった時期の話を H2 に昇格し、「亀甲竜 支柱 いつ」系の受け皿にする。
         heading: "秋の芽出しから支柱を立てるタイミング",
         figures: [
-          { src: "/products/hexpot-lean/03-black-angle.webp", alt: "HEX POT LEAN（ブラック）の本体を斜めから見たところ", width: 1200, height: 1200, caption: "樹脂版の支柱は HEX POT の Sサイズの差し込み口へ先に差しておきます。Mサイズに差込口はありません" },
+          { src: "/products/hexpot-lean/s-10-with-pole.webp", alt: "HEX POT LEAN S（アップルグリーン）に樹脂版の支柱を差した全体", width: 1200, height: 1200, caption: "樹脂版の支柱は HEX POT の Sサイズの差し込み口へ先に差しておきます。Mサイズに差込口はありません" },
         ],
         body: [
           "亀甲竜（ディオスコレア・エレファンティペス）は夏に休眠し、秋の涼しさで芽が動き出す冬型です。塊根の頭から赤い新芽が見えたら成長期の合図で、そこから数週間で蔓が一気に伸びます。",
@@ -1777,7 +1777,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "休眠期の扱いと鉢の合わせ方",
         figures: [
-          { src: "/products/hexpot-lean/02-whitemarble-front.webp", alt: "HEX POT LEAN（ホワイトマーブル）を受け皿に乗せたところ", width: 1200, height: 1200, caption: "HEX POT LEAN。Sサイズは樹脂版の支柱を差し込み口へ差して使います。Mサイズに差込口はありません" },
+          { src: "/products/hexpot-lean/s-10-with-pole.webp", alt: "HEX POT LEAN S（アップルグリーン）に樹脂版の支柱を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN。Sサイズは樹脂版の支柱を差し込み口へ差して使います。Mサイズに差込口はありません" },
         ],
         body: [
           "亀甲竜は夏（品種によっては冬）に蔓が枯れて休眠します。枯れた蔓は付け根から切り、支柱はそのまま挿しておくと次のシーズンにすぐ使えます。支柱だけになった鉢もオブジェとして成立するのが六角形支柱の良いところです。",
@@ -1856,7 +1856,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "鉢カバーと鉢の違い",
         figures: [
-          { src: "/products/hexpot-lean/04-whitemarble-top.webp", alt: "HEX POT LEAN（ホワイトマーブル）を真上から見たところ。底の格子が見える", width: 1200, height: 1200, caption: "植え替える鉢の例。HEX POT LEAN の Sサイズの差し込み口に樹脂版の支柱を差します。Mサイズに差込口はありません" },
+          { src: "/products/hexpot-lean/s-11-angle-slots.webp", alt: "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある", width: 1200, height: 1200, caption: "植え替える鉢の例。HEX POT LEAN の Sサイズの差し込み口に樹脂版の支柱を差します。Mサイズに差込口はありません" },
         ],
         body: [
           "鉢は土を入れて株を植えるもの、鉢カバーはビニールポットごと入れて隠すものです。見た目は似ていますが、鉢カバーには底穴がない製品が多く、土を直接入れる使い方は想定されていません。",
