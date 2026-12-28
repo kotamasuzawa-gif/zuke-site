@@ -56,7 +56,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ item
 
   const soldOutSlug = SOLD_OUT_ITEM_SLUG.get(itemId);
   if (DISCONTINUED_ITEM_IDS.has(itemId)) {
-    return NextResponse.redirect(new URL("/products", req.nextUrl.origin), {
+    // 旧「六角鉢＋受け皿」（159048204）は鉢カテゴリへ。ほかの廃盤は商品一覧へ。
+    const dest = itemId === "159048204" ? "/collections/pot" : "/products";
+    return NextResponse.redirect(new URL(dest, req.nextUrl.origin), {
       status: 301,
       headers: { "cache-control": "no-store" },
     });

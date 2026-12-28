@@ -27,7 +27,7 @@ const pole1Redirects = ["/products/pole1pla", "/pole1pla"].map((source) => ({
 
 // 廃盤商品は商品データ（discontinued）が正。直接開いたら商品一覧へ。301。
 // pole2pla は公開中。フラグが false のときだけ上の一時転送に戻る。
-const discontinuedRedirects = PRODUCTS.filter((p) => p.discontinued).map((p) => ({
+const discontinuedRedirects = PRODUCTS.filter((p) => p.discontinued && p.slug !== "hexpot").map((p) => ({
   source: `/products/${p.slug}`,
   destination: "/products",
   statusCode: 301 as const,
@@ -65,6 +65,11 @@ const nextConfig: NextConfig = {
       // 2026-12-01 廃盤: 六角鉢セット「3つの六角形」「2つの六角形」。画像は残し、近い樹脂版支柱へ。
       // 丸鉢スタンドは以前セットへ転送していたので、連鎖せず pole3pla へ付け替える。
       { source: "/products/hexpot-set", destination: "/products/pole3pla", statusCode: 301 },
+      // 2026-12-02 廃盤: PLANTS POLE 六角鉢＋受け皿（hexpot / BASE 159048204）。
+      // 近い残商品は HEX POT LEAN / BOLD なので、鉢カテゴリへ 301。
+      // discontinuedRedirects より前に置き、商品一覧ではなく /collections/pot へ着地させる。
+      { source: "/products/hexpot", destination: "/collections/pot", statusCode: 301 },
+      { source: "/hexpot", destination: "/collections/pot", statusCode: 301 },
       ...pole2Redirects,
       ...pole1Redirects,
       ...discontinuedRedirects,
