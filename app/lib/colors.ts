@@ -89,16 +89,45 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
   },
 };
 // 2026-12-28: HEX POT LEAN S（差込口付き）の承認写真。M の従来写真は COLOR_IMAGE のまま残す。
+// S の白系・グレー系はホワイト／ライトグレー。M のホワイトマーブル／半透明ライトブルーとは別色。
 const LEAN_S_COLOR_IMAGE: Partial<Record<ColorKey, string>> = {
   black: "/products/hexpot-lean/s-01-black.webp",
-  whitemarble: "/products/hexpot-lean/s-02-whitemarble.webp",
-  "translucent-blue": "/products/hexpot-lean/s-03-translucent-blue.webp",
+  white: "/products/hexpot-lean/s-02-white.webp",
+  lightgray: "/products/hexpot-lean/s-03-light-gray.webp",
   "lilac-purple": "/products/hexpot-lean/s-04-lilac-purple.webp",
   "lemon-yellow": "/products/hexpot-lean/s-05-lemon-yellow.webp",
   "apple-green": "/products/hexpot-lean/s-06-apple-green.webp",
   "bone-white": "/products/hexpot-lean/s-07-bone-white.webp",
   "ice-blue": "/products/hexpot-lean/s-08-ice-blue.webp",
   "sakura-pink": "/products/hexpot-lean/s-09-sakura-pink.webp",
+};
+export const LEAN_S_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [
+  { key: "black", label: "ブラック", swatch: "#222" },
+  { key: "white", label: "ホワイト（白系）", swatch: "#EDEAE3" },
+  { key: "lightgray", label: "ライトグレー（グレー系）", swatch: "#C9CACB" },
+  ...PLA_SIX,
+];
+export const LEAN_M_COLORS: ColorKey[] = ["black", "whitemarble", "translucent-blue", ...PLA_SIX.map((c) => c.key)];
+export const LEAN_S_COLORS: ColorKey[] = LEAN_S_COLOR_DEFS.map((c) => c.key);
+export const soldColorsForSize = (slug: string, sizeKey?: string): ColorKey[] => {
+  if (slug === "hexpot-lean" && sizeKey === "s") return LEAN_S_COLORS;
+  return soldColors(slug);
+};
+export const leanSizeColorLabel = (color: ColorKey | null, sizeKey?: string) => {
+  if (!color) return "";
+  if (sizeKey === "s") return LEAN_S_COLOR_DEFS.find((c) => c.key === color)?.label ?? colorLabel(color);
+  return colorLabel(color);
+};
+export const mapLeanColorForSize = (color: ColorKey, toSize: string): ColorKey => {
+  if (toSize === "s") {
+    if (color === "whitemarble") return "white";
+    if (color === "translucent-blue") return "lightgray";
+  }
+  if (toSize === "m") {
+    if (color === "white") return "whitemarble";
+    if (color === "lightgray") return "translucent-blue";
+  }
+  return color;
 };
 export const productImage = (slug: string, color: ColorKey) =>
   COLOR_IMAGE[slug]?.[color] ?? `/products/product-${slug}-${hasColor(slug, color) ? color : "black"}.webp`;
@@ -159,6 +188,7 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   // 2026-12-14: 従来色を先に、追加の6色をその後ろに出す。ボタンの並びは商品ごとにこの配列の順（ALL_COLOR_DEFS の順ではない）。
   // 追加6色だけ M/S の写真がある。従来色は COLOR_IMAGE の既存写真。
   "hexpot-bold": ["whitemarble", "black", ...PLA_SIX.map((c) => c.key)],
+  // M の販売色。S は soldColorsForSize でホワイト／ライトグレーに切り替える。
   "hexpot-lean": ["black", "whitemarble", "translucent-blue", ...PLA_SIX.map((c) => c.key)],
   // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色（ライトブルーは半透明）
   // 2026-12-14: 同じ6色を追加。既存4色の写真はそのまま。素材名はサイトに出さない。

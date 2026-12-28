@@ -16,7 +16,7 @@ const WHOLESALE_PRODUCTS = PRODUCTS.filter((p) => p.kind === "iron" && !p.isSet)
 const WHOLESALE_PLA = publicProducts().filter((p) => p.kind === "pla" && !p.notWholesale);
 const hexpotColorLine = (slug: string, label: string) => {
   const names = productBySlug(slug)?.colorNames ?? [];
-  return `${label}は${names.join("・")}`;
+  return `${label}は${names.join(slug === "hexpot-lean" ? "。" : "・")}`;
 };
 import { WHOLESALE_EMAIL, WHOLESALE_MAILTO, WHOLESALE_MAIL_FIELDS } from "@/app/lib/contact";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
