@@ -74,35 +74,38 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
     lightgray: "/products/product-pole2pla-lightgray-wb1213.webp",
     lightblue: "/products/product-pole2pla-lightblue-wb1213.webp",
   },
-  // 2026-12-28: HEX POT は LEAN S 支柱セットのみ。承認済みの差込口付き写真を使う。
+  // 2026-12-28: HEX POT は LEAN S 支柱セットのみ。色切替は支柱付きセット写真。
   "hexpot-lean": {
-    black: "/products/hexpot-lean/s-01-black.webp",
-    white: "/products/hexpot-lean/s-02-white.webp",
-    lightgray: "/products/hexpot-lean/s-03-light-gray.webp",
-    "lilac-purple": "/products/hexpot-lean/s-04-lilac-purple.webp",
-    "lemon-yellow": "/products/hexpot-lean/s-05-lemon-yellow.webp",
-    "apple-green": "/products/hexpot-lean/s-06-apple-green.webp",
-    "bone-white": "/products/hexpot-lean/s-07-bone-white.webp",
-    "ice-blue": "/products/hexpot-lean/s-08-ice-blue.webp",
-    "sakura-pink": "/products/hexpot-lean/s-09-sakura-pink.webp",
+    black: "/products/hexpot-lean/set-01-black.webp",
+    white: "/products/hexpot-lean/set-02-white.webp",
+    lightgray: "/products/hexpot-lean/set-03-light-gray.webp",
+    "lilac-purple": "/products/hexpot-lean/set-04-lilac-purple.webp",
+    "lemon-yellow": "/products/hexpot-lean/set-05-lemon-yellow.webp",
+    "apple-green": "/products/hexpot-lean/set-06-apple-green.webp",
+    "ice-blue": "/products/hexpot-lean/set-08-ice-blue.webp",
+    "sakura-pink": "/products/hexpot-lean/set-09-sakura-pink.webp",
   },
 };
 const LEAN_S_COLOR_IMAGE: Partial<Record<ColorKey, string>> = {
-  black: "/products/hexpot-lean/s-01-black.webp",
-  white: "/products/hexpot-lean/s-02-white.webp",
-  lightgray: "/products/hexpot-lean/s-03-light-gray.webp",
-  "lilac-purple": "/products/hexpot-lean/s-04-lilac-purple.webp",
-  "lemon-yellow": "/products/hexpot-lean/s-05-lemon-yellow.webp",
-  "apple-green": "/products/hexpot-lean/s-06-apple-green.webp",
-  "bone-white": "/products/hexpot-lean/s-07-bone-white.webp",
-  "ice-blue": "/products/hexpot-lean/s-08-ice-blue.webp",
-  "sakura-pink": "/products/hexpot-lean/s-09-sakura-pink.webp",
+  black: "/products/hexpot-lean/set-01-black.webp",
+  white: "/products/hexpot-lean/set-02-white.webp",
+  lightgray: "/products/hexpot-lean/set-03-light-gray.webp",
+  "lilac-purple": "/products/hexpot-lean/set-04-lilac-purple.webp",
+  "lemon-yellow": "/products/hexpot-lean/set-05-lemon-yellow.webp",
+  "apple-green": "/products/hexpot-lean/set-06-apple-green.webp",
+  "ice-blue": "/products/hexpot-lean/set-08-ice-blue.webp",
+  "sakura-pink": "/products/hexpot-lean/set-09-sakura-pink.webp",
 };
+// 2026-12-28: HEX POT LEAN S 支柱セットは8色。ボーンホワイトは他商品の PLA_SIX に残す。
 export const LEAN_S_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [
   { key: "black", label: "ブラック", swatch: "#222" },
   { key: "white", label: "ホワイト", swatch: "#EDEAE3" },
   { key: "lightgray", label: "ライトグレー", swatch: "#C9CACB" },
-  ...PLA_SIX,
+  { key: "lilac-purple", label: "リラキューパープル", swatch: "#b9a3d6" },
+  { key: "lemon-yellow", label: "レモンイエロー", swatch: "#f1e14a" },
+  { key: "apple-green", label: "アップルグリーン", swatch: "#8fcf5a" },
+  { key: "ice-blue", label: "アイスブルー", swatch: "#A3D8E1" },
+  { key: "sakura-pink", label: "サクラピンク", swatch: "#E8AFCF" },
 ];
 export const LEAN_S_COLORS: ColorKey[] = LEAN_S_COLOR_DEFS.map((c) => c.key);
 export const soldColorsForSize = (slug: string, sizeKey?: string): ColorKey[] => {
@@ -136,8 +139,8 @@ const BASE_IMAGE: Record<string, string> = {
   uneune: "/products/product-uneune-base-wb1213.webp",
   pole2pla: "/products/product-pole2pla-black-wb1213.webp",
   pole3pla: "/products/product-pole3pla-black-wb1213.webp",
-  // 2026-12-28: 一覧の1枚目は修正済みの支柱差し全体写真に合わせる。
-  "hexpot-lean": "/products/hexpot-lean/s-10-with-pole.webp",
+  // 2026-12-28: 一覧の1枚目はブラックの支柱付きセット写真。
+  "hexpot-lean": "/products/hexpot-lean/set-01-black.webp",
 };
 export const baseImage = (slug: string) => BASE_IMAGE[slug] ?? `/products/product-${slug}-base.webp`;
 export const shownImage = (slug: string, color: ColorKey | null) => (color ? productImage(slug, color) : baseImage(slug));
@@ -164,8 +167,8 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   "hexwall-set": [],
   hexwallpot: [],
   hexwallplate: [],
-  // 2026-12-28: HEX POT は LEAN S の9色のみ。括弧書きの色系統は付けない。
-  "hexpot-lean": ["black", "white", "lightgray", ...PLA_SIX.map((c) => c.key)],
+  // 2026-12-28: HEX POT は LEAN S の8色。括弧書きの色系統は付けない。ボーンホワイトは出さない。
+  "hexpot-lean": ["black", "white", "lightgray", "lilac-purple", "lemon-yellow", "apple-green", "ice-blue", "sakura-pink"],
   // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色（ライトブルーは半透明）
   // 2026-12-14: 同じ6色を追加。既存4色の写真はそのまま。素材名はサイトに出さない。
   pole3pla: ["black", "white", "lightgray", "lightblue", ...PLA_SIX.map((c) => c.key)],
@@ -183,7 +186,7 @@ const NO_PHOTO_COLORS: Record<string, ColorKey[]> = {
   hexwallpot: ["black", "white", "lightgray"],
   hexwallplate: ["black", "white", "lightgray"],
   // 2026-12-28: HEX POT LEAN S は承認済みの色写真がある。一覧の共通3色ボタンでは1枚目のままにする。
-  "hexpot-lean": ["black", "white", "lightgray"],
+  "hexpot-lean": ["black", "white", "lightgray", "bone-white"],
 };
 const LIGHTBLUE_SLUGS = new Set(["pole3pla", "pole2pla"]);
 const HEXPOT_ORIGINAL_KEYS = new Set<ColorKey>(HEXPOT_ORIGINAL.map((c) => c.key));

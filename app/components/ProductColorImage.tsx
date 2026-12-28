@@ -19,7 +19,7 @@ export type ColorSizeOption = { key: string; label: string };
 // 2026-09-29 増澤さん指示: 商品詳細ページでも色を選ぶと写真がその色に切り替わるように
 // 2026-11-01 広告・SEO 案、増澤さん承認（17:04 JST）: defaultImage は色を選ぶ前（color === null）だけ。選んだあとは従来の色写真。
 // 2026-12-14: 追加の6色は色のイメージ写真。選んだときだけ注記を出す。
-// 2026-12-28: HEX POT は LEAN S の9色のみ。Mサイズ選択UIは出さない。
+// 2026-12-28: HEX POT は LEAN S の8色のみ。Mサイズ選択UIは出さない。色切替は支柱付きセット写真。
 export default function ProductColorImage({ slug, name, colors, defaultImage, colorSizes }: { slug: string; name: string; colors: ColorKey[]; initial: ColorKey; defaultImage?: string; colorSizes?: ColorSizeOption[] }) {
   const leanOnly = slug === "hexpot-lean";
   const [color, setColor] = useState<ColorKey | null>(null);
@@ -33,7 +33,7 @@ export default function ProductColorImage({ slug, name, colors, defaultImage, co
   const alt = [
     altBase,
     showSize && sizeLabel ? sizeLabel : "",
-    isPlaSixColor(color) ? "写真は色のイメージです" : "",
+    !leanOnly && isPlaSixColor(color) ? "写真は色のイメージです" : "",
   ].filter(Boolean).join("・");
   const buttonDefs = leanOnly
     ? LEAN_S_COLOR_DEFS
@@ -76,7 +76,7 @@ export default function ProductColorImage({ slug, name, colors, defaultImage, co
               ))}
             </div>
           )}
-          {isPlaSixColor(color) && (
+          {!leanOnly && isPlaSixColor(color) && (
             <p className="text-[11px] tracking-[0.12em] text-gray-500">写真は色のイメージです</p>
           )}
         </div>
