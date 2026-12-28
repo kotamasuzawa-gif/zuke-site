@@ -394,7 +394,7 @@ export const PRODUCTS: Product[] = [
     altPicks: {
       lead: "お好みの色で選びたい方・鉢までそろえたい方は、こちらもどうぞ。",
       items: [
-        { slug: "pole3pla", note: "同じ3連の樹脂版。ブラック／ホワイト／ライトグレー／ライトブルーの4色" },
+        { slug: "pole3pla", note: "同じ3連の樹脂版。10色から選べます" },
         { slug: "hexpot-lean", note: "差込口付き。樹脂版「3つの六角形」が同色1本付属する支柱セット" },
       ],
     },
@@ -1142,7 +1142,7 @@ export const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 // 2026-09-26 増澤さん指示: 「アイアンで探す／樹脂で探す」の導線と、支柱・鉢・拡張・道具のカテゴリページ（2026-10-11 花瓶は廃止）
 export const MATERIALS: { key: MaterialKind; label: string; lead: string; image: string }[] = [
   { key: "iron", label: "アイアン支柱", lead: "職人が曲げるアイアンスチール製。細く、強く、植物の陰になる存在感。", image: "/products/product-hex5-black.webp" },
-  { key: "pla", label: "樹脂製品", lead: "3Dプリントの HEX POT LEAN S 支柱セット（差込口付き）と樹脂支柱。軽く、色を選べます。樹脂版の支柱は4色です。", image: "/products/product-pole3pla-black.webp" },
+  { key: "pla", label: "樹脂製品", lead: "3Dプリントの HEX POT LEAN S 支柱セット（差込口付き）と樹脂支柱。軽く、色を選べます。樹脂版の支柱は10色です。", image: "/products/product-pole3pla-black.webp" },
 ];
 export const CATEGORIES: { key: CategoryKey; label: string; lead: string }[] = [
   { key: "pole", label: "支柱", lead: "蔓性植物を立ち上げる PLANTS POLE。アイアンと樹脂版。" },
@@ -1212,7 +1212,7 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   // 台帳が黒 -14／白 -4 の両方マイナスで棚から組成できず、発注とBASE在庫合わせも見送り済み（在庫#12793）。
   // 復活の見込みが無いあいだ、セット先頭＝全導線の一等地を在庫0に使っていた。セットが組めるようになったら戻す。
   hex3: [
-    { slug: "pole3pla", note: "同じ3連の樹脂版。軽く、4色から選べます" },
+    { slug: "pole3pla", note: "同じ3連の樹脂版。軽く、10色から選べます" },
     // 2026-10-10 SEO: BASEの複数点注文は「3つ＋2つ」の組み合わせが最多（9/27・10/9）。相互に導線を出す
     { slug: "hex2", note: "高さ違い（約19.5cm）を隣の小鉢に。2点で合計1,650円" },
   ],

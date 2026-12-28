@@ -90,13 +90,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const sizedColorImages = (p.colorSizes ?? [])
     .filter((s) => s.key !== "m")
     .flatMap((s) => soldColorsForSize(p.slug, s.key).map((c) => `${SITE}${sizedProductImage(p.slug, c, s.key)}`));
-  const imageList = [...new Set([
-    `${SITE}${p.image}`,
-    ...galleryImages.filter((u) => u !== `${SITE}${p.image}`),
-    ...sold.map((c) => `${SITE}${productImage(p.slug, c)}`),
-    ...sizedColorImages,
-    ...sizeImages,
-  ])];
+  // 2026-12-28: うねうねはいまホワイトのみ販売。JSON-LD はホワイト画像を先頭にし、ブラック写真は入れない。
+  const imageList = p.slug === "uneune"
+    ? [...new Set([
+        `${SITE}${productImage(p.slug, "white")}`,
+        ...sizeImages,
+      ])]
+    : [...new Set([
+        `${SITE}${p.image}`,
+        ...galleryImages.filter((u) => u !== `${SITE}${p.image}`),
+        ...sold.map((c) => `${SITE}${productImage(p.slug, c)}`),
+        ...sizedColorImages,
+        ...sizeImages,
+      ])];
   // 2026-10-23 EC店長#12795: 全商品 InStock のハードコードをやめ、products.ts の soldOut で分岐。
   // 2026-10-23 SEO(#12803): 品切れの間は自社の商品ページを行き先にする。
   const offerFor = (price: number, url: string, name?: string) => ({
@@ -125,7 +131,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       sku: p.slug,
       url: `${SITE}/products/${p.slug}`,
       material: p.material,
-      color: p.colorNames?.length ? p.colorNames.join(" / ") : sold.length ? sold.map(colorLabel).join(" / ") : undefined,
+      color: p.slug === "uneune" ? "ホワイト" : p.colorNames?.length ? p.colorNames.join(" / ") : sold.length ? sold.map(colorLabel).join(" / ") : undefined,
       category: p.kind === "iron" ? "園芸支柱（アイアン）" : "3Dプリント園芸用品（樹脂）",
       brand: { "@type": "Brand", name: "ZUKE" },
       // 2026-11-20: サイズが複数ある商品は、サイズごとの Offer（M の価格・URLは変えない）
