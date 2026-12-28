@@ -73,6 +73,9 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
             autoPlay muted loop playsInline preload="metadata"
             aria-label={hero.label}
           />
+          {hero.caption && (
+            <p className="px-4 md:px-8 pt-3 text-[13px] leading-relaxed text-gray-500">{hero.caption}</p>
+          )}
         </section>
         {/* 六角ロゴ。SEO: ページに h1 が1つも無かったため、見た目を変えずにロゴを h1 にした */}
         {/* 2026-09-24 増澤さん指示: ロゴ画像はホームから外し、動画冒頭に移動。h1 は SEO のため sr-only で維持 */}

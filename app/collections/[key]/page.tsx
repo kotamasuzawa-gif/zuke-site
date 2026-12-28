@@ -94,6 +94,9 @@ export default async function CollectionPage({ params }: { params: Promise<{ key
         {VIDEOS[c.key] && (
           <section aria-label={VIDEOS[c.key].label} className="mt-8 -mx-6 md:mx-0 bg-white">
             <video className="w-full h-auto block" src={VIDEOS[c.key].src} poster={VIDEOS[c.key].poster} autoPlay muted loop playsInline preload="metadata" aria-label={VIDEOS[c.key].label} />
+            {VIDEOS[c.key].caption && (
+              <p className="mt-3 px-6 md:px-0 text-[13px] leading-relaxed text-gray-500">{VIDEOS[c.key].caption}</p>
+            )}
           </section>
         )}
         <div className="mt-12">

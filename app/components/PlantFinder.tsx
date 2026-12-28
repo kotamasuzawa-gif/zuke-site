@@ -76,7 +76,7 @@ const TREE: Step = {
         q: "支柱もいっしょに？",
         options: [
           { id: "set", label: "鉢と支柱のセット", sub: "届いてすぐ仕立てられる", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
-          { id: "only", label: "鉢だけ", sub: "樹脂版の支柱と合わせる", result: { slugs: ["hexpot-lean", "hexpot-bold"], collection: "pot", collectionLabel: "鉢・セット" } },
+          { id: "only", label: "鉢だけ", sub: "Sサイズは樹脂版の支柱と合わせる", result: { slugs: ["hexpot-lean", "hexpot-bold"], collection: "pot", collectionLabel: "鉢・セット", note: "Sサイズ（LEAN S・BOLD S）は差込口付きで受け皿共通です。Mサイズに支柱の差込口はありません。" } },
         ],
       },
     },
