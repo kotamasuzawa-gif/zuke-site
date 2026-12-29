@@ -141,6 +141,8 @@ const BASE_IMAGE: Record<string, string> = {
   pole3pla: "/products/product-pole3pla-black-wb1213.webp",
   // 2026-12-28: 一覧の1枚目はブラックの支柱付きセット写真。
   "hexpot-lean": "/products/hexpot-lean/set-01-black.webp",
+  // 2026-12-29 増澤さん指示: 六角形ハンギング鉢の1枚目はブラックの単体写真。植物付きは写真欄の後ろ。
+  hexhanging: "/products/product-hexhanging-black.webp",
 };
 export const baseImage = (slug: string) => BASE_IMAGE[slug] ?? `/products/product-${slug}-base.webp`;
 export const shownImage = (slug: string, color: ColorKey | null) => (color ? productImage(slug, color) : baseImage(slug));

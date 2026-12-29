@@ -699,7 +699,10 @@ export const PRODUCTS: Product[] = [
     shortTitle: "PLANTS POLE 六角形ハンギング鉢 {price}｜S字フックで吊るす着生植物用ポケット",
     fullName: "PLANTS POLE 六角形ハンギング鉢",
     price: 1380,
-    image: "/products/product-hexhanging-base.webp",
+    // 2026-12-29 増澤さん指示: 1枚目はブラックの単体写真。以降はカラー単体、そのあと植物付きの使用イメージ。
+    // OG の横長（植物付き）は変えない。
+    image: "/products/product-hexhanging-black.webp",
+    initialImage: "/products/product-hexhanging-black.webp",
     ogImage: "/products/product-hexhanging-og-wide.jpg",
     ogWidth: 1200,
     ogHeight: 630,
@@ -718,7 +721,17 @@ export const PRODUCTS: Product[] = [
       "水抜き穴が多く、吊るしたままでも水苔が蒸れにくい",
     ],
     gallery: [
+      { src: "/products/product-hexhanging-black.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ブラック）。背面に ZUKE Plants Pole の刻印と水抜き穴がある" },
+      { src: "/products/product-hexhanging-lightgray.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ライトグレー）。背面に ZUKE Plants Pole の刻印と水抜き穴がある" },
+      { src: "/products/product-hexhanging-white.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ホワイト）。背面に ZUKE Plants Pole の刻印と水抜き穴がある" },
+      { src: "/products/product-hexhanging-lilac-purple.webp", alt: "PLANTS POLE 六角形ハンギング鉢（リラキューパープル）。写真は色のイメージです", imageColor: true },
+      { src: "/products/product-hexhanging-lemon-yellow.webp", alt: "PLANTS POLE 六角形ハンギング鉢（レモンイエロー）。写真は色のイメージです", imageColor: true },
+      { src: "/products/product-hexhanging-apple-green.webp", alt: "PLANTS POLE 六角形ハンギング鉢（アップルグリーン）。写真は色のイメージです", imageColor: true },
+      { src: "/products/product-hexhanging-bone-white.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ボーンホワイト）。写真は色のイメージです", imageColor: true },
+      { src: "/products/product-hexhanging-ice-blue.webp", alt: "PLANTS POLE 六角形ハンギング鉢（アイスブルー）。写真は色のイメージです", imageColor: true },
+      { src: "/products/product-hexhanging-sakura-pink.webp", alt: "PLANTS POLE 六角形ハンギング鉢（サクラピンク）。写真は色のイメージです", imageColor: true },
       { src: "/products/product-hexhanging-6colors.webp", alt: `PLANTS POLE 六角形ハンギング鉢の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-hexhanging-base.webp", alt: "ライトグレーの六角形ハンギング鉢をS字フックで吊るし、着生植物の蔓が下へ長く垂れている" },
     ],
   },
   {
