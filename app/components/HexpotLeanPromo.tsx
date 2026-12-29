@@ -104,7 +104,7 @@ export default function HexpotLeanPromo({
           {body && <p className="mt-3 text-[15px] leading-loose text-gray-700">{body}</p>}
           <Link
             href={href}
-            className="mt-5 inline-flex min-h-12 items-center justify-center bg-[#222] px-6 py-3 text-center text-[13px] tracking-[0.08em] text-white hover:opacity-85 transition-opacity"
+            className={`mt-5 inline-flex min-h-12 max-w-full items-center justify-center bg-[#222] px-5 py-3 text-center text-[13px] leading-snug tracking-[0.04em] text-white hover:opacity-85 transition-opacity ${isBanner ? "w-full sm:w-auto" : ""}`}
           >
             {button}
           </Link>
