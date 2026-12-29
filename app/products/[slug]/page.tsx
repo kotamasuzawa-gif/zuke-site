@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const category = CATEGORIES.find((c) => c.key === p.category);
   const sold = soldColors(p.slug);
   // JST日付で期間判定（サーバーのタイムゾーンに依らずOffsetで計算）
-  const todayJst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const todayJst = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date());
   const activeCampaign = p.campaigns?.find((c) => todayJst >= c.startDate && todayJst <= c.endDate);
 
   const galleryImages = p.gallery?.length
@@ -568,6 +568,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </ul>
           </div>
         </section>
+
+        {p.slug === "hexpot-lean" && !p.soldOut && (
+          <section className="mt-16" aria-labelledby="lean-color-cta">
+            <h2 id="lean-color-cta" className="text-base font-bold">8色から、お部屋に合う色を選ぶ</h2>
+            <p className="mt-4 text-[15px] leading-loose text-gray-700">
+              HEX POT LEAN S 支柱セット（差込口付き）｜1,680円（税込）。ご注文から7日以内に発送します。
+            </p>
+            <a
+              href={withUtm(p.baseUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex items-center justify-center w-full max-w-md py-4 bg-[#222] text-white text-sm tracking-[0.15em] hover:opacity-85 transition-opacity"
+            >
+              オンラインストアで購入する
+            </a>
+          </section>
+        )}
 
         {pairings.length > 0 && (
           <section className="mt-20">

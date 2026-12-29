@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import CollectionNav from "@/app/components/CollectionNav";
+import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
 import { productBySlug, isPublicProduct, yen, withUtm } from "@/app/lib/products";
 import { POLE2PLA_PUBLISHED } from "@/app/lib/publish";
 import { baseImage } from "@/app/lib/colors";
@@ -41,7 +42,7 @@ const IRON_SIZE: Step = {
   ],
 };
 
-const PLA_SIZE: Step = {
+const RESIN_SIZE: Step = {
   en: "SIZE",
   q: "鉢と植物の大きさは？",
   options: [
@@ -63,7 +64,7 @@ const TREE: Step = {
         q: "どちらの質感が好きですか？",
         options: [
           { id: "iron", label: "アイアン", sub: "細く強い。植物の陰になる存在感", next: IRON_SIZE },
-          { id: "pla", label: "樹脂（3Dプリント）", sub: "軽くて、10色から選べます", next: PLA_SIZE },
+          { id: "pla", label: "樹脂（3Dプリント）", sub: "軽くて、10色から選べます", next: RESIN_SIZE },
         ],
       },
     },
@@ -332,6 +333,16 @@ export default function PlantFinder() {
               </div>
             </div>
             {result.note && <p className="mt-4 text-[13px] text-gray-600 leading-relaxed">{result.note}</p>}
+            {path[0] === "pole" && path[1] === "pla" && (path[2] === "s" || path[2] === "m") && (
+              <div className="mt-8">
+                <HexpotLeanPromo
+                  layout="compact"
+                  heading="鉢も一緒にそろえるなら"
+                  body="HEX POT LEAN S 支柱セット（差込口付き）。同色の樹脂版支柱と受け皿付きです。"
+                  button="セットの詳細を見る｜1,680円（税込）"
+                />
+              </div>
+            )}
             {more.length > 0 && (
               <>
                 <p className="mt-8 text-[11px] tracking-[0.2em] text-gray-500">こちらもおすすめ</p>
