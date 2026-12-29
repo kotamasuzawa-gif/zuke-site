@@ -83,6 +83,16 @@ export type Section = {
   video?: { src: string; poster: string; label: string; caption?: string; width?: number; height?: number };
   /** 2026-10-10 SEO(#7602): 節の直下に出すサイト内リンク（商品ページへ）。組み合わせ提案で2商品を並べるのに使う */
   links?: { product: string; label: string }[];
+  /**
+   * 節の末尾に出す、HEX POT LEAN S 支柱セットの商品LPへの案内。
+   * 既存の BASE 購入リンクは残し、同じ節で LP を重ねすぎない。
+   */
+  lpPromo?: {
+    heading?: string;
+    body?: string;
+    label: string;
+    variant?: "card" | "text";
+  };
 };
 
 export type Guide = {
@@ -126,6 +136,12 @@ export type Guide = {
    * （utm_source=zukeplants_guide、utm_content=guide_lead / guide_lead2、from=記事の trackFrom）。
    */
   leadOffers?: string[];
+  /** 導入文の直後に出す、HEX POT LEAN S 支柱セットの商品LP案内 */
+  leadLp?: {
+    heading: string;
+    body: string;
+    label: string;
+  };
   /** 2026-10-10 SEO(#6541 EC店長依頼): 記事→BASE の流入を記事単位で数えるため、BASE リンクに付ける ?from= の値 */
   trackFrom?: string;
   /**
@@ -271,6 +287,10 @@ export const GUIDES: Guide[] = [
           product: "hex2",
           label: "傾いた茎を、数日かけてまっすぐに戻す",
         },
+        lpPromo: {
+          variant: "text",
+          label: "小さな株を植え直すなら、支柱の差し込み口付きHEX POT LEAN S 支柱セット（差込口付き）",
+        },
       },
       {
         // 2026-10-14 SEO週次: GSC 28日「観葉植物 まっすぐ 伸ばす方法」7表示・8.3位・0click。
@@ -379,7 +399,7 @@ export const GUIDES: Guide[] = [
     // 売れているのは黒＝在庫0、買えるのは白2本だけ。カードは出すが、在庫が白2本を切ったら soldOut + soldOutAlt を付ける
     // （memory: zuke-white-sells-as-addon-to-black-order / zuke-iron-black-permanently-zero-on-base）。
     // 位置は hex2 の直後＝アイアン単品2点を並べ、高さ 19.5cm → 22cm の順で読めるようにする。
-    related: ["uneune", "hex2", "hex3", "hexpot-lean", "noboribo"],
+    related: ["hexpot-lean", "uneune", "hex2", "hex3", "noboribo"],
     faq: [
       { q: "観葉植物が倒れるのは支柱が無いからですか？", a: "支え不足だけが原因とは限りません。根詰まり、徒長（日照不足）、鉢が軽い、光が片側からしか当たらない、といった原因があり、対策が変わります。鉢を持ち上げて根と土の状態を先に確認してください。" },
       { q: "観葉植物が鉢ごと倒れてくる時の対策は？", a: "株に対して鉢が軽く、重心が高くなっているのが主な原因です。ひと回り大きな鉢や重さのある鉢カバーに替え、風が直接当たらない壁際に置きます。株が片側に偏っている場合は、支柱で茎を中心寄りにまとめると重心が安定します。" },
@@ -520,6 +540,11 @@ export const GUIDES: Guide[] = [
         cta: { product: "noboribo", label: "植え替えと同時に鉢・受け皿・支柱をそろえる「上り棒セット」をBASEで見る" },
         // 2026-10-20 SEO(#11556): 節の中身が「植え替えのついでに」なので、その場で使う土入れを2本目に置く
         cta2: { product: "scoop", label: "口の小さな鉢への土入れに「PLANTS POLE ミニ土入れスコップ」（ふるい穴付き）も" },
+        lpPromo: {
+          heading: "植え替えに、支柱も一緒に",
+          body: "鉢の差し込み口に先に支柱を差してから植えられます。",
+          label: "HEX POT LEAN S 支柱セット（差込口付き）を見る｜1,680円（税込）",
+        },
       },
       // 2026-10-10 SEO(#7602): 植え替えない層の受け皿。丸鉢スタンドセット×"3つの六角形"樹脂版の同梱導線
       // （写真は BASE 商品ページと同じ実写）。土が浅い鉢の限界は hachi-cover-3-5gou の FAQ と同じ条件で書く。
@@ -668,11 +693,16 @@ export const GUIDES: Guide[] = [
           "支柱単体で考えず、鉢とセットで見るとまとまります。黒い鉢には黒い支柱、白い鉢やテラコッタには白い支柱、という具合に同系色でまとめるのが最も失敗しません。",
           "棚に並べる場合は、高さの違う支柱を混ぜると単調になりません。低い鉢には短いもの、床置きの大鉢には長いものを合わせ、視線が上下に動くように配置します。壁が近い場所では、支柱の影が壁に落ちることも計算に入れると空間に奥行きが出ます。",
         ],
+        lpPromo: {
+          heading: "鉢と支柱を同色でまとめる",
+          body: "ブラック、ホワイト、ライトグレーほか全8色。部屋に合う色を選べます。",
+          label: "8色のセット写真を見る",
+        },
       },
     ],
     // 2026-10-26 SEO(#13841 EC店長): hex5(117375069) は黒0・白7で、その白も 10/29 の卸引き当て（承認セット169）で明け渡す＝完全完売見込み。
     // おしゃれ系の記事には4色そろう noboribo(162757270・3,980円・全4色25点・直近25注文の売上1位) を置く。
-    related: ["noboribo", "uneune", "hex2"],
+    related: ["hexpot-lean", "noboribo", "uneune", "hex2"],
   },
   {
     slug: "interior-green",
@@ -755,6 +785,10 @@ export const GUIDES: Guide[] = [
           "モンステラやポトスのような蔓性の植物は、放っておくと横に垂れ、株の姿がぼやけていきます。植物としては元気でも、インテリアとしては締まりのない見た目になりがちです。",
           "そこで効いてくるのが支柱です。上に向かって誘引してやるだけで、葉の重なりが整理され、株全体のシルエットがはっきりします。ZUKE の PLANTS POLE は、この「支える」役割にデザイン性を足した園芸支柱で、支柱そのものが見えても成立するように六角形のフォルムで設計しています。",
         ],
+        lpPromo: {
+          heading: "棚やデスクに、小さなグリーンを",
+          label: "受け皿付きの支柱セットを見る｜全8色・1,680円（税込）",
+        },
       },
       {
         heading: "枯らさないための最低限のメンテナンス",
@@ -785,7 +819,7 @@ export const GUIDES: Guide[] = [
     // hex3 同梱・2点で1,650円＋送料1回に対し、単品1本は商品代770円に送料760円でほぼ送料負けのため。
     // 10/25(#13482) に hex3 をカードから外した理由（黒目的の読者が在庫0に落ちる）は、同日入れた
     // stockNote「いまホワイトのみ（ブラックは品切れ）」がカード上で先出しするので解消済み。
-    related: ["noboribo", "pole3pla", "hex2", "hex3", "hexpot-lean"],
+    related: ["hexpot-lean", "noboribo", "pole3pla", "hex2", "hex3"],
   },
   {
     slug: "monstera-shichu",
@@ -873,6 +907,10 @@ export const GUIDES: Guide[] = [
         // そろって全4色とも在庫がある六角鉢 "3つの六角形"(159039931・1,980円・36点) に替える（単価 +1,100円）。
         cta: { product: "hexpot-lean", label: "株がまだ小さいうちは「HEX POT LEAN S 支柱セット（差込口付き）」をBASEで見る" },
         cta2: { product: "noboribo", label: "気根が出ている株は、水苔に掴ませる「上り棒セット」（専用六角鉢・受け皿付き）も" },
+        lpPromo: {
+          variant: "text",
+          label: "小さなモンステラ向け：HEX POT LEAN S 支柱セット（差込口付き）のサイズを見る",
+        },
       },
       {
         // 2026-10-31 SEO(#14978 EC店長): GSC 直近28日のクエリ表（全119件・掲載順位つきで実読）で、
@@ -1010,7 +1048,7 @@ export const GUIDES: Guide[] = [
     inlineGuideLinks: [{ text: "観葉植物が倒れる・傾く原因と対策", slug: "kanyoushokubutsu-taoreru" }],
     // 2026-11-01 広告・SEO 案、増澤さん承認: 第6節の「ZUKE の "うねうね"」を /products/uneune へ。
     inlineProductLinks: [{ text: 'ZUKE の "うねうね"', slug: "uneune" }],
-    related: ["noboribo", "hex5", "pole3pla", "uneune", "hex2", "hex3"],
+    related: ["hexpot-lean", "noboribo", "hex5", "pole3pla", "uneune", "hex2", "hex3"],
     faq: [
       { q: "モンステラが自立しないのは弱っているからですか？", a: "いいえ。モンステラは本来つる性で、他の木に登って育つ植物です。茎が太く葉が大きくなるほど自分の重さで倒れるのは生育が順調な証拠で、支柱で「登る先」を用意すれば整います。ただし茎が細く葉の間隔が広い場合は徒長（日照不足）なので、明るい場所へ移してください。" },
       { q: "モンステラが倒れる時、支柱はいつ立てればいいですか？", a: "植え替えのタイミングが最適です。株が小さいうちに立てておくと、根を傷めずに済み、あとから誘引もしやすくなります。すでに倒れている株は、数日かけて少しずつ角度を戻しながら支柱に留めます。急に起こすと茎が折れることがあります。" },
@@ -1157,13 +1195,18 @@ export const GUIDES: Guide[] = [
         // 2026-10-25 SEO(#13367 EC店長): 第一CTAが 880円→770円 に下がったぶんの併せ買い1行。
         // 節の中身が「小さめの鉢には低い支柱を」なので、鉢・受け皿・支柱がそろう六角鉢に繋ぐ。
         ctaAddon: { product: "hexpot-lean", label: "鉢ごと揃えるなら「HEX POT LEAN S 支柱セット（差込口付き）」も" },
+        lpPromo: {
+          heading: "小さなポトスを、鉢と支柱のセットで",
+          body: "小さめのポトスには、同色の支柱が付いたHEX POT LEAN S 支柱セット（差込口付き）も選べます。開口部内寸65.38mmの小さな鉢です。購入前に、株や根の大きさと鉢の寸法をご確認ください。",
+          label: "サイズと8色を見る｜1,680円（税込）",
+        },
       },
     ],
     // 2026-10-21 SEO週次(#12040): 本文 sec2 の cta2 と FAQ「吊るして（ハンギングで）育てられますか」で
     // 六角形ハンギング鉢に触れているのに、記事末尾「この記事で紹介した PLANTS POLE」に無く、
     // BASE 単品ボタン(163355667)が0本だった。吊るす側の受け皿として末尾に追加
     // 2026-10-25 EC店長(#13466 SEO): hex3 の在庫2本に対する受け皿として樹脂版22cmを併置。
-    related: ["noboribo", "pole3pla", "hex2", "hexhanging"],
+    related: ["hexpot-lean", "noboribo", "pole3pla", "hex2", "hexhanging"],
     faq: [
       { q: "ポトスを垂らす時のコツは？", a: "棚やハンギングなど高さのある場所に置き、蔓を一方向に流すとまとまって見えます。伸びすぎて株元が寂しくなったら、蔓を切り戻して挿し木にし、同じ鉢に戻すとボリュームが復活します。" },
       { q: "ポトスを支柱に登らせるとどうなりますか？", a: "登らせると葉が大きくなり、垂らした時とは別の植物のように見えます。気根が支柱に触れると安定するので、蔓を支柱に沿わせて8の字にゆるく留めてください。小さめの鉢には高さ約20cm前後の低い支柱が収まりがよいです。" },
@@ -1255,12 +1298,16 @@ export const GUIDES: Guide[] = [
           "棚やキャビネットの上にグリーンを置く場合、上の段までの空きを先に測ってください。鉢と植物と支柱の合計が空き高さの8割に収まると、窮屈にも間延びにも見えません。",
           "空きが少ない場所には高さ約19.5cm の \"2つの六角形\" や約22cm の \"3つの六角形\"、床置きや天井までの余白が大きい場所には水苔に気根を掴ませて登らせる \"上り棒セット\" というように、置き場所から逆算して選ぶのが失敗しないコツです。",
         ],
+        lpPromo: {
+          heading: "棚やデスクに、小さなグリーンを",
+          label: "受け皿付きの支柱セットを見る｜全8色・1,680円（税込）",
+        },
       },
     ],
     // 2026-10-25 EC店長(#13466 SEO): hex3 の在庫2本に対する受け皿として樹脂版22cmを併置。
     // 2026-10-26 SEO(#13841 EC店長): hex5(117375069) は黒0・白7で、その白も 10/29 の卸引き当て（承認セット169）で明け渡す＝完全完売見込み。
     // 「白」パターンの受け皿として、ホワイトも在庫がある noboribo(162757270・3,980円・全4色25点) に差し替え。
-    related: ["hex2", "pole3pla", "noboribo"],
+    related: ["hexpot-lean", "hex2", "pole3pla", "noboribo"],
   },
   // 2026-09-23 SEO R3: 3Dプリント商品（六角鉢・樹脂版支柱・花瓶）の検索受け皿を追加（記事7→9本）
   {
@@ -1283,6 +1330,11 @@ export const GUIDES: Guide[] = [
     lead:
       "支柱を鉢に挿すと、土が柔らかいうちは傾いたり、水やりのたびに抜けたりします。HEX POT LEAN S 支柱セット（差込口付き）は、内側の向かい合う2面に差し込み口があり、鉢そのもので樹脂版の支柱を固定します。",
     hero: { src: "/products/hexpot-lean/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット（ブラック）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN S 支柱セット。受け皿に乗せた六角形のスリット鉢です" },
+    leadLp: {
+      heading: "差込口付きの鉢と支柱のセット",
+      body: "HEX POT LEAN S 支柱セット（差込口付き）｜全8色・1,680円（税込）",
+      label: "商品の写真と仕様を見る",
+    },
     sections: [
       {
         heading: "差し込み口の仕組み",
@@ -1337,6 +1389,10 @@ export const GUIDES: Guide[] = [
           "HEX POT LEAN S 支柱セットは、本体外寸の対辺69.86mm（角から角まで79.92mm）・本体高さ85.6mm・セット全高107.2mmです。内側の深さ目安は96.5mm、受け皿は93.82×93.17×12.8mmです。ホヤなど、これから蔓を伸ばす小さめの株に向いています。",
           "セットには樹脂版「3つの六角形」（約22cm）が同色1本付属します。より低い支柱が必要なときは、樹脂版「2つの六角形」（約19.5cm）も差し込めます。",
         ],
+        lpPromo: {
+          variant: "text",
+          label: "HEX POT LEAN S 支柱セット（差込口付き）のサイズと8色を確認する",
+        },
       },
     ],
     // 2026-10-28 SEO(handoff #14604): 本文（第4節の2本目CTA）で hex2 を紹介しているのにカードが無かった。
@@ -1449,6 +1505,11 @@ export const GUIDES: Guide[] = [
           "支柱を確実に立てたい（差込口付きの HEX POT LEAN S 支柱セット）",
         ],
         body: ["屋外の地植えや、夏場のベランダ直射には向きません。その用途には鉄製のPLANTS POLEと通常の鉢の組み合わせをおすすめします。"],
+        lpPromo: {
+          heading: "室内の小さなグリーンに",
+          body: "受け皿付きで、樹脂版支柱が同色で1本付きます。室内の直射日光が当たらない場所でお使いください。",
+          label: "HEX POT LEAN S 支柱セット（差込口付き）の詳細を見る｜1,680円（税込）",
+        },
       },
     ],
     related: ["hexpot-lean", "pole3pla", "pole2pla"],
@@ -1658,6 +1719,10 @@ export const GUIDES: Guide[] = [
         // 手順の主役は足す六角形そのものなので拡張パーツ380円を第一CTAに。3点セットは2本目
         cta: { product: "pole3pla", label: "新しく高さを足すなら「PLANTS POLE \"3つの六角形\" 22cm 樹脂版」をBASEで見る" },
         cta2: { product: "hexpot-lean", label: "これから始めるなら「HEX POT LEAN S 支柱セット（差込口付き）」も一緒に" },
+        lpPromo: {
+          variant: "text",
+          label: "約22cmの同色支柱が付いた鉢セットを見る",
+        },
       },
     ],
     related: ["pole3pla", "pole2pla", "noboribo", "hex5", "hexpot-lean"],
@@ -1782,6 +1847,10 @@ export const GUIDES: Guide[] = [
         ],
         // 2026-10-15 SEO(#10012): 支柱は手持ちのまま鉢と受け皿の色をそろえたい層の受け皿（支柱は付属しない）。
         cta: { product: "hexpot-lean", label: "樹脂版の支柱と色をそろえる「HEX POT LEAN S 支柱セット（差込口付き）」をBASEで見る" },
+        lpPromo: {
+          variant: "text",
+          label: "鉢と支柱を同じ色でそろえるセットを見る",
+        },
       },
       {
         // 2026-10-16 SEO 週次: GSC 28日「亀甲竜 ツル だけ 伸びる」2表示10.5位・「亀甲竜 ツルだけ伸びる」1表示10.0位・
@@ -1926,6 +1995,10 @@ export const GUIDES: Guide[] = [
           "HEX POT LEAN S 支柱セットは、内側の向かい合う2面に差し込み口があり、樹脂版の支柱がまっすぐ立ちます。これから蔓を伸ばす小さめの株向けです。",
         ],
         cta: { product: "hexpot-lean", label: "HEX POT LEAN S 支柱セット（差込口付き）を見る" },
+        lpPromo: {
+          body: "小さな株を植え替える場合は、開口部内寸（対辺65.38mm）をご確認ください。",
+          label: "植え替え用の鉢と支柱のセットを見る",
+        },
       },
     ],
     related: ["hexpot-lean", "pole3pla", "pole2pla"],
@@ -2040,6 +2113,10 @@ export const GUIDES: Guide[] = [
         ],
         cta: { product: "hexhanging", label: "3色から選ぶ「PLANTS POLE 六角形ハンギング鉢」をBASEで見る" },
         cta2: { product: "hexpot-lean", label: "同じ六角形で揃える「HEX POT LEAN S 支柱セット（差込口付き）」" },
+        lpPromo: {
+          variant: "text",
+          label: "棚に置いて育てるホヤには、支柱付きのセット",
+        },
       },
     ],
     related: ["hexhanging", "hexpot-lean", "pole3pla", "soilstick"],

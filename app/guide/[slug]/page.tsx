@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import GuideLeadOffers from "@/app/components/GuideLeadOffers";
+import HexpotLeanPromo, { HexpotLeanTextLink } from "@/app/components/HexpotLeanPromo";
 import { GUIDES, GUIDE_PUBLISHED, guideBySlug, type GuideImage } from "@/app/lib/guides";
 import { CATEGORIES, productBySlug, isPublicProduct, yen, withUtm } from "@/app/lib/products";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
@@ -53,7 +54,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const related = g.related.map((s) => listed(s)).filter((p): p is NonNullable<typeof p> => !!p);
   const others = GUIDES.filter((x) => x.slug !== g.slug);
   // 2026-10-15 SEO: 期間限定クーポンの告知段落は失効日を過ぎたら出さない（商品ページと同じ JST 判定）
-  const todayJst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const todayJst = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date());
   // 2026-09-29 SEO R4: 紹介した商品のカテゴリページへもリンクする（カテゴリページへの内部リンクが少なかった）
   // 2026-10-09 SEO: 本文中の BASE 購入リンク（節の直下・FAQ末尾）
   // 2026-10-10 SEO(#6541): trackFrom がある記事は BASE リンクに &from= を足して記事経由の流入を実数で数える
@@ -267,6 +268,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <article>
           <h1 className="text-2xl md:text-[28px] font-bold leading-relaxed">{g.title}</h1>
           <p className="mt-6 text-[15px] leading-loose text-gray-700">{g.lead}</p>
+          {g.leadLp && (
+            <div className="mt-8">
+              <HexpotLeanPromo
+                layout="card"
+                heading={g.leadLp.heading}
+                body={g.leadLp.body}
+                button={g.leadLp.label}
+              />
+            </div>
+          )}
           <GuideLeadOffers items={leadOfferItems} />
           {g.hero && figures([g.hero], true)}
           {/* 2026-10-27 SEO(朝会 #14072): 冒頭の購入リンク。hero の実写に写っている商品を指す記事だけ。
@@ -357,6 +368,18 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               {ctaLink(s.ctaAddon, `guide_sec${i + 1}u`, true)}
               {/* 2026-10-15 SEO(#10022 EC店長): 2本目のCTA（330〜380円のパーツ）。第一CTAと分けて数える */}
               {ctaLink(s.cta2, `guide_sec${i + 1}b`, true)}
+              {s.lpPromo && (s.lpPromo.variant === "text" ? (
+                <HexpotLeanTextLink>{s.lpPromo.label}</HexpotLeanTextLink>
+              ) : (
+                <div className="mt-8">
+                  <HexpotLeanPromo
+                    layout="card"
+                    heading={s.lpPromo.heading}
+                    body={s.lpPromo.body}
+                    button={s.lpPromo.label}
+                  />
+                </div>
+              ))}
             </section>
           ))}
 

@@ -7,6 +7,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import CollectionNav from "@/app/components/CollectionNav";
 import ProductColorGrid from "@/app/components/ProductColorGrid";
 import IronPriceTable from "@/app/components/IronPriceTable";
+import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
 import { PRODUCTS, publicProducts, COLLECTIONS, collectionByKey, yen } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
@@ -103,6 +104,27 @@ export default async function CollectionPage({ params }: { params: Promise<{ key
           <ProductColorGrid items={items.map((p) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.material, isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` }))} />
         </div>
         {items.length === 0 && <p className="mt-12 text-gray-500">準備中です。</p>}
+        {c.key === "pot" && (
+          <div className="mt-12">
+            <HexpotLeanPromo
+              layout="banner"
+              image="slots"
+              heading="差し込み口とセット内容を詳しく見る"
+              body="向かい合う2面に深さ30mmの差し込み口があります。受け皿と同色の支柱が付属します。"
+              button="差し込み口と全8色を見る"
+            />
+          </div>
+        )}
+        {c.key === "pole" && (
+          <div className="mt-12">
+            <HexpotLeanPromo
+              layout="banner"
+              heading="鉢からそろえたい方へ"
+              body="樹脂版支柱「3つの六角形」と、同じ色の鉢・受け皿がセットになっています。1,680円（税込）。"
+              button="HEX POT LEAN S 支柱セット（差込口付き）を見る"
+            />
+          </div>
+        )}
         {/* 2026-10-18 増澤さん指示: カテゴリボタンは商品一覧の下に */}
         <div className="mt-12">
           <CollectionNav current={c.key} compact />

@@ -8,6 +8,8 @@ import { PRODUCTS, publicProducts, HOME_FEATURED_SLUGS, yen, withUtm } from "@/a
 import { GUIDES } from "@/app/lib/guides";
 import Link from "next/link";
 import PlantFinder from "@/app/components/PlantFinder";
+import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
+import { HEXPOT_LEAN_LP } from "@/app/lib/hexpotLeanLp";
 import { shownImageFor, shownProductAlt } from "@/app/lib/colors";
 import { useState, useEffect } from "react";
 import { CATEGORY_VIDEOS } from "@/app/lib/videos";
@@ -23,7 +25,12 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
   const [open, setOpen] = useState(false);
   // 2026-10-18 増澤さん「トップの動画は各カテゴリの動画をランダムに」: 初回描画は鉢の動画（SSRと一致させる）→ 表示後にランダムで差し替え
   const [hero, setHero] = useState(CATEGORY_VIDEOS.climb);
-  useEffect(() => { const v = Object.values(CATEGORY_VIDEOS); setHero(v[Math.floor(Math.random() * v.length)]); }, []);
+  useEffect(() => {
+    const videos = Object.values(CATEGORY_VIDEOS);
+    const next = videos[Math.floor(Math.random() * videos.length)];
+    const timer = window.setTimeout(() => setHero(next), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="min-h-screen w-full min-w-0 bg-white text-[#222] flex flex-col">
@@ -83,27 +90,45 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
           ZUKE｜インテリアに馴染む園芸支柱 PLANTS POLE — 観葉植物・インテリアグリーンを魅せる支柱
         </h1>
 
+        {/* 2026-12-29: 商品グリッドより上に、鉢と支柱を同色でそろえるセットの特集枠を置く */}
+        <section aria-label="HEX POT LEAN S 支柱セットの特集" className="px-4 md:px-8 max-w-5xl mx-auto pt-10 md:pt-14">
+          <HexpotLeanPromo
+            layout="hero"
+            heading="鉢と支柱を、同じ色でそろえる"
+            body="HEX POT LEAN S 支柱セット（差込口付き）。受け皿付きの六角鉢に、同色の樹脂版支柱「3つの六角形」が1本付きます。全8色、1,680円（税込）。"
+            button="セット内容と8色を見る"
+          />
+        </section>
+
         {/* 商品グリッド。2026-12-14: 動画直下の横送りスライダーと、その下の色の丸を外した。
             商品写真は色を選ぶ前の1枚目。動画とのあいだは、詰めすぎない程度の余白だけ残す */}
         <section aria-label="商品一覧" className="px-4 md:px-8 max-w-5xl mx-auto pt-10 pb-20 md:pt-14">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-            {products.map((p) => (
-              <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="block group">
-                <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
-                  {/* 2026-10-10 EC店長#7597: その商品に扱いの無い色はBASEの1枚目＋色名なしのalt（colors.ts の soldColors 準拠） */}
-                  <Image
-                    src={shownImageFor(p.slug, null)}
-                    alt={shownProductAlt(p.slug, p.name, null)}
-                    fill
-                    className="object-contain group-hover:opacity-90 transition-opacity"
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                  />
-                  {p.isNew && <span className="absolute top-2 left-2 bg-[#222] text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">NEW</span>}
-                </div>
-                <p className="mt-4 text-[15px] leading-relaxed text-[#222] line-clamp-2">{p.name}</p>
-                <p className="mt-2 text-[15px] font-bold">{p.price}</p>
-              </a>
-            ))}
+            {products.map((p) => {
+              const card = (
+                <>
+                  <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
+                    {/* 2026-10-10 EC店長#7597: その商品に扱いの無い色はBASEの1枚目＋色名なしのalt（colors.ts の soldColors 準拠） */}
+                    <Image
+                      src={shownImageFor(p.slug, null)}
+                      alt={shownProductAlt(p.slug, p.name, null)}
+                      fill
+                      className="object-contain group-hover:opacity-90 transition-opacity"
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                    />
+                    {p.isNew && <span className="absolute top-2 left-2 bg-[#222] text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">NEW</span>}
+                  </div>
+                  <p className="mt-4 text-[15px] leading-relaxed text-[#222] line-clamp-2">{p.name}</p>
+                  <p className="mt-2 text-[15px] font-bold">{p.price}</p>
+                </>
+              );
+              // 対象セットは、比較の前に詳細を読めるよう商品LPへ送る。ほかのカードは従来どおり BASE。
+              return p.slug === "hexpot-lean" ? (
+                <Link key={p.slug} href={HEXPOT_LEAN_LP} className="block group">{card}</Link>
+              ) : (
+                <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="block group">{card}</a>
+              );
+            })}
           </div>
           <div className="mt-14 text-center">
             <Link href="/products" className="inline-block border border-[#222] px-10 py-3 text-[13px] tracking-[0.15em] text-[#222] hover:bg-[#222] hover:text-white transition-colors">

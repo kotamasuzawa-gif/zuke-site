@@ -5,7 +5,10 @@ import SiteFooter from "@/app/components/SiteFooter";
 import { publicProducts, CATEGORIES, yen } from "@/app/lib/products";
 import CollectionNav from "@/app/components/CollectionNav";
 import ProductColorGrid from "@/app/components/ProductColorGrid";
+import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
+
+const PRODUCTS_PAGE_GROUPS = ["pole", "pot", "climb", "hanging", "tool"] as const;
 
 // 2026-09-29 SEO R4: 「全4型・素材はアイアンのみ・¥770から」の旧文言が、実際の13商品（樹脂の支柱・鉢・パーツ・花瓶）と
 // 矛盾していたため修正。title も支柱カテゴリページと取り合わないよう、鉢・花瓶を含む全商品一覧として付け直した。
@@ -69,12 +72,23 @@ export default function ProductsPage() {
           モンステラ・ポトス・ホヤ・亀甲竜など蔓性の観葉植物を、インテリアグリーンとして美しく仕立てられます。
         </p>
 
-        <div className="mt-10"><CollectionNav /></div>
+        <div className="mt-8">
+          <HexpotLeanPromo
+            layout="banner"
+            heading="鉢も支柱もこれひとつで。HEX POT LEAN S 支柱セット（差込口付き）"
+            body="内側の差し込み口に支柱を差して使えます。全8色、1,680円（税込）。"
+            button="詳細・サイズを見る"
+          />
+        </div>
+
+        <div className="mt-10"><CollectionNav potFirst /></div>
 
         {/* 2026-09-26 増澤さん指示: 全商品一覧も見出しでカテゴリ分け（支柱はアイアン→樹脂の順）。色切替は一覧の直上に1つ */}
+        {/* 2026-12-29: 鉢・セットを支柱の直後へ上げ、対象セットのカードを見つけやすくする */}
         <div className="mt-14">
           <ProductColorGrid
-            groups={CATEGORIES.map((c) => ({
+            groups={PRODUCTS_PAGE_GROUPS.map((key) => CATEGORIES.find((c) => c.key === key)!)
+              .map((c) => ({
               key: c.key,
               title: c.label,
               moreHref: `/collections/${c.key}`,

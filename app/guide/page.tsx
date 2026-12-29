@@ -4,6 +4,7 @@ import Image from "next/image";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import { GUIDES } from "@/app/lib/guides";
+import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 export const metadata: Metadata = {
@@ -50,6 +51,15 @@ export default function GuideIndexPage() {
           少しの工夫で、同じ株がインテリアの主役になります。&ldquo;魅せる&rdquo;園芸支柱をつくる ZUKE が、
           植物をインテリアグリーンとして楽しむための実践的な方法をまとめました。
         </p>
+
+        <div className="mt-10">
+          <HexpotLeanPromo
+            layout="banner"
+            heading="支柱と鉢をセットで始めるなら"
+            button="HEX POT LEAN S 支柱セット（差込口付き）｜1,680円（税込）"
+            extraLink={{ href: "/guide/shichu-sashikomi-hachi", label: "差し込み口付きの鉢の使い方を読む" }}
+          />
+        </div>
 
         <ul className="mt-14 flex flex-col divide-y divide-gray-100 border-t border-gray-100">
           {GUIDES.map((g) => (
