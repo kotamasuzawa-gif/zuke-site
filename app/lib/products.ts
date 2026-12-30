@@ -596,12 +596,11 @@ export const PRODUCTS: Product[] = [
   {
     // 2026-12-30 オーナー承認: HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）。
     // BASE 171853640。既存の3つの六角形版（hexpot-lean）とは別商品。名前・価格・写真は変えない。
-    // 卸の条件が決まっていないので notWholesale。
+    // 2026-12-30 オーナー承認: 卸対象。notWholesale を外し、卸売一覧では hexpot-lean の隣に出す。
     slug: "hexpot-lean-pole2",
     kind: "pla",
     category: "pot",
     isNew: true,
-    notWholesale: true,
     name: "HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）",
     fullName: "HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）",
     shortTitle: "HEX POT LEAN S 2つの六角形 支柱セット {price}｜差込口付き六角形スリット鉢",

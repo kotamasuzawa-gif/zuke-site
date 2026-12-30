@@ -13,6 +13,7 @@ const WHOLESALE_PRODUCTS = PRODUCTS.filter((p) => p.kind === "iron" && !p.isSet)
 // 2026-10-18 増澤さん「3Dプリンタ商品を卸対象にして」: 樹脂製品も卸対象。
 // 2026-12-02・12-13: 色は商品ごと。支柱「2つの六角形」「3つの六角形」は4色、上り棒セットは3色。ほかは商品データの販売色。
 // 2026-11-19: notWholesale の商品は出さない。2026-12-14 オーナー決定で HEX POT は卸対象（フラグを外した）。
+// 2026-12-30 オーナー承認: HEX POT LEAN S 支柱セット 2つの六角形も卸対象（notWholesale を外した）。
 const WHOLESALE_PLA = publicProducts().filter((p) => p.kind === "pla" && !p.notWholesale);
 const hexpotColorLine = (slug: string, label: string) => {
   const names = productBySlug(slug)?.colorNames ?? [];
@@ -220,7 +221,7 @@ export default function WholesalePage() {
               ))}
             </ul>
             <p className="mt-4 text-[13px] leading-loose text-gray-500">
-              3Dプリントの樹脂製品の卸でのお取り扱いは、商品によって色が異なります。樹脂の支柱「2つの六角形」「3つの六角形」は、ブラック・ホワイト・ライトグレー・ライトブルーの4色に、{PLA_SIX_DOT}の6色を加えた色です。上り棒セットはブラック・ホワイト・ライトグレーの3色に、この6色を加えた色です。六角形ハンギング鉢はブラック・ライトグレー・ホワイトの3色に、この6色を加えた色です。ソイルスティックとミニ土入れスコップはブラック・ライトグレーの2色に、この6色を加えた色です。{hexpotColorLine("hexpot-lean", "HEX POT LEAN S 支柱セット（差込口付き）")}です。HEX POT に最小ロットはなく、納期は受注後10営業日以内です（ほかの樹脂製品と同じです）。ご注文のタイミングによって在庫を切らしている場合があり、その際はお届けまでの日数をご案内します。
+              3Dプリントの樹脂製品の卸でのお取り扱いは、商品によって色が異なります。樹脂の支柱「2つの六角形」「3つの六角形」は、ブラック・ホワイト・ライトグレー・ライトブルーの4色に、{PLA_SIX_DOT}の6色を加えた色です。上り棒セットはブラック・ホワイト・ライトグレーの3色に、この6色を加えた色です。六角形ハンギング鉢はブラック・ライトグレー・ホワイトの3色に、この6色を加えた色です。ソイルスティックとミニ土入れスコップはブラック・ライトグレーの2色に、この6色を加えた色です。{hexpotColorLine("hexpot-lean", "HEX POT LEAN S 支柱セット（差込口付き）")}です。{hexpotColorLine("hexpot-lean-pole2", "HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）")}です。HEX POT に最小ロットはなく、納期は受注後10営業日以内です（ほかの樹脂製品と同じです）。ご注文のタイミングによって在庫を切らしている場合があり、その際はお届けまでの日数をご案内します。
             </p>
           </div>
           <p className="mt-6 text-[14px]">
