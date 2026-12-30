@@ -685,7 +685,7 @@ export const PRODUCTS: Product[] = [
       { src: "/products/product-noboribo-sakura-pink-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（サクラピンク）。写真は色のイメージです', imageColor: true },
       { src: "/products/noboribo/13-inuse-closeup.jpg", alt: "植物の茎が絡んだブラックの上り棒セットのアップ。六角格子の内側に水苔が見える" },
       { src: "/products/base-162757270-04-size.jpg", alt: 'PLANTS POLE 上り棒セット "3つの六角形" の寸法図。全高 約28.5cm、六角鉢の高さ 9.5cm、六角形1個の外形 6.9cm。' },
-      { src: "/products/product-noboribo-6colors.webp", alt: `PLANTS POLE 上り棒セット "3つの六角形" の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-noboribo-6colors-v2.webp", alt: `PLANTS POLE 上り棒セット "3つの六角形" の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -701,7 +701,7 @@ export const PRODUCTS: Product[] = [
     fullName: "PLANTS POLE 六角形ハンギング鉢",
     price: 980,
     // 2026-12-29 増澤さん指示: 1枚目はブラックの単体写真。以降はカラー単体、そのあと植物付きの使用イメージ。
-    // OG の横長（植物付き）は変えない。
+    // 6色一覧はその後ろ（写真欄の最後）。OG の横長（植物付き）は変えない。
     image: "/products/product-hexhanging-black.webp",
     initialImage: "/products/product-hexhanging-black.webp",
     ogImage: "/products/product-hexhanging-og-wide.jpg",
@@ -731,8 +731,8 @@ export const PRODUCTS: Product[] = [
       { src: "/products/product-hexhanging-bone-white-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ボーンホワイト）。写真は色のイメージです", imageColor: true },
       { src: "/products/product-hexhanging-ice-blue-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（アイスブルー）。写真は色のイメージです", imageColor: true },
       { src: "/products/product-hexhanging-sakura-pink-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（サクラピンク）。写真は色のイメージです", imageColor: true },
-      { src: "/products/product-hexhanging-6colors.webp", alt: `PLANTS POLE 六角形ハンギング鉢の6色（${PLA_SIX_COMMA}）`, imageColor: true },
       { src: "/products/product-hexhanging-base.webp", alt: "ライトグレーの六角形ハンギング鉢をS字フックで吊るし、着生植物の蔓が下へ長く垂れている" },
+      { src: "/products/product-hexhanging-6colors-v2.webp", alt: `PLANTS POLE 六角形ハンギング鉢の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -902,7 +902,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     gallery: [
-      { src: "/products/product-soilstick-6colors.webp", alt: `PLANTS POLE ソイルスティックの6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-soilstick-6colors-v2.webp", alt: `PLANTS POLE ソイルスティックの6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -936,7 +936,7 @@ export const PRODUCTS: Product[] = [
       "軽く振って微塵を落とし、水はけのよい用土に",
     ],
     gallery: [
-      { src: "/products/product-scoop-6colors.webp", alt: `PLANTS POLE ミニ土入れスコップの6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-scoop-6colors-v2.webp", alt: `PLANTS POLE ミニ土入れスコップの6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
