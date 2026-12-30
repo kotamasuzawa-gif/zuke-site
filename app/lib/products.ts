@@ -93,19 +93,6 @@ export type Product = {
    * 2026-10-10 EC店長#7590: ヒーローが商品単体カットになり「何に使う物か」がLP上で分からなくなるため、
    * ヒーロー直下に1枚＋キャプションで補う。白背景の物撮りではなく、暮らしの中のカットだけを入れる。
    */
-  // 2026-10-15 増澤さん「説明書をLPに載せる動画用に」: 組み立て方の動画（無音・ループ）
-  howtoVideo?: { src: string; poster: string; label: string };
-  /**
-   * 商品ページのサイズ欄の下に出す横長の紹介動画。
-   * 2026-12-27 HEX POT LEAN / BOLD の新型3D映像。既存の写真欄はそのまま残す。
-   */
-  productVideo?: {
-    src: string;
-    poster: string;
-    label: string;
-    heading: string;
-    caption: string;
-  };
   // 2026-10-20 EC店長#11643: 実際に使っているところのリール（受注5点は全点がリール投稿から24h以内）。
   // 埋め込みではなくリンクで出す（第三者Cookie・外部JSを入れない）
   reel?: { url: string; label: string };
@@ -688,7 +675,6 @@ export const PRODUCTS: Product[] = [
     // 2026-10-14 新商品: 上り棒セット（BASE 162757270）。説明は BASE 商品ページの記載どおり（受け皿付き・水苔／ネコチップを詰める）。
     // 樹脂製品（2026-10-18 から卸対象・卸はブラック／ライトグレーのみ）。六角鉢＋支柱のセットなので category は「鉢・セット」
     slug: "noboribo",
-    howtoVideo: { src: "/products/noboribo-howto.mp4", poster: "/products/noboribo-howto-poster.jpg", label: "上り棒セットの組み立て方" },
     reel: { url: "https://www.instagram.com/reel/DeeaKECSXL_/", label: "実際に使っているところを動画で見る（28秒・Instagram）" },
     kind: "pla",
     category: "climb",
@@ -855,7 +841,6 @@ export const PRODUCTS: Product[] = [
     height: "約25cm（吊り輪を含む）",
     width: "幅 約24cm × 厚さ 約8mm",
     material: "樹脂（3Dプリント・マット仕上げ）",
-    howtoVideo: { src: "/video/hexwall.mp4", poster: "/video/hexwall-poster.jpg", label: "壁掛けプレートに六角鉢を3つ掛けていく映像" },
     plants: ["ポトス", "ホヤ", "リプサリス"],
     scenes: [
       "壁掛け六角鉢を最大7か所に掛けて、壁面緑化をつくる",
@@ -887,7 +872,6 @@ export const PRODUCTS: Product[] = [
     height: "約9cm",
     width: "幅 約7.8cm × 奥行き 約3.5cm",
     material: "樹脂（3Dプリント・マット仕上げ）",
-    howtoVideo: { src: "/video/hexwall.mp4", poster: "/video/hexwall-poster.jpg", label: "壁掛けプレートに六角鉢を3つ掛けていく映像" },
     structure: {
       src: "/products/product-hexwall-back.webp",
       alt: "壁掛け六角鉢の背面。中央に鍵穴、下側に水抜き穴",
@@ -926,7 +910,6 @@ export const PRODUCTS: Product[] = [
     height: "プレート 約25cm（吊り輪を含む）／鉢 約9cm",
     width: "プレート 幅 約24cm／鉢 幅 約7.8cm × 奥行き 約3.5cm",
     material: "樹脂（3Dプリント・マット仕上げ）",
-    howtoVideo: { src: "/video/hexwall.mp4", poster: "/video/hexwall-poster.jpg", label: "壁掛けプレートに六角鉢を3つ掛けていく映像" },
     isSet: true,
     structure: {
       src: "/products/product-hexwall-back.webp",
