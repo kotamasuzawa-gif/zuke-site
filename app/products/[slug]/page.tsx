@@ -426,7 +426,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         )}
 
         {/* 2026-11-19: 色ボタンで切り替えられない色名（ホワイトマーブル）の商品は、BASE と同じ順で写真を並べる */}
-        {/* 2026-12-22: 色イメージ写真を後ろの別グリッドへ分けず、gallery の配列順のまま出す。上り棒セットは植物アップを最後尾にするため */}
+        {/* 2026-12-22: 色イメージ写真を後ろの別グリッドへ分けず、gallery の配列順のまま出す。 */}
+        {/* 2026-12-29: 上り棒セットは黒単体 → ほかのカラー → 植物付き → サイズ図 → 6色一覧。 */}
         {p.gallery && p.gallery.length > 0 && (
           <section className="mt-16" aria-label="写真">
             <h2 className="text-base font-bold">写真</h2>
