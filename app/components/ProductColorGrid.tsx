@@ -5,7 +5,10 @@ import Image from "next/image";
 import { type ColorKey, shownImageFor, listingColors, colorLabel, shownProductAlt } from "@/app/lib/colors";
 
 export type GridItem = { slug: string; name: string; fullName: string; price: string; sub?: string; isNew?: boolean; soldOut?: boolean; href: string; external?: boolean };
-export type GridGroup = { key: string; title?: string; moreHref?: string; items: GridItem[] };
+export type GridSubgroup = { key: string; title: string; items: GridItem[] };
+export type GridGroup = { key: string; title?: string; moreHref?: string; items: GridItem[]; subgroups?: GridSubgroup[] };
+
+const groupItems = (g: GridGroup) => (g.subgroups?.length ? g.subgroups.flatMap((s) => s.items) : g.items);
 
 // 2026-09-26 増澤さん指示: 各ページ（商品一覧・カテゴリ）でも色切替できるように。切替は商品一覧の直上に1つだけ置き、
 // 見出し付きのグループ（全商品一覧のカテゴリ分け）にも対応
@@ -13,7 +16,8 @@ export default function ProductColorGrid({ items, groups }: { items?: GridItem[]
   const [color, setColor] = useState<ColorKey | null>(null);
   const gs: GridGroup[] = groups ?? [{ key: "all", items: items ?? [] }];
   // 2026-09-29 SEO R4: グループ見出し（h2）が無いカテゴリページでは h1 の次がいきなり h3 になっていたため、商品名を h2 に（見た目は同じ）
-  const NameTag = groups ? "h3" : "h2";
+  // 素材の小見出し（h3）があるときは、商品名を h4 にして見出しの段を飛ばさない
+  const NameTag = groups ? (gs.some((g) => g.subgroups?.length) ? "h4" : "h3") : "h2";
   const card = (p: GridItem) => {
     // 2026-10-10 EC店長#7597: その商品に扱いの無い色はBASEの1枚目＋色名なしのalt（colors.ts の soldColors 準拠）
     const label = shownProductAlt(p.slug, p.fullName, color);
@@ -46,7 +50,7 @@ export default function ProductColorGrid({ items, groups }: { items?: GridItem[]
     <div>
       <div className="flex flex-col items-center gap-3 pb-10">
         <div role="radiogroup" aria-label="カラーを選ぶ" className="flex items-center gap-3">
-          {listingColors(gs.flatMap((g) => g.items.map((i) => i.slug))).map((c) => (
+          {listingColors(gs.flatMap((g) => groupItems(g).map((i) => i.slug))).map((c) => (
             <button
               key={c.key}
               type="button"
@@ -70,7 +74,18 @@ export default function ProductColorGrid({ items, groups }: { items?: GridItem[]
                 {g.moreHref && <Link href={g.moreHref} className="text-[12px] tracking-[0.15em] text-gray-500 hover:text-[#222]">すべて見る →</Link>}
               </div>
             )}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">{g.items.map(card)}</div>
+            {g.subgroups?.length ? (
+              <div className="flex flex-col gap-12">
+                {g.subgroups.map((s) => (
+                  <div key={s.key}>
+                    <h3 id={`grp-${s.key}`} className="text-base md:text-lg font-bold tracking-[0.1em] mb-6">{s.title}</h3>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">{s.items.map(card)}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">{g.items.map(card)}</div>
+            )}
           </section>
         ))}
       </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
-import { publicProducts, yen } from "@/app/lib/products";
+import { publicProducts, yen, groupByMaterial } from "@/app/lib/products";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 export const metadata: Metadata = {
@@ -88,19 +88,26 @@ export default function AboutPage() {
             リビングの主役になる約39cm まで。置き場所と株の大きさに合わせて選べます。
             樹脂版の支柱も、六角鉢と受け皿も、3Dプリントの樹脂製です。どちらも軽く、色を選べます。樹脂版の支柱は10色です。
           </p>
-          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6">
-            {publicProducts().map((p) => (
-              <Link key={p.slug} href={`/products/${p.slug}`} className="block group">
-                {/* 2026-10-27 EC店長: ここも soldOut を見ておらず、完売品が通常カードで並んでいた（d26d513 の対象外）。 */}
-                <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
-                  <Image src={p.image} alt={p.fullName} fill className={`object-contain group-hover:opacity-90 transition-opacity${p.soldOut ? " opacity-40" : ""}`} sizes="(max-width: 768px) 50vw, 25vw" />
-                  {p.soldOut && (
-                    <span className="absolute top-2 left-2 bg-gray-500 text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">SOLD OUT</span>
-                  )}
+          <div className="mt-8 flex flex-col gap-10">
+            {groupByMaterial(publicProducts()).map((g) => (
+              <div key={g.kind}>
+                <h3 className="text-base font-bold tracking-[0.1em]">{g.label}</h3>
+                <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+                  {g.items.map((p) => (
+                    <Link key={p.slug} href={`/products/${p.slug}`} className="block group">
+                      {/* 2026-10-27 EC店長: ここも soldOut を見ておらず、完売品が通常カードで並んでいた（d26d513 の対象外）。 */}
+                      <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
+                        <Image src={p.image} alt={p.fullName} fill className={`object-contain group-hover:opacity-90 transition-opacity${p.soldOut ? " opacity-40" : ""}`} sizes="(max-width: 768px) 50vw, 25vw" />
+                        {p.soldOut && (
+                          <span className="absolute top-2 left-2 bg-gray-500 text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">SOLD OUT</span>
+                        )}
+                      </div>
+                      <p className="mt-3 text-[13px] leading-relaxed line-clamp-2">{p.name}</p>
+                      <p className="mt-1 text-[13px] font-bold">{yen(p.price)}</p>
+                    </Link>
+                  ))}
                 </div>
-                <p className="mt-3 text-[13px] leading-relaxed line-clamp-2">{p.name}</p>
-                <p className="mt-1 text-[13px] font-bold">{yen(p.price)}</p>
-              </Link>
+              </div>
             ))}
           </div>
         </section>

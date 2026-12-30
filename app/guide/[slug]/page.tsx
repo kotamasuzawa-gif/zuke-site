@@ -8,7 +8,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import GuideLeadOffers from "@/app/components/GuideLeadOffers";
 import HexpotLeanPromo, { HexpotLeanTextLink } from "@/app/components/HexpotLeanPromo";
 import { GUIDES, GUIDE_PUBLISHED, guideBySlug, type GuideImage } from "@/app/lib/guides";
-import { CATEGORIES, productBySlug, isPublicProduct, yen, withUtm } from "@/app/lib/products";
+import { CATEGORIES, productBySlug, isPublicProduct, yen, withUtm, groupByMaterial } from "@/app/lib/products";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 export const dynamicParams = false;
@@ -52,6 +52,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     return p && isPublicProduct(p.slug) ? p : undefined;
   };
   const related = g.related.map((s) => listed(s)).filter((p): p is NonNullable<typeof p> => !!p);
+  const relatedGroups = groupByMaterial(related);
   const others = GUIDES.filter((x) => x.slug !== g.slug);
   // 2026-10-15 SEO: 期間限定クーポンの告知段落は失効日を過ぎたら出さない（商品ページと同じ JST 判定）
   const todayJst = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date());
@@ -447,44 +448,53 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {related.length > 0 && (
           <section className="mt-20 pt-12 border-t border-gray-100">
             <h2 className="text-base font-bold">この記事で紹介した PLANTS POLE</h2>
-            <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-6">
-              {related.map((p) => (
-                <div key={p.slug}>
-                  <Link href={`/products/${p.slug}`} className="block group">
-                    {/* 2026-10-27 EC店長: d26d513 の対象外。ここは「BASEで購入する」が直リンクなので、
-                        完売品が related に入ると押しても買えない BASE ページに落ちる。バッジと行き先で塞ぐ。 */}
-                    <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
-                      <Image src={p.image} alt={p.fullName} fill className={`object-contain group-hover:opacity-90 transition-opacity${p.soldOut ? " opacity-40" : ""}`} sizes="(max-width: 768px) 50vw, 33vw" />
-                      {p.soldOut && (
-                        <span className="absolute top-2 left-2 bg-gray-500 text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">SOLD OUT</span>
-                      )}
-                    </div>
-                    <p className="mt-3 text-[13px] leading-relaxed line-clamp-2">{p.name}</p>
-                    <p className="mt-1 text-[13px] text-gray-500">高さ {p.height}</p>
-                    <p className="mt-1 text-[13px] font-bold">{yen(p.price)}</p>
-                  </Link>
-                  {/* 2026-10-28 SEO(#14595 EC店長): 全色0（soldOut）ではないが一部の色だけ在庫がある商品の但し書き。
-                      hex3 は黒0・白2で、売れているのは黒＝カードから黒目的の読者を落とさないため色を先に出す。 */}
-                  {!p.soldOut && p.stockNote && (
-                    <p className="mt-1 text-[12px] text-gray-500">{p.stockNote}</p>
+            <div className="mt-6 flex flex-col gap-10">
+              {relatedGroups.map((group) => (
+                <div key={group.kind}>
+                  {relatedGroups.length > 1 && (
+                    <h3 className="text-[13px] font-bold tracking-[0.1em] text-gray-600">{group.label}</h3>
                   )}
-                  {p.soldOut ? (
-                    <Link
-                      href={p.soldOutAlt?.href ?? `/products/${p.slug}`}
-                      className="mt-2 flex items-center justify-center w-full py-2 bg-gray-500 text-white text-[11px] tracking-[0.1em] hover:opacity-85 transition-opacity"
-                    >
-                      いま買えるものを見る
-                    </Link>
-                  ) : (
-                    <a
-                      href={baseLink(p.baseUrl, "guide")}
-                      target="_blank"
-                      rel="nofollow noopener noreferrer"
-                      className="mt-2 flex items-center justify-center w-full py-2 bg-[#222] text-white text-[11px] tracking-[0.1em] hover:opacity-85 transition-opacity"
-                    >
-                      BASEで購入する
-                    </a>
-                  )}
+                  <div className={`${relatedGroups.length > 1 ? "mt-4" : ""} grid grid-cols-2 md:grid-cols-3 gap-6`}>
+                    {group.items.map((p) => (
+                      <div key={p.slug}>
+                        <Link href={`/products/${p.slug}`} className="block group">
+                          {/* 2026-10-27 EC店長: d26d513 の対象外。ここは「BASEで購入する」が直リンクなので、
+                              完売品が related に入ると押しても買えない BASE ページに落ちる。バッジと行き先で塞ぐ。 */}
+                          <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
+                            <Image src={p.image} alt={p.fullName} fill className={`object-contain group-hover:opacity-90 transition-opacity${p.soldOut ? " opacity-40" : ""}`} sizes="(max-width: 768px) 50vw, 33vw" />
+                            {p.soldOut && (
+                              <span className="absolute top-2 left-2 bg-gray-500 text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">SOLD OUT</span>
+                            )}
+                          </div>
+                          <p className="mt-3 text-[13px] leading-relaxed line-clamp-2">{p.name}</p>
+                          <p className="mt-1 text-[13px] text-gray-500">高さ {p.height}</p>
+                          <p className="mt-1 text-[13px] font-bold">{yen(p.price)}</p>
+                        </Link>
+                        {/* 2026-10-28 SEO(#14595 EC店長): 全色0（soldOut）ではないが一部の色だけ在庫がある商品の但し書き。
+                            hex3 は黒0・白2で、売れているのは黒＝カードから黒目的の読者を落とさないため色を先に出す。 */}
+                        {!p.soldOut && p.stockNote && (
+                          <p className="mt-1 text-[12px] text-gray-500">{p.stockNote}</p>
+                        )}
+                        {p.soldOut ? (
+                          <Link
+                            href={p.soldOutAlt?.href ?? `/products/${p.slug}`}
+                            className="mt-2 flex items-center justify-center w-full py-2 bg-gray-500 text-white text-[11px] tracking-[0.1em] hover:opacity-85 transition-opacity"
+                          >
+                            いま買えるものを見る
+                          </Link>
+                        ) : (
+                          <a
+                            href={baseLink(p.baseUrl, "guide")}
+                            target="_blank"
+                            rel="nofollow noopener noreferrer"
+                            className="mt-2 flex items-center justify-center w-full py-2 bg-[#222] text-white text-[11px] tracking-[0.1em] hover:opacity-85 transition-opacity"
+                          >
+                            BASEで購入する
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>

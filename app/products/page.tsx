@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
-import { publicProducts, CATEGORIES, yen } from "@/app/lib/products";
+import { publicProducts, CATEGORIES, yen, groupByMaterial, type Product } from "@/app/lib/products";
 import CollectionNav from "@/app/components/CollectionNav";
 import ProductColorGrid from "@/app/components/ProductColorGrid";
 import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
@@ -85,17 +85,24 @@ export default function ProductsPage() {
 
         {/* 2026-09-26 増澤さん指示: 全商品一覧も見出しでカテゴリ分け（支柱はアイアン→樹脂の順）。色切替は一覧の直上に1つ */}
         {/* 2026-12-29: 鉢・セットを支柱の直後へ上げ、対象セットのカードを見つけやすくする */}
+        {/* 2026-12-30 オーナー承認: 支柱は「アイアン」「樹脂（カラー）」の見出しで分ける。各素材の中の並びは従来どおり */}
         <div className="mt-14">
           <ProductColorGrid
             groups={PRODUCTS_PAGE_GROUPS.map((key) => CATEGORIES.find((c) => c.key === key)!)
-              .map((c) => ({
+              .map((c) => {
+              const toItem = (p: Product) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.kind === "iron" ? "アイアン" : "樹脂", isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` });
+              const items = publicProducts().filter((p) => p.category === c.key);
+              const grouped = c.key === "pole" ? groupByMaterial(items) : [];
+              return {
               key: c.key,
               title: c.label,
               moreHref: `/collections/${c.key}`,
-              items: publicProducts().filter((p) => p.category === c.key)
-                .sort((x, y) => (x.kind === y.kind ? 0 : x.kind === "iron" ? -1 : 1))
-                .map((p) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.kind === "iron" ? "アイアン" : "樹脂", isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` })),
-            })).filter((g) => g.items.length > 0)}
+              items: items.map(toItem),
+              subgroups: grouped.length > 1
+                ? grouped.map((g) => ({ key: `${c.key}-${g.kind}`, title: g.label, items: g.items.map(toItem) }))
+                : undefined,
+              };
+            }).filter((g) => g.items.length > 0)}
           />
         </div>
 
