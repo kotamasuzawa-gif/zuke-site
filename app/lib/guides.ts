@@ -257,15 +257,6 @@ export const GUIDES: Guide[] = [
         // 「うねうね」は末尾の FAQ CTA と「再発させないために」の節に残るので導線は失わない。
         // 2026-10-17 EC店長(#10869): 付属の六角鉢は対辺約6.9cm・高さ約9.5cm＝3号未満で、
         // 「鉢ごと倒れる」で来る人の鉢（3.5号以上）には使えない。商品は変えず、ラベルに鉢サイズの条件を入れる。
-        // 2026-10-20 SEO(#11676 EC店長): 動画2本目。本記事は GSC 表示最多（415表示/28日・10/17 実査）で、
-        // この節の CTA が上り棒セット（162757270・3,980円＝10月BASE売上の46%）＝動画の商品と一致する唯一の節。
-        // 動画は「鉢・受け皿・支柱が一式で立つ」ことを言葉より速く示すためで、monstera-shichu と同じ自社ホストファイル。
-        video: {
-          src: "/products/noboribo-howto.mp4",
-          poster: "/products/noboribo-howto-poster.jpg",
-          label: "上り棒セット \"3つの六角形\" を六角鉢に立て、受け皿まで一式で組み上げる映像",
-          caption: "鉢・受け皿・支柱が一式。六角形3個をつないでシールドで押さえ、六角鉢の差込口に立てたところ",
-        },
         cta: {
           product: "noboribo",
           label: "小さめの鉢なら、鉢・受け皿・支柱を一式にして止める",
@@ -966,17 +957,6 @@ export const GUIDES: Guide[] = [
         ],
         // 2026-10-19 SEO: /products/noboribo が GSC「クロール済み - インデックス未登録」だったため、
         // 本文でこの商品を説明している節からサイト内リンクを張る（soilstick と同型の対策）
-        // 2026-10-20 SEO(#11663 EC店長): ガイド記事14本に動画が0本だったため、この節に1本だけ置く。
-        // ここを選んだ理由: ①本文が組み立て（箱3個→アリ溝→シールド→六角鉢の差込口）そのものを説明している
-        // ＝動画と内容が一致する唯一の節 ②同じ節に noboribo の内部リンクと第一CTAが並んでいる
-        // ③「モンステラ 気根 支柱」は上り棒セット（3,980円・10月のBASE商品売上の46%）に最も近い検索意図。
-        // 商品ページと同じファイル（/products/noboribo-howto.mp4・1.0MB・自社ホスト）を使い、外部埋め込みは無し。
-        video: {
-          src: "/products/noboribo-howto.mp4",
-          poster: "/products/noboribo-howto-poster.jpg",
-          label: "上り棒セット \"3つの六角形\" の六角形3個を継ぎ、シールドを差して六角鉢に立てるまでの映像",
-          caption: "六角形3個をアリ溝でつなぎ、シールドで押さえて六角鉢の差込口に立てるまで",
-        },
         links: [{ product: "noboribo", label: "上り棒セット \"3つの六角形\" の組み立て方・サイズ・3色を見る（水苔を詰める登り棒＋専用六角鉢・受け皿）" }],
         cta: { product: "noboribo", label: "気根を水苔に絡ませるなら「上り棒セット」（六角鉢・受け皿付き）をBASEで見る" },
       },
@@ -1183,8 +1163,8 @@ export const GUIDES: Guide[] = [
         // （taoreru には 10/17 の noboribo 動画が入っているため、2本目を足すとどちらが効いたか割れなくなる）。
         // hex3 の起点: 直近7日2点・8週19点16,720円。鉢は別売なので caption に明記する。
         video: {
-          src: "/products/hex3-usage.mp4",
-          poster: "/products/hex3-usage-poster.jpg",
+          src: "/products/hex3-usage-v2.mp4",
+          poster: "/products/hex3-usage-poster-v2.jpg",
           width: 720,
           height: 1280,
           label: "高さ約22cmの \"3つの六角形\"（アイアン）を小鉢に挿し、細い蔓を六角形の枠に通して留めていく映像",

@@ -22,9 +22,10 @@ const showLifestyle = LIFESTYLE_FILES.every((f) =>
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
-  // 2026-09-29 SEO R4: ファーストビューの組み立て動画のポスターを優先読み込み（LCP 候補）。
+  // 2026-09-29 SEO R4: ファーストビューの動画ポスターを優先読み込み（LCP 候補）。
   // 以前は下部のライフスタイル写真に priority が付いていて、こちらと帯域を取り合っていた
-  preload("/products/noboribo-howto-poster.jpg", { as: "image", fetchPriority: "high" });
+  // 2026-12-30: ホーム初期表示はハンギング動画。上り棒の組み立て動画は外した。
+  preload("/video/hanging-poster-v2.jpg", { as: "image", fetchPriority: "high" });
   return (
     <>
       <JsonLd />

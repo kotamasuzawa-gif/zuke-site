@@ -1,9 +1,7 @@
 // カテゴリページの動画（ホームのトップでもランダムに1本出す: 2026-10-18 増澤さん）
-// 2026-12-28: HEX POT の3D動画は販売停止の LEAN M・BOLD が映るため掲載しない。ファイルは public/video に残す。
+// 2026-12-30: hanging / tool-tools を新ロゴ・6色版へ差し替え。ファイル名はキャッシュ回避のため -v2。
+// 廃番商品が映る climb（上り棒組み立て）動画は掲載しない。
 export const CATEGORY_VIDEOS: Record<string, { src: string; poster: string; label: string; caption?: string }> = {
-  climb: { src: "/products/noboribo-howto.mp4", poster: "/products/noboribo-howto-poster.jpg", label: "上り棒セットが組み上がる映像" },
-  // 2026-09-30 アイアン支柱の動画は一旦取り下げ（形状が実物と違うため。素材は cm-build/iron に保管）
-  // 2026-11-20 拡張パーツ廃盤に合わせ、継ぎ足し映像はホームのランダム再生から外した（ファイルは残す）
-  hanging: { src: "/video/hanging.mp4", poster: "/video/hanging-poster.jpg", label: "六角形ハンギング鉢にシールドを差し込み、S字フックで吊るす映像" },
-  tool: { src: "/video/tool-tools.mp4", poster: "/video/tool-tools-poster.jpg", label: "ミニ土入れスコップとソイルスティックが回転して形と色を見せる映像" },
+  hanging: { src: "/video/hanging-v2.mp4", poster: "/video/hanging-poster-v2.jpg", label: "六角形ハンギング鉢にシールドを差し込み、S字フックで吊るす映像" },
+  tool: { src: "/video/tool-tools-v2.mp4", poster: "/video/tool-tools-poster-v2.jpg", label: "ミニ土入れスコップとソイルスティックが回転して形と色を見せる映像" },
 };

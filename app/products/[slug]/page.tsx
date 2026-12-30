@@ -322,39 +322,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </Link>
             </p>
 
-            {/* 2026-10-20 SEO #11643(EC店長): 上り棒セットの受注5点は全点がリール投稿から24h以内＝「動いている物」を見た人だけ買っている。
-                検索で来た人にも同じ体験を渡すため、動画を下の独立セクションから価格・CTAの直下（13%地点）へ引き上げる。
-                Instagram の公式埋め込みは第三者Cookie／外部JSが入るので使わず、自社ホストの動画（1.0MB・20秒）＋リールへのリンクで出す。 */}
-            {p.howtoVideo && (
+            {/* 2026-10-20 SEO #11643(EC店長): 上り棒セットの受注はリール投稿経由が中心。
+                Instagram の公式埋め込みは第三者Cookie／外部JSが入るので使わず、リールへのリンクだけ出す。
+                2026-12-30: 自社ホストの組み立て動画は廃番商品が映るため外した。 */}
+            {p.reel && (
               <div className="mt-8 border-t border-gray-100 pt-6">
-                <h2 className="text-[13px] font-bold">組み立て方</h2>
-                <div className="mt-3 bg-white">
-                  <video
-                    className="w-full h-auto block"
-                    src={p.howtoVideo.src}
-                    poster={p.howtoVideo.poster}
-                    width={1920}
-                    height={1080}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={p.howtoVideo.label}
-                  />
-                </div>
-                {p.reel && (
-                  <p className="mt-3 text-xs text-gray-500 leading-relaxed">
-                    <a
-                      href={p.reel.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4 decoration-gray-300 hover:text-[#222]"
-                    >
-                      {p.reel.label}
-                    </a>
-                  </p>
-                )}
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  <a
+                    href={p.reel.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 decoration-gray-300 hover:text-[#222]"
+                  >
+                    {p.reel.label}
+                  </a>
+                </p>
               </div>
             )}
 
@@ -415,37 +397,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="mt-3 text-xs text-gray-500 leading-relaxed">
               購入は BASE の ZUKE 公式ストアへ移動します。送料は地域・サイズにより {yen(SHIPPING.feeFrom)}〜（ヤマト宅急便）、{yen(SHIPPING.freeOver)}以上のご注文で国内送料無料。
             </p>
-          </section>
-        )}
-
-        {/* 2026-12-27: HEX POT LEAN / BOLD の新型3D映像。サイズ選択の下・写真欄の上に全幅で出す。
-            既存の howtoVideo（右カラム・操作なし）とは別に、一時停止・シーク・拡大ができるよう controls を付ける。 */}
-        {p.productVideo && (
-          <section className="mt-16" aria-label={p.productVideo.heading}>
-            <h2 className="text-base font-bold">{p.productVideo.heading}</h2>
-            <figure className="m-0 mt-6 w-full max-w-full">
-              <div className="aspect-video w-full max-w-full overflow-hidden bg-[#f4f4f4]">
-                <video
-                  className="block h-full w-full max-w-full object-contain"
-                  src={p.productVideo.src}
-                  poster={p.productVideo.poster}
-                  width={1920}
-                  height={1080}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  controls
-                  preload="metadata"
-                  aria-label={p.productVideo.label}
-                >
-                  お使いのブラウザでは動画を再生できません。
-                </video>
-              </div>
-              <figcaption className="mt-3 text-[13px] leading-relaxed text-gray-500">
-                {p.productVideo.caption}
-              </figcaption>
-            </figure>
           </section>
         )}
 

@@ -13,8 +13,8 @@ import { GUIDES } from "@/app/lib/guides";
 import { HEXPOT_LEAN_POLE2_LINK, HEXPOT_LEAN_POLE2_LP } from "@/app/lib/hexpotLeanLp";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
-// 2026-09-26 増澤さん指示: 鉢・セットにはホームの組み立て動画、支柱の拡張には拡張動画を常時再生
 // 2026-10-18 ホームのトップ動画でも使うので app/lib/videos.ts に移動
+// 2026-12-30: 廃番商品が映るカテゴリ動画は外し、ハンギングと園芸道具だけ残す
 import { CATEGORY_VIDEOS as VIDEOS } from "@/app/lib/videos";
 
 export function generateStaticParams() {

@@ -24,8 +24,8 @@ const productGroups = groupByMaterial(products);
 
 export default function BaseClone({ showLifestyle = false }: { showLifestyle?: boolean }) {
   const [open, setOpen] = useState(false);
-  // 2026-10-18 増澤さん「トップの動画は各カテゴリの動画をランダムに」: 初回描画は鉢の動画（SSRと一致させる）→ 表示後にランダムで差し替え
-  const [hero, setHero] = useState(CATEGORY_VIDEOS.climb);
+  // 2026-10-18 増澤さん「トップの動画は各カテゴリの動画をランダムに」: 初回描画はハンギング動画（SSRと一致させる）→ 表示後にランダムで差し替え
+  const [hero, setHero] = useState(CATEGORY_VIDEOS.hanging);
   useEffect(() => {
     const videos = Object.values(CATEGORY_VIDEOS);
     const next = videos[Math.floor(Math.random() * videos.length)];
@@ -71,8 +71,8 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
       </header>
 
       <main className="flex-1 min-w-0">
-        {/* 組み立て動画（2026-09-24 増澤さん要望: 横動画をヘッダー下に）。自動再生・無音・ループ */}
-        <section aria-label="PLANTS POLE の組み立てムービー" className="w-full bg-white">
+        {/* 商品動画（2026-09-24 増澤さん要望: 横動画をヘッダー下に）。自動再生・無音・ループ */}
+        <section aria-label="PLANTS POLE の商品ムービー" className="w-full bg-white">
           <video
             className="w-full h-auto block"
             key={hero.src}
