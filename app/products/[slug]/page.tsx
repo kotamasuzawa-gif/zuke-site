@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
-import { PRODUCTS, CATEGORIES, PAIRINGS, productBySlug, publicProducts, isPublicProduct, yen, SHIPPING, withUtm, type CategoryKey } from "@/app/lib/products";
+import { PRODUCTS, CATEGORIES, PAIRINGS, productBySlug, publicProducts, isPublicProduct, yen, SHIPPING, withUtm, groupByMaterial, sortByMaterial, type CategoryKey } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import ProductColorImage from "@/app/components/ProductColorImage";
 import { soldColors, soldColorsForSize, colorLabel, productImage, sizedProductImage, baseImage, shownProductAlt, type ColorKey } from "@/app/lib/colors";
@@ -69,11 +69,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (p.discontinued) redirect("/products");
   if (!isPublicProduct(p.slug)) redirect("/products/pole3pla");
 
-  const pairings = (PAIRINGS[p.slug] ?? [])
-    .filter((x) => isPublicProduct(x.slug))
-    .map((x) => ({ ...x, product: productBySlug(x.slug) }))
-    .filter((x): x is typeof x & { product: NonNullable<typeof x.product> } => !!x.product);
+  const pairings = sortByMaterial(
+    (PAIRINGS[p.slug] ?? [])
+      .filter((x) => isPublicProduct(x.slug))
+      .map((x) => ({ ...x, product: productBySlug(x.slug) }))
+      .filter((x): x is typeof x & { product: NonNullable<typeof x.product> } => !!x.product)
+      .map((x) => ({ ...x, kind: x.product.kind })),
+  );
   const others = publicProducts().filter((x) => x.slug !== p.slug);
+  const otherGroups = groupByMaterial(others);
   const relatedGuides = GUIDES.filter((g) => g.related.includes(p.slug));
   const category = CATEGORIES.find((c) => c.key === p.category);
   const sold = soldColors(p.slug);
@@ -623,21 +627,30 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <section className="mt-20">
           <h2 className="text-base font-bold">ほかの PLANTS POLE</h2>
-          <div className="mt-6 grid grid-cols-3 gap-6">
-            {others.map((o) => (
-              <Link key={o.slug} href={`/products/${o.slug}`} className="block group">
-                {/* 2026-10-27 EC店長: d26d513（SEO）は ProductColorGrid＝/products・/collections だけを直したが、
-                    この「ほかの PLANTS POLE」は soldOut を見ておらず、完売品（hex5・hex-set-2pcs）が
-                    通常カードのまま並んでいた。実測で商品詳細21ページ＋/about の22ページが素通し。 */}
-                <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
-                  <Image src={o.image} alt={o.fullName} fill className={`object-contain group-hover:opacity-90 transition-opacity${o.soldOut ? " opacity-40" : ""}`} sizes="33vw" />
-                  {o.soldOut && (
-                    <span className="absolute top-2 left-2 bg-gray-500 text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">SOLD OUT</span>
-                  )}
+          <div className="mt-6 flex flex-col gap-10">
+            {otherGroups.map((g) => (
+              <div key={g.kind}>
+                {otherGroups.length > 1 && (
+                  <h3 className="text-[13px] font-bold tracking-[0.1em] text-gray-600">{g.label}</h3>
+                )}
+                <div className={`${otherGroups.length > 1 ? "mt-4" : ""} grid grid-cols-3 gap-6`}>
+                  {g.items.map((o) => (
+                    <Link key={o.slug} href={`/products/${o.slug}`} className="block group">
+                      {/* 2026-10-27 EC店長: d26d513（SEO）は ProductColorGrid＝/products・/collections だけを直したが、
+                          この「ほかの PLANTS POLE」は soldOut を見ておらず、完売品（hex5・hex-set-2pcs）が
+                          通常カードのまま並んでいた。実測で商品詳細21ページ＋/about の22ページが素通し。 */}
+                      <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
+                        <Image src={o.image} alt={o.fullName} fill className={`object-contain group-hover:opacity-90 transition-opacity${o.soldOut ? " opacity-40" : ""}`} sizes="33vw" />
+                        {o.soldOut && (
+                          <span className="absolute top-2 left-2 bg-gray-500 text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">SOLD OUT</span>
+                        )}
+                      </div>
+                      <p className="mt-3 text-[13px] leading-relaxed line-clamp-2">{o.name}</p>
+                      <p className="mt-1 text-[13px] font-bold">{yen(o.price)}</p>
+                    </Link>
+                  ))}
                 </div>
-                <p className="mt-3 text-[13px] leading-relaxed line-clamp-2">{o.name}</p>
-                <p className="mt-1 text-[13px] font-bold">{yen(o.price)}</p>
-              </Link>
+              </div>
             ))}
           </div>
         </section>

@@ -4,7 +4,7 @@
 // 構成: ヘッダー(ハンバーガー/ZUKE/検索/カート) + 六角ロゴ + 商品グリッド + SNS + © ZUKE
 import Image from "next/image";
 import ShokuyokuAppBanner from "./ShokuyokuAppBanner";
-import { PRODUCTS, publicProducts, HOME_FEATURED_SLUGS, yen, withUtm } from "@/app/lib/products";
+import { PRODUCTS, publicProducts, HOME_FEATURED_SLUGS, yen, withUtm, groupByMaterial } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import Link from "next/link";
 import PlantFinder from "@/app/components/PlantFinder";
@@ -18,7 +18,9 @@ const SHOP = "https://shop.zukeplants.com";
 
 // 2026-09-26 増澤さん指示「LPとBASEの商品を紐づける／並び順もBASEを正に」: products.ts（BASE順・baseUrl）から生成
 // 2026-10-14 増澤さん「人気なものは上に・数も絞る」: ホームは HOME_FEATURED_SLUGS の8点のみ（全商品は /products へ）
-const products = HOME_FEATURED_SLUGS.map((s) => PRODUCTS.find((p) => p.slug === s)!).filter(Boolean).map((p) => ({ name: p.fullName, price: yen(p.price), slug: p.slug, isNew: p.isNew, url: withUtm(p.baseUrl) }));
+const products = HOME_FEATURED_SLUGS.map((s) => PRODUCTS.find((p) => p.slug === s)!).filter(Boolean).map((p) => ({ name: p.fullName, price: yen(p.price), slug: p.slug, kind: p.kind, isNew: p.isNew, url: withUtm(p.baseUrl) }));
+// 2026-12-30 オーナー承認: アイアンと樹脂を交互に混ぜず、素材ごとにまとめる。各素材の中は HOME_FEATURED_SLUGS の並びを保つ
+const productGroups = groupByMaterial(products);
 
 export default function BaseClone({ showLifestyle = false }: { showLifestyle?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -92,32 +94,39 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
         {/* 商品グリッド。2026-12-14: 動画直下の横送りスライダーと、その下の色の丸を外した。
             商品写真は色を選ぶ前の1枚目。動画とのあいだは、詰めすぎない程度の余白だけ残す */}
         <section aria-label="商品一覧" className="px-4 md:px-8 max-w-5xl mx-auto pt-10 pb-20 md:pt-14">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-            {products.map((p) => {
-              const card = (
-                <>
-                  <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
-                    {/* 2026-10-10 EC店長#7597: その商品に扱いの無い色はBASEの1枚目＋色名なしのalt（colors.ts の soldColors 準拠） */}
-                    <Image
-                      src={shownImageFor(p.slug, null)}
-                      alt={shownProductAlt(p.slug, p.name, null)}
-                      fill
-                      className="object-contain group-hover:opacity-90 transition-opacity"
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                    />
-                    {p.isNew && <span className="absolute top-2 left-2 bg-[#222] text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">NEW</span>}
-                  </div>
-                  <p className="mt-4 text-[15px] leading-relaxed text-[#222] line-clamp-2">{p.name}</p>
-                  <p className="mt-2 text-[15px] font-bold">{p.price}</p>
-                </>
-              );
-              // 対象セットは、比較の前に詳細を読めるよう商品LPへ送る。ほかのカードは従来どおり BASE。
-              return p.slug === "hexpot-lean" ? (
-                <Link key={p.slug} href={HEXPOT_LEAN_LP} className="block group">{card}</Link>
-              ) : (
-                <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="block group">{card}</a>
-              );
-            })}
+          <div className="flex flex-col gap-14">
+            {productGroups.map((g) => (
+              <div key={g.kind}>
+                <h2 className="text-lg md:text-xl font-bold tracking-[0.1em] border-b border-[#e5e5e0] pb-3 mb-8">{g.label}</h2>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+                  {g.items.map((p) => {
+                    const card = (
+                      <>
+                        <div className="relative aspect-square bg-[#fbfbfb] overflow-hidden">
+                          {/* 2026-10-10 EC店長#7597: その商品に扱いの無い色はBASEの1枚目＋色名なしのalt（colors.ts の soldColors 準拠） */}
+                          <Image
+                            src={shownImageFor(p.slug, null)}
+                            alt={shownProductAlt(p.slug, p.name, null)}
+                            fill
+                            className="object-contain group-hover:opacity-90 transition-opacity"
+                            sizes="(max-width: 1024px) 50vw, 25vw"
+                          />
+                          {p.isNew && <span className="absolute top-2 left-2 bg-[#222] text-white text-[10px] font-bold tracking-[0.15em] px-2 py-0.5">NEW</span>}
+                        </div>
+                        <p className="mt-4 text-[15px] leading-relaxed text-[#222] line-clamp-2">{p.name}</p>
+                        <p className="mt-2 text-[15px] font-bold">{p.price}</p>
+                      </>
+                    );
+                    // 対象セットは、比較の前に詳細を読めるよう商品LPへ送る。ほかのカードは従来どおり BASE。
+                    return p.slug === "hexpot-lean" ? (
+                      <Link key={p.slug} href={HEXPOT_LEAN_LP} className="block group">{card}</Link>
+                    ) : (
+                      <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="block group">{card}</a>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
           <div className="mt-14 text-center">
             <Link href="/products" className="inline-block border border-[#222] px-10 py-3 text-[13px] tracking-[0.15em] text-[#222] hover:bg-[#222] hover:text-white transition-colors">

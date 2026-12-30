@@ -2,12 +2,15 @@
 // 2026-08-22 SEO強化: 商品ごとの内部ページを新設し、ここを共通データ源にした。
 import { POLE2PLA_PUBLISHED } from "./publish";
 import { PLA_SIX, LEAN_S_COLOR_DEFS } from "./colors";
+import type { MaterialKind } from "./materialOrder";
+
+export type { MaterialKind };
+export { MATERIAL_LIST_LABEL, groupByMaterial, sortByMaterial } from "./materialOrder";
 
 const PLA_SIX_SLASH = PLA_SIX.map((c) => c.label).join("／");
 const PLA_SIX_COMMA = PLA_SIX.map((c) => c.label).join("、");
 const LEAN_S_COMMA = LEAN_S_COLOR_DEFS.map((c) => c.label).join("、");
 
-export type MaterialKind = "iron" | "pla";
 export type CategoryKey = "pole" | "climb" | "hanging" | "pot" | "tool";
 
 export type Product = {

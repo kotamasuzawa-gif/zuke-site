@@ -8,7 +8,7 @@ import CollectionNav from "@/app/components/CollectionNav";
 import ProductColorGrid from "@/app/components/ProductColorGrid";
 import IronPriceTable from "@/app/components/IronPriceTable";
 import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
-import { PRODUCTS, publicProducts, COLLECTIONS, collectionByKey, yen } from "@/app/lib/products";
+import { PRODUCTS, publicProducts, COLLECTIONS, collectionByKey, yen, groupByMaterial, type Product } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
@@ -52,6 +52,8 @@ export default async function CollectionPage({ params }: { params: Promise<{ key
   const c = collectionByKey(key);
   if (!c) notFound();
   const items = publicProducts().filter(c.filter);
+  const poleGroups = c.key === "pole" ? groupByMaterial(items) : [];
+  const toGridItem = (p: Product) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.material, isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` });
   // 2026-09-29 SEO R4: 掲載商品を紹介しているガイドへの内部リンク
   const relatedGuides = GUIDES.filter((g) => g.related.some((s) => items.some((p) => p.slug === s)));
   // 2026-09-29 SEO R4: 先頭の動画ポスター（LCP 候補）を優先読み込み
@@ -64,7 +66,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ key
     url: `${SITE}/collections/${c.key}`,
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/products/${p.slug}`, name: p.fullName })),
+      itemListElement: (poleGroups.length > 1 ? poleGroups.flatMap((g) => g.items) : items).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/products/${p.slug}`, name: p.fullName })),
     },
   }, {
     "@context": "https://schema.org",
@@ -101,7 +103,17 @@ export default async function CollectionPage({ params }: { params: Promise<{ key
           </section>
         )}
         <div className="mt-12">
-          <ProductColorGrid items={items.map((p) => ({ slug: p.slug, name: p.name, fullName: p.fullName, price: yen(p.price), sub: p.material, isNew: p.isNew, soldOut: p.soldOut, href: `/products/${p.slug}` }))} />
+          {poleGroups.length > 1 ? (
+            <ProductColorGrid
+              groups={poleGroups.map((g) => ({
+                key: g.kind,
+                title: g.label,
+                items: g.items.map(toGridItem),
+              }))}
+            />
+          ) : (
+            <ProductColorGrid items={items.map(toGridItem)} />
+          )}
         </div>
         {items.length === 0 && <p className="mt-12 text-gray-500">準備中です。</p>}
         {c.key === "pot" && (

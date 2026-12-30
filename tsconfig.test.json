@@ -12,6 +12,6 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["tests/**/*.ts", "app/lib/baseClick.ts", "app/lib/ga.ts"],
+  "include": ["tests/**/*.ts", "app/lib/baseClick.ts", "app/lib/ga.ts", "app/lib/materialOrder.ts"],
   "exclude": ["node_modules", "shokuyoku-map"]
 }
