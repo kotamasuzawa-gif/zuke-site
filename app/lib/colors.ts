@@ -75,15 +75,17 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
     lightblue: "/products/product-pole2pla-lightblue-wb1213.webp",
   },
   // 2026-12-28: HEX POT は LEAN S 支柱セットのみ。色切替は支柱付きセット写真。
+  // 2026-12-30: 5色のセット写真を差し替え。同じファイル名だと /_next/image が古い絵を出すので -v2。
+  // ブラック／ホワイト／ライトグレーの実物写真はそのまま。ボーンホワイトの販売色・写真はない。
   "hexpot-lean": {
     black: "/products/hexpot-lean/set-01-black.webp",
     white: "/products/hexpot-lean/set-02-white.webp",
     lightgray: "/products/hexpot-lean/set-03-light-gray.webp",
-    "lilac-purple": "/products/hexpot-lean/set-04-lilac-purple.webp",
-    "lemon-yellow": "/products/hexpot-lean/set-05-lemon-yellow.webp",
-    "apple-green": "/products/hexpot-lean/set-06-apple-green.webp",
-    "ice-blue": "/products/hexpot-lean/set-08-ice-blue.webp",
-    "sakura-pink": "/products/hexpot-lean/set-09-sakura-pink.webp",
+    "lilac-purple": "/products/hexpot-lean/set-04-lilac-purple-v2.webp",
+    "lemon-yellow": "/products/hexpot-lean/set-05-lemon-yellow-v2.webp",
+    "apple-green": "/products/hexpot-lean/set-06-apple-green-v2.webp",
+    "ice-blue": "/products/hexpot-lean/set-08-ice-blue-v2.webp",
+    "sakura-pink": "/products/hexpot-lean/set-09-sakura-pink-v2.webp",
   },
   // 2026-12-30: ミニ土入れスコップの6色写真を差し替え。同じファイル名だと /_next/image が古い絵を出すので -v2。
   // ブラック／ライトグレーの実物写真はそのまま。
@@ -95,16 +97,43 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
     "ice-blue": "/products/product-scoop-ice-blue-v2.webp",
     "sakura-pink": "/products/product-scoop-sakura-pink-v2.webp",
   },
+  // 2026-12-30: 六角形ハンギング鉢の6色写真を差し替え。ブラック／ライトグレー／ホワイトはそのまま。
+  hexhanging: {
+    "lilac-purple": "/products/product-hexhanging-lilac-purple-v2.webp",
+    "lemon-yellow": "/products/product-hexhanging-lemon-yellow-v2.webp",
+    "apple-green": "/products/product-hexhanging-apple-green-v2.webp",
+    "bone-white": "/products/product-hexhanging-bone-white-v2.webp",
+    "ice-blue": "/products/product-hexhanging-ice-blue-v2.webp",
+    "sakura-pink": "/products/product-hexhanging-sakura-pink-v2.webp",
+  },
+  // 2026-12-30: 上り棒セットの6色写真を差し替え。ブラック／ライトグレー／ホワイトはそのまま。
+  noboribo: {
+    "lilac-purple": "/products/product-noboribo-lilac-purple-v2.webp",
+    "lemon-yellow": "/products/product-noboribo-lemon-yellow-v2.webp",
+    "apple-green": "/products/product-noboribo-apple-green-v2.webp",
+    "bone-white": "/products/product-noboribo-bone-white-v2.webp",
+    "ice-blue": "/products/product-noboribo-ice-blue-v2.webp",
+    "sakura-pink": "/products/product-noboribo-sakura-pink-v2.webp",
+  },
+  // 2026-12-30: ソイルスティックの6色写真を差し替え。ブラック／ライトグレーはそのまま。
+  soilstick: {
+    "lilac-purple": "/products/product-soilstick-lilac-purple-v2.webp",
+    "lemon-yellow": "/products/product-soilstick-lemon-yellow-v2.webp",
+    "apple-green": "/products/product-soilstick-apple-green-v2.webp",
+    "bone-white": "/products/product-soilstick-bone-white-v2.webp",
+    "ice-blue": "/products/product-soilstick-ice-blue-v2.webp",
+    "sakura-pink": "/products/product-soilstick-sakura-pink-v2.webp",
+  },
 };
 const LEAN_S_COLOR_IMAGE: Partial<Record<ColorKey, string>> = {
   black: "/products/hexpot-lean/set-01-black.webp",
   white: "/products/hexpot-lean/set-02-white.webp",
   lightgray: "/products/hexpot-lean/set-03-light-gray.webp",
-  "lilac-purple": "/products/hexpot-lean/set-04-lilac-purple.webp",
-  "lemon-yellow": "/products/hexpot-lean/set-05-lemon-yellow.webp",
-  "apple-green": "/products/hexpot-lean/set-06-apple-green.webp",
-  "ice-blue": "/products/hexpot-lean/set-08-ice-blue.webp",
-  "sakura-pink": "/products/hexpot-lean/set-09-sakura-pink.webp",
+  "lilac-purple": "/products/hexpot-lean/set-04-lilac-purple-v2.webp",
+  "lemon-yellow": "/products/hexpot-lean/set-05-lemon-yellow-v2.webp",
+  "apple-green": "/products/hexpot-lean/set-06-apple-green-v2.webp",
+  "ice-blue": "/products/hexpot-lean/set-08-ice-blue-v2.webp",
+  "sakura-pink": "/products/hexpot-lean/set-09-sakura-pink-v2.webp",
 };
 // 2026-12-28: HEX POT LEAN S 支柱セットは8色。ボーンホワイトは他商品の PLA_SIX に残す。
 export const LEAN_S_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [
