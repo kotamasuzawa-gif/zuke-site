@@ -85,6 +85,16 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
     "ice-blue": "/products/hexpot-lean/set-08-ice-blue.webp",
     "sakura-pink": "/products/hexpot-lean/set-09-sakura-pink.webp",
   },
+  // 2026-12-30: ミニ土入れスコップの6色写真を差し替え。同じファイル名だと /_next/image が古い絵を出すので -v2。
+  // ブラック／ライトグレーの実物写真はそのまま。
+  scoop: {
+    "lilac-purple": "/products/product-scoop-lilac-purple-v2.webp",
+    "lemon-yellow": "/products/product-scoop-lemon-yellow-v2.webp",
+    "apple-green": "/products/product-scoop-apple-green-v2.webp",
+    "bone-white": "/products/product-scoop-bone-white-v2.webp",
+    "ice-blue": "/products/product-scoop-ice-blue-v2.webp",
+    "sakura-pink": "/products/product-scoop-sakura-pink-v2.webp",
+  },
 };
 const LEAN_S_COLOR_IMAGE: Partial<Record<ColorKey, string>> = {
   black: "/products/hexpot-lean/set-01-black.webp",
