@@ -2045,7 +2045,7 @@ export const GUIDES: Guide[] = [
           "リプサリス: 細い茎が枝分かれしながら下垂する。森林性サボテンで直射日光は苦手",
           "ポトスの小苗: 入手しやすい。伸びたら切り戻して挿し木にできる",
         ],
-        cta: { product: "hexhanging", label: "S字フックで吊るす「PLANTS POLE 六角形ハンギング鉢」1,380円をBASEで見る" },
+        cta: { product: "hexhanging", label: "S字フックで吊るす「PLANTS POLE 六角形ハンギング鉢」980円をBASEで見る" },
         cta2: { product: "pole3pla", label: "登らせたい株には軽い支柱「PLANTS POLE \"3つの六角形\" 22cm 樹脂版」" },
       },
       {
@@ -2066,7 +2066,7 @@ export const GUIDES: Guide[] = [
         cta: { product: "hexhanging", label: "水苔で植えられる「PLANTS POLE 六角形ハンギング鉢」をBASEで見る" },
         // 2026-10-31 秘書(SEO担当として・#14955 自起票の引き継ぎ): 水苔が主題の節なのに、同じ水苔を詰めて使う
         // 上り棒セット(162757270)への導線が記事内0本だった（本番実測: /go/base/ 全16本の行き先は5商品で162757270は0）。
-        // 直近25注文で売上1位(19,900円)・4色24点在庫ありなので、第一CTA(1,380円)の下の併せ買い枠に置く。
+        // 直近25注文で売上1位(19,900円)・4色24点在庫ありなので、第一CTA(980円)の下の併せ買い枠に置く。
         // cta2 のソイルスティックは水苔を押し込む道具＝この節の作業そのものなので動かさない。
         ctaAddon: { product: "noboribo", label: "同じ水苔を詰めて上へ登らせる「上り棒セット」（鉢・受け皿つき）も" },
         cta2: { product: "soilstick", label: "すき間に水苔や土を押し込む「PLANTS POLE ソイルスティック」550円" },
@@ -2099,7 +2099,7 @@ export const GUIDES: Guide[] = [
           "水が垂れなくなってから元の場所へ戻す",
           "夏と冬は風通しを優先（締め切った部屋は蒸れやすい）",
         ],
-        cta: { product: "hexhanging", label: "水抜き穴の多い「PLANTS POLE 六角形ハンギング鉢」1,380円を見る" },
+        cta: { product: "hexhanging", label: "水抜き穴の多い「PLANTS POLE 六角形ハンギング鉢」980円を見る" },
         cta2: { product: "hexpot-lean", label: "土で育てる株には「HEX POT LEAN S 支柱セット（差込口付き）」" },
       },
       {
@@ -2127,7 +2127,7 @@ export const GUIDES: Guide[] = [
       { q: "吊るした鉢の水やりはどうしますか？", a: "鉢ごと外して、洗面所やシンクで水苔全体がしっかり濡れるまで水を回しかけ、水が垂れなくなってから元の場所へ戻します。吊るしたまま上から水をかけると、床や家具が濡れるうえ、水苔の内側まで水が届きません。頻度は曜日で決めず、水苔を触って芯まで湿っていなければ与える、で判断してください。" },
       { q: "S字フックは何を使えばいいですか？", a: "六角形ハンギング鉢の吊り輪は穴 φ8mm なので、市販のS字フックが入ります（S字フックは付属しません）。掛け先はカーテンレール、壁のフック、突っ張り棒など。本体は幅 約7.8cm × 高さ 約10.4cm（吊り輪を含む）× 奥行き 約3.5cm で、水苔と小さな株を入れても軽いため、耐荷重の大きな金具は必要ありません。" },
     ],
-    faqCta: { product: "hexhanging", label: "PLANTS POLE 六角形ハンギング鉢 1,380円（3色）をBASEで見る" },
+    faqCta: { product: "hexhanging", label: "PLANTS POLE 六角形ハンギング鉢 980円（3色）をBASEで見る" },
     trackFrom: "guide-hanging",
   },
 ];

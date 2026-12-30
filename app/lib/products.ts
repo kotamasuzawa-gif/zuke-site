@@ -689,7 +689,8 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    // 2026-10-18 新商品: 六角形ハンギング鉢（BASE 163355667）。増澤さん指示「スタジオ撮影にして、BASE出品」。価格 1,380円。
+    // 2026-10-18 新商品: 六角形ハンギング鉢（BASE 163355667）。増澤さん指示「スタジオ撮影にして、BASE出品」。
+    // 2026-12-30 オーナー承認: 販売価格を 980円（税込）へ改定。
     // 樹脂製品（卸対象・卸はブラック／ライトグレーのみ）。カテゴリは新設の「ハンギング」
     slug: "hexhanging",
     kind: "pla",
@@ -698,7 +699,7 @@ export const PRODUCTS: Product[] = [
     name: "PLANTS POLE 六角形ハンギング鉢",
     shortTitle: "PLANTS POLE 六角形ハンギング鉢 {price}｜S字フックで吊るす着生植物用ポケット",
     fullName: "PLANTS POLE 六角形ハンギング鉢",
-    price: 1380,
+    price: 980,
     // 2026-12-29 増澤さん指示: 1枚目はブラックの単体写真。以降はカラー単体、そのあと植物付きの使用イメージ。
     // OG の横長（植物付き）は変えない。
     image: "/products/product-hexhanging-black.webp",
