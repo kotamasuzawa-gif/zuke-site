@@ -8,3 +8,7 @@ export const HEXPOT_LEAN_SET_ALT =
   "HEX POT LEAN S 支柱セット（ブラック）。同色の樹脂版支柱「3つの六角形」を差した全体";
 export const HEXPOT_LEAN_SLOTS_ALT =
   "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある";
+export const HEXPOT_LEAN_POLE2_LP = "/products/hexpot-lean-pole2";
+export const HEXPOT_LEAN_POLE2_NAME = "HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）";
+export const HEXPOT_LEAN_POLE2_PRICE = "1,580円（税込）";
+export const HEXPOT_LEAN_POLE2_LINK = "支柱が低めの2つの六角形版もあります｜1,580円（税込）";

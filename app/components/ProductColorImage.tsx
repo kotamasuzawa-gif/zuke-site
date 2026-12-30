@@ -21,7 +21,7 @@ export type ColorSizeOption = { key: string; label: string };
 // 2026-12-14: 追加の6色は色のイメージ写真。選んだときだけ注記を出す。
 // 2026-12-28: HEX POT は LEAN S の8色のみ。Mサイズ選択UIは出さない。色切替は支柱付きセット写真。
 export default function ProductColorImage({ slug, name, colors, defaultImage, colorSizes }: { slug: string; name: string; colors: ColorKey[]; initial: ColorKey; defaultImage?: string; colorSizes?: ColorSizeOption[] }) {
-  const leanOnly = slug === "hexpot-lean";
+  const leanOnly = slug === "hexpot-lean" || slug === "hexpot-lean-pole2";
   const [color, setColor] = useState<ColorKey | null>(null);
   const [sizeKey, setSizeKey] = useState(colorSizes?.[0]?.key ?? "m");
   const sizeLabel = colorSizes?.find((s) => s.key === sizeKey)?.label;

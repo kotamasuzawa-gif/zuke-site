@@ -262,6 +262,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 購入は BASE の ZUKE 公式ストアへ移動します。送料は地域・サイズにより {yen(SHIPPING.feeFrom)}〜（ヤマト宅急便）、{yen(SHIPPING.freeOver)}以上のご注文で国内送料無料。
               </p>
             )}
+            {p.slug === "hexpot-lean" && isPublicProduct("hexpot-lean-pole2") && (
+              <div className="mt-4 rounded bg-gray-50 px-3 py-2.5 text-[13px] leading-relaxed text-gray-600">
+                <p>支柱が低めの2つの六角形版もあります</p>
+                <p className="mt-1.5">
+                  <Link href="/products/hexpot-lean-pole2" className="font-bold underline underline-offset-4 decoration-gray-300 hover:text-[#222]">
+                    HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）を見る｜1,580円（税込）
+                  </Link>
+                </p>
+              </div>
+            )}
+            {p.slug === "hexpot-lean-pole2" && isPublicProduct("hexpot-lean") && (
+              <div className="mt-4 rounded bg-gray-50 px-3 py-2.5 text-[13px] leading-relaxed text-gray-600">
+                <p>3つの六角形版もあります</p>
+                <p className="mt-1.5">
+                  <Link href="/products/hexpot-lean" className="font-bold underline underline-offset-4 decoration-gray-300 hover:text-[#222]">
+                    HEX POT LEAN S 支柱セット（差込口付き）を見る｜1,680円（税込）
+                  </Link>
+                </p>
+              </div>
+            )}
             {/* 2026-10-27 EC店長#14267: 黒目当て・色で選びたいお客様の受け皿。購入ボタンと同じ画面に常設で出す。
                 行き先は記事・カテゴリページと同じ 302 中継（/go/base/<item_id>）に通してクリックを残す。
                 品切れ・item_id なしの商品はサイト内の商品ページへ（そこに soldOutAlt の買える行き先が出る）。 */}
@@ -574,11 +594,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {p.slug === "hexpot-lean" && !p.soldOut && (
+        {(p.slug === "hexpot-lean" || p.slug === "hexpot-lean-pole2") && !p.soldOut && (
           <section className="mt-16" aria-labelledby="lean-color-cta">
             <h2 id="lean-color-cta" className="text-base font-bold">8色から、お部屋に合う色を選ぶ</h2>
             <p className="mt-4 text-[15px] leading-loose text-gray-700">
-              HEX POT LEAN S 支柱セット（差込口付き）｜1,680円（税込）。ご注文から7日以内に発送します。
+              {p.slug === "hexpot-lean-pole2"
+                ? "HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）｜1,580円（税込）。ご注文から7日以内に発送します。"
+                : "HEX POT LEAN S 支柱セット（差込口付き）｜1,680円（税込）。ご注文から7日以内に発送します。"}
             </p>
             <a
               href={withUtm(p.baseUrl)}

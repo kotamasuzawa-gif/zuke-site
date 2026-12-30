@@ -370,7 +370,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               {/* 2026-10-15 SEO(#10022 EC店長): 2本目のCTA（330〜380円のパーツ）。第一CTAと分けて数える */}
               {ctaLink(s.cta2, `guide_sec${i + 1}b`, true)}
               {s.lpPromo && (s.lpPromo.variant === "text" ? (
-                <HexpotLeanTextLink>{s.lpPromo.label}</HexpotLeanTextLink>
+                <HexpotLeanTextLink href={s.lpPromo.href}>{s.lpPromo.label}</HexpotLeanTextLink>
               ) : (
                 <div className="mt-8">
                   <HexpotLeanPromo
@@ -378,6 +378,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                     heading={s.lpPromo.heading}
                     body={s.lpPromo.body}
                     button={s.lpPromo.label}
+                    href={s.lpPromo.href}
                   />
                 </div>
               ))}

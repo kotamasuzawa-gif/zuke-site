@@ -6,6 +6,7 @@ import { publicProducts, CATEGORIES, yen, groupByMaterial, type Product } from "
 import CollectionNav from "@/app/components/CollectionNav";
 import ProductColorGrid from "@/app/components/ProductColorGrid";
 import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
+import { HEXPOT_LEAN_POLE2_LINK, HEXPOT_LEAN_POLE2_LP } from "@/app/lib/hexpotLeanLp";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 const PRODUCTS_PAGE_GROUPS = ["pole", "pot", "climb", "hanging", "tool"] as const;
@@ -15,12 +16,12 @@ const PRODUCTS_PAGE_GROUPS = ["pole", "pot", "climb", "hanging", "tool"] as cons
 export const metadata: Metadata = {
   title: "PLANTS POLE 全商品一覧｜園芸支柱・HEX POT",
   description:
-    "ZUKE の PLANTS POLE 全商品一覧。アイアンスチール製の園芸支柱4型、3Dプリント樹脂版の支柱、HEX POT LEAN S 支柱セット（差込口付き・1,680円）。モンステラ・ポトス・ホヤ・亀甲竜などの観葉植物に。",
+    "ZUKE の PLANTS POLE 全商品一覧。アイアンスチール製の園芸支柱4型、3Dプリント樹脂版の支柱、HEX POT LEAN S 支柱セット（3つの六角形・1,680円、2つの六角形・1,580円）。モンステラ・ポトス・ホヤ・亀甲竜などの観葉植物に。",
   alternates: { canonical: "/products" },
   openGraph: {
     ...OG_BASE,
     title: "PLANTS POLE 商品一覧｜ZUKE",
-    description: "観葉植物をインテリアに馴染むように仕立てる園芸支柱と、HEX POT LEAN S 支柱セット（差込口付き・1,680円）。",
+    description: "観葉植物をインテリアに馴染むように仕立てる園芸支柱と、HEX POT LEAN S 支柱セット（3つの六角形・1,680円、2つの六角形・1,580円）。",
     url: "/products",
     // 2026-10-11 design/SEO(#7916): 汎用 og.jpg だったので商品一覧専用のカード型OGに
     images: [{ url: "/og/og-products.jpg", width: 1200, height: 630, alt: "PLANTS POLE 全商品一覧｜園芸支柱・HEX POT" }],
@@ -68,7 +69,7 @@ export default function ProductsPage() {
         </h1>
         <p className="mt-4 text-[15px] leading-loose text-gray-700 max-w-2xl">
           ZUKE の PLANTS POLE は、&ldquo;魅せる&rdquo;園芸支柱です。植物を支えるという実用性に、六角形のデザインを加えました。
-          アイアン支柱はアイアンスチール製で、高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。ほかに、樹脂を3Dプリントした支柱と、HEX POT LEAN S 支柱セット（差込口付き・1,680円）を展開しています。
+          アイアン支柱はアイアンスチール製で、高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。ほかに、樹脂を3Dプリントした支柱と、HEX POT LEAN S 支柱セット（3つの六角形・1,680円、2つの六角形・1,580円。いずれも税込）を展開しています。
           モンステラ・ポトス・ホヤ・亀甲竜など蔓性の観葉植物を、インテリアグリーンとして美しく仕立てられます。
         </p>
 
@@ -78,6 +79,7 @@ export default function ProductsPage() {
             heading="鉢も支柱もこれひとつで。HEX POT LEAN S 支柱セット（差込口付き）"
             body="内側の差し込み口に支柱を差して使えます。全8色、1,680円（税込）。"
             button="詳細・サイズを見る"
+            extraLink={{ href: HEXPOT_LEAN_POLE2_LP, label: HEXPOT_LEAN_POLE2_LINK }}
           />
         </div>
 

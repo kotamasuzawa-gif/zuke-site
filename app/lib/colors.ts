@@ -51,6 +51,7 @@ const PLA_SIX_SLUGS = new Set([
   "noboribo",
   "hexhanging",
   "hexpot-lean",
+  "hexpot-lean-pole2",
   "pole3pla",
   "pole2pla",
 ]);
@@ -86,6 +87,17 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
     "apple-green": "/products/hexpot-lean/set-06-apple-green-v2.webp",
     "ice-blue": "/products/hexpot-lean/set-08-ice-blue-v2.webp",
     "sakura-pink": "/products/hexpot-lean/set-09-sakura-pink-v2.webp",
+  },
+  // 2026-12-30: HEX POT LEAN S 支柱セット 2つの六角形。色切替は新商品自身の支柱付きセット写真。
+  "hexpot-lean-pole2": {
+    black: "/products/hexpot-lean-pole2/set-01-black.webp",
+    white: "/products/hexpot-lean-pole2/set-02-white.webp",
+    lightgray: "/products/hexpot-lean-pole2/set-03-light-gray.webp",
+    "lilac-purple": "/products/hexpot-lean-pole2/set-04-lilac-purple.webp",
+    "lemon-yellow": "/products/hexpot-lean-pole2/set-05-lemon-yellow.webp",
+    "apple-green": "/products/hexpot-lean-pole2/set-06-apple-green.webp",
+    "ice-blue": "/products/hexpot-lean-pole2/set-08-ice-blue.webp",
+    "sakura-pink": "/products/hexpot-lean-pole2/set-09-sakura-pink.webp",
   },
   // 2026-12-30: ミニ土入れスコップの6色写真を差し替え。同じファイル名だと /_next/image が古い絵を出すので -v2。
   // ブラック／ライトグレーの実物写真はそのまま。
@@ -148,7 +160,7 @@ export const LEAN_S_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }
 ];
 export const LEAN_S_COLORS: ColorKey[] = LEAN_S_COLOR_DEFS.map((c) => c.key);
 export const soldColorsForSize = (slug: string, sizeKey?: string): ColorKey[] => {
-  if (slug === "hexpot-lean") return LEAN_S_COLORS;
+  if (slug === "hexpot-lean" || slug === "hexpot-lean-pole2") return LEAN_S_COLORS;
   return soldColors(slug);
 };
 export const leanSizeColorLabel = (color: ColorKey | null, _sizeKey?: string) => {
@@ -162,6 +174,9 @@ export const sizedProductImage = (slug: string, color: ColorKey, sizeKey?: strin
   if (!sizeKey || sizeKey === "m") return productImage(slug, color);
   if (slug === "hexpot-lean") {
     return LEAN_S_COLOR_IMAGE[color] ?? productImage(slug, color);
+  }
+  if (slug === "hexpot-lean-pole2") {
+    return productImage(slug, color);
   }
   return `/products/product-${slug}-${sizeKey}-${color}.webp`;
 };
@@ -181,6 +196,7 @@ const BASE_IMAGE: Record<string, string> = {
   pole3pla: "/products/product-pole3pla-black-wb1213.webp",
   // 2026-12-28: 一覧の1枚目はブラックの支柱付きセット写真。
   "hexpot-lean": "/products/hexpot-lean/set-01-black.webp",
+  "hexpot-lean-pole2": "/products/hexpot-lean-pole2/set-01-black.webp",
   // 2026-12-29 増澤さん指示: 六角形ハンギング鉢の1枚目はブラックの単体写真。植物付きは写真欄の後ろ。
   hexhanging: "/products/product-hexhanging-black.webp",
 };
@@ -211,6 +227,7 @@ const SOLD_COLORS: Record<string, ColorKey[]> = {
   hexwallplate: [],
   // 2026-12-28: HEX POT は LEAN S の8色。括弧書きの色系統は付けない。ボーンホワイトは出さない。
   "hexpot-lean": ["black", "white", "lightgray", "lilac-purple", "lemon-yellow", "apple-green", "ice-blue", "sakura-pink"],
+  "hexpot-lean-pole2": ["black", "white", "lightgray", "lilac-purple", "lemon-yellow", "apple-green", "ice-blue", "sakura-pink"],
   // 2026-12-02: 樹脂版支柱はブラック／ホワイト／ライトグレー／ライトブルーの4色（ライトブルーは半透明）
   // 2026-12-14: 同じ6色を追加。既存4色の写真はそのまま。素材名はサイトに出さない。
   pole3pla: ["black", "white", "lightgray", "lightblue", ...PLA_SIX.map((c) => c.key)],
@@ -229,6 +246,7 @@ const NO_PHOTO_COLORS: Record<string, ColorKey[]> = {
   hexwallplate: ["black", "white", "lightgray"],
   // 2026-12-28: HEX POT LEAN S は承認済みの色写真がある。一覧の共通3色ボタンでは1枚目のままにする。
   "hexpot-lean": ["black", "white", "lightgray", "bone-white"],
+  "hexpot-lean-pole2": ["black", "white", "lightgray", "bone-white"],
 };
 const LIGHTBLUE_SLUGS = new Set(["pole3pla", "pole2pla"]);
 const HEXPOT_ORIGINAL_KEYS = new Set<ColorKey>(HEXPOT_ORIGINAL.map((c) => c.key));
