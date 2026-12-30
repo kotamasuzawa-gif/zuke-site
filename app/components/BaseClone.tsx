@@ -8,7 +8,6 @@ import { PRODUCTS, publicProducts, HOME_FEATURED_SLUGS, yen, withUtm } from "@/a
 import { GUIDES } from "@/app/lib/guides";
 import Link from "next/link";
 import PlantFinder from "@/app/components/PlantFinder";
-import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
 import { HEXPOT_LEAN_LP } from "@/app/lib/hexpotLeanLp";
 import { shownImageFor, shownProductAlt } from "@/app/lib/colors";
 import { useState, useEffect } from "react";
@@ -89,16 +88,6 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
         <h1 className="sr-only">
           ZUKE｜インテリアに馴染む園芸支柱 PLANTS POLE — 観葉植物・インテリアグリーンを魅せる支柱
         </h1>
-
-        {/* 2026-12-29: 商品グリッドより上に、鉢と支柱を同色でそろえるセットの特集枠を置く */}
-        <section aria-label="HEX POT LEAN S 支柱セットの特集" className="px-4 md:px-8 max-w-5xl mx-auto pt-10 md:pt-14">
-          <HexpotLeanPromo
-            layout="hero"
-            heading="鉢と支柱を、同じ色でそろえる"
-            body="HEX POT LEAN S 支柱セット（差込口付き）。受け皿付きの六角鉢に、同色の樹脂版支柱「3つの六角形」が1本付きます。全8色、1,680円（税込）。"
-            button="セット内容と8色を見る"
-          />
-        </section>
 
         {/* 商品グリッド。2026-12-14: 動画直下の横送りスライダーと、その下の色の丸を外した。
             商品写真は色を選ぶ前の1枚目。動画とのあいだは、詰めすぎない程度の余白だけ残す */}
