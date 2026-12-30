@@ -10,6 +10,7 @@ import IronPriceTable from "@/app/components/IronPriceTable";
 import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
 import { PRODUCTS, publicProducts, COLLECTIONS, collectionByKey, yen, groupByMaterial, type Product } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
+import { HEXPOT_LEAN_POLE2_LINK, HEXPOT_LEAN_POLE2_LP } from "@/app/lib/hexpotLeanLp";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
 // 2026-09-26 増澤さん指示: 鉢・セットにはホームの組み立て動画、支柱の拡張には拡張動画を常時再生
@@ -124,6 +125,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ key
               heading="差し込み口とセット内容を詳しく見る"
               body="向かい合う2面に深さ30mmの差し込み口があります。受け皿と同色の支柱が付属します。"
               button="差し込み口と全8色を見る"
+              extraLink={{ href: HEXPOT_LEAN_POLE2_LP, label: HEXPOT_LEAN_POLE2_LINK }}
             />
           </div>
         )}
@@ -134,6 +136,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ key
               heading="鉢からそろえたい方へ"
               body="樹脂版支柱「3つの六角形」と、同じ色の鉢・受け皿がセットになっています。1,680円（税込）。"
               button="HEX POT LEAN S 支柱セット（差込口付き）を見る"
+              extraLink={{ href: HEXPOT_LEAN_POLE2_LP, label: HEXPOT_LEAN_POLE2_LINK }}
             />
           </div>
         )}

@@ -10,6 +10,7 @@ import CollectionNav from "@/app/components/CollectionNav";
 import HexpotLeanPromo from "@/app/components/HexpotLeanPromo";
 import { productBySlug, isPublicProduct, yen, withUtm } from "@/app/lib/products";
 import { POLE2PLA_PUBLISHED } from "@/app/lib/publish";
+import { HEXPOT_LEAN_POLE2_LINK, HEXPOT_LEAN_POLE2_LP } from "@/app/lib/hexpotLeanLp";
 import { baseImage } from "@/app/lib/colors";
 
 type Result = { slugs: string[]; collection: string; collectionLabel: string; note?: string };
@@ -76,7 +77,7 @@ const TREE: Step = {
         en: "SET",
         q: "どんな育て方ですか？",
         options: [
-          { id: "set", label: "鉢と支柱をそろえる", sub: "樹脂版「3つの六角形」付き", result: { slugs: ["hexpot-lean"], collection: "pot", collectionLabel: "鉢・セット", note: "HEX POT は HEX POT LEAN S 支柱セット（差込口付き・1,680円）のみです。同色の樹脂版「3つの六角形」が1本付属します。" } },
+          { id: "set", label: "鉢と支柱をそろえる", sub: "樹脂版「3つの六角形」または「2つの六角形」付き", result: { slugs: ["hexpot-lean", "hexpot-lean-pole2"], collection: "pot", collectionLabel: "鉢・セット", note: "HEX POT LEAN S 支柱セット（差込口付き）は、3つの六角形（1,680円）と2つの六角形（1,580円）から選べます。どちらも同色の樹脂版支柱が1本付属します。" } },
           { id: "climbset", label: "気根を這わせる", sub: "上り棒セット", result: { slugs: ["noboribo"], collection: "climb", collectionLabel: "登り棒" } },
         ],
       },
@@ -340,6 +341,7 @@ export default function PlantFinder() {
                   heading="鉢も一緒にそろえるなら"
                   body="HEX POT LEAN S 支柱セット（差込口付き）。同色の樹脂版支柱と受け皿付きです。"
                   button="セットの詳細を見る｜1,680円（税込）"
+                  extraLink={{ href: HEXPOT_LEAN_POLE2_LP, label: HEXPOT_LEAN_POLE2_LINK }}
                 />
               </div>
             )}

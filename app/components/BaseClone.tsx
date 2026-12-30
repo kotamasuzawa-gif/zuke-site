@@ -8,7 +8,7 @@ import { PRODUCTS, publicProducts, HOME_FEATURED_SLUGS, yen, withUtm, groupByMat
 import { GUIDES } from "@/app/lib/guides";
 import Link from "next/link";
 import PlantFinder from "@/app/components/PlantFinder";
-import { HEXPOT_LEAN_LP } from "@/app/lib/hexpotLeanLp";
+import { HEXPOT_LEAN_LP, HEXPOT_LEAN_POLE2_LP } from "@/app/lib/hexpotLeanLp";
 import { shownImageFor, shownProductAlt } from "@/app/lib/colors";
 import { useState, useEffect } from "react";
 import { CATEGORY_VIDEOS } from "@/app/lib/videos";
@@ -118,8 +118,8 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
                       </>
                     );
                     // 対象セットは、比較の前に詳細を読めるよう商品LPへ送る。ほかのカードは従来どおり BASE。
-                    return p.slug === "hexpot-lean" ? (
-                      <Link key={p.slug} href={HEXPOT_LEAN_LP} className="block group">{card}</Link>
+                    return p.slug === "hexpot-lean" || p.slug === "hexpot-lean-pole2" ? (
+                      <Link key={p.slug} href={p.slug === "hexpot-lean-pole2" ? HEXPOT_LEAN_POLE2_LP : HEXPOT_LEAN_LP} className="block group">{card}</Link>
                     ) : (
                       <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="block group">{card}</a>
                     );
@@ -169,7 +169,7 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
           モンステラやポトスなど蔓性の観葉植物を、垂らしたままにせず立ち上げて仕立てる。
           {/* 2026-09-29 SEO R4: 「アイアンのみ・4型」の旧文言を、3Dプリントの樹脂製品を含む現在のラインナップに合わせた */}
           アイアンスチールと3Dプリント樹脂の六角形が、家具や部屋の景観に溶け込みながら植物を支えます。
-          アイアン支柱は高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。HEX POT は HEX POT LEAN S 支柱セット（差込口付き・1,680円）のみです。
+          アイアン支柱は高さ約19.5cm の小鉢向けから約39cm の主役サイズまで4型。HEX POT LEAN S の支柱セットは、3つの六角形（1,680円）と2つの六角形（1,580円）から選べます。
         </p>
         <nav aria-label="サイト内リンク" className="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-3 text-[13px] tracking-[0.1em]">
           <Link href="/products" className="hover:opacity-60">商品一覧</Link>

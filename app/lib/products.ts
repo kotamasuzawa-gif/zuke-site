@@ -594,6 +594,98 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
+    // 2026-12-30 オーナー承認: HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）。
+    // BASE 171853640。既存の3つの六角形版（hexpot-lean）とは別商品。名前・価格・写真は変えない。
+    // 卸の条件が決まっていないので notWholesale。
+    slug: "hexpot-lean-pole2",
+    kind: "pla",
+    category: "pot",
+    isNew: true,
+    notWholesale: true,
+    name: "HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）",
+    fullName: "HEX POT LEAN S 支柱セット 2つの六角形（差込口付き）",
+    shortTitle: "HEX POT LEAN S 2つの六角形 支柱セット {price}｜差込口付き六角形スリット鉢",
+    price: 1580,
+    image: "/products/hexpot-lean-pole2/set-01-black.webp",
+    initialImage: "/products/hexpot-lean-pole2/set-01-black.webp",
+    baseUrl: `${SHOP}/items/171853640`,
+    summary:
+      `3Dプリントで作った六角形のスリット鉢と、樹脂版支柱「2つの六角形」のセット。本体・外せる底部・格子・受け皿（側面ロゴ「ZUKE」）に、同色の樹脂版支柱「2つの六角形」1本が付きます。本体外寸は対辺69.86mm（角から角まで79.92mm）・高さ85.6mm、セット全高107.2mm。内側の向かい合う2面に差し込み口（深さ30mm）があります。カラーは${LEAN_S_COMMA}。1,580円（税込）。ご注文から7日以内に発送します。`,
+    lead:
+      "3Dプリントで作った六角形のスリット鉢に、同色の樹脂版支柱「2つの六角形」が付いたセットです。本体、外せる底部、格子、受け皿（側面ロゴ「ZUKE」）、樹脂版支柱「2つの六角形」1本がそろいます。内側の向かい合う2面に差し込み口（深さ30mm）があり、付属の支柱をそのまま差せます。",
+    height: "本体85.6mm・セット全高107.2mm",
+    width: "対辺69.86mm（角から角まで79.92mm）",
+    material: "3Dプリント",
+    extraSpecs: [
+      { label: "差し込み口", value: "深さ30mm・向かい合う2面。付属の樹脂版「2つの六角形」を差し込めます" },
+      { label: "受け皿", value: "93.82×93.17×12.8mm。側面ロゴは「ZUKE」" },
+      { label: "セット内容", value: "本体、外せる底部、格子、受け皿（側面ロゴ「ZUKE」）、樹脂版支柱「2つの六角形」（同色1本）" },
+      { label: "支柱単体", value: "高さ約19.5cm・幅約9.4cm（脚の間隔約6cm）・挿し込み部約90mm（脚先から付け根まで）・重さ約6g" },
+    ],
+    colorNames: LEAN_S_COLOR_DEFS.map((c) => c.label),
+    details: [
+      {
+        heading: "サイズ",
+        paragraphs: [
+          "本体外寸：対辺69.86mm（角から角まで79.92mm）",
+          "開口部内寸：対辺65.38mm（角から角まで74.75mm）",
+          "内側の深さ目安：96.5mm",
+          "本体高さ：85.6mm",
+          "受け皿を含むセット全高：107.2mm",
+          "受け皿外寸：93.82×93.17×12.8mm（側面ロゴ「ZUKE」）",
+          "差し込み口：深さ30mm・向かい合う2面",
+          "支柱単体（樹脂版「2つの六角形」）：高さ約19.5cm・幅約9.4cm（脚の間隔約6cm）・挿し込み部約90mm（脚先から付け根まで）・重さ約6g",
+        ],
+      },
+      {
+        heading: "セット内容",
+        paragraphs: [
+          "本体、外せる底部、格子、受け皿（側面ロゴ「ZUKE」）、樹脂版支柱「2つの六角形」（同色1本）",
+          "底部は本体に差し込み、ひねって留めます。",
+          "底のスリットには鉢底ネットを敷いてお使いください。",
+        ],
+      },
+      {
+        heading: "差し込み口",
+        paragraphs: [
+          "内側の向かい合う2面に、六角形の樹脂支柱をそのまま差し込める差し込み口があります。深さは30mmです。",
+          "セットには、同色の樹脂版支柱「2つの六角形」が1本付属します。",
+        ],
+      },
+      {
+        heading: "カラー",
+        paragraphs: [LEAN_S_COMMA],
+      },
+      {
+        heading: "ご注意",
+        paragraphs: [
+          "水やりは鉢の内側に向けてください。",
+        ],
+      },
+      {
+        heading: "在庫と発送",
+        paragraphs: ["ご注文から7日以内に発送します。"],
+      },
+    ],
+    gallery: [
+      { src: "/products/hexpot-lean-pole2/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ブラック）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean-pole2/s-11-angle-slots.webp", alt: "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
+      { src: "/products/hexpot-lean-pole2/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ホワイト）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean-pole2/set-03-light-gray.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ライトグレー）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean-pole2/set-04-lilac-purple.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（リラキューパープル）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean-pole2/set-05-lemon-yellow.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（レモンイエロー）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean-pole2/set-06-apple-green.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（アップルグリーン）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean-pole2/set-08-ice-blue.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（アイスブルー）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean-pole2/set-09-sakura-pink.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（サクラピンク）。同色の支柱を差した全体" },
+    ],
+    plants: ["亀甲竜", "背の低い蔓性植物", "これから蔓を伸ばす株"],
+    scenes: [
+      "格子付きの受け皿に乗せて、棚やテーブルに置く",
+      "内側の差し込み口に、付属の樹脂版「2つの六角形」を差す",
+      `${LEAN_S_COMMA}から選ぶ`,
+    ],
+  },
+  {
     // 2026-10-14 新商品: 上り棒セット（BASE 162757270）。説明は BASE 商品ページの記載どおり（受け皿付き・水苔／ネコチップを詰める）。
     // 樹脂製品（2026-10-18 から卸対象・卸はブラック／ライトグレーのみ）。六角鉢＋支柱のセットなので category は「鉢・セット」
     slug: "noboribo",
@@ -1142,13 +1234,13 @@ export function publicProducts(): Product[] {
   return PRODUCTS.filter((p) => isPublicProduct(p.slug));
 }
 
-// 2026-10-14 ホームのおすすめは8点に絞る（人気上位6＋NEW2）。NEW は1段目に入るよう4番目と8番目に置く。
+// 2026-10-14 ホームのおすすめは人気上位と NEW に絞る。2026-12-30: 2つの六角形の支柱セットを hexpot-lean の隣に追加。
 // 全商品は /products（人気順）へ「すべての商品を見る」で誘導
 // 2026-10-26 SEO(#13841 EC店長の実読): 先頭だった hex5(117375069) は BASE 黒0・白7で、その白も
 // 10/29 の卸引き当て（承認セット169）で明け渡す＝完全完売見込み。先頭カードを SOLD OUT の
 // 行き止まりにしないため、直近25注文で売上1位（19,900円）かつ4色25点ある noboribo(162757270) を先頭へ。
 // hex5 は外し、同じ「支柱」カテゴリで4色34点の pole3pla(159046672) を8点の枠に入れる。
-export const HOME_FEATURED_SLUGS = ["noboribo", "hex3", "hex2", "hexpot-lean", "uneune", "hexhanging", "pole3pla", "scoop"];
+export const HOME_FEATURED_SLUGS = ["noboribo", "hex3", "hex2", "hexpot-lean", "hexpot-lean-pole2", "uneune", "hexhanging", "pole3pla", "scoop"];
 
 export function productBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
@@ -1167,7 +1259,7 @@ export const CATEGORIES: { key: CategoryKey; label: string; lead: string }[] = [
   { key: "climb", label: "登り棒", lead: "水苔やネコチップを詰めて、気根を這わせて育てる六角形の登り棒（モス支柱）。専用の六角鉢に挿して自立します。" },
   // 2026-10-18 増澤さん「LPに新しくハンギングカテゴリを追加」
   { key: "hanging", label: "ハンギング", lead: "S字フックで吊るして、水苔で着生植物を育てる六角形のハンギング鉢。" },
-  { key: "pot", label: "鉢・セット", lead: "六角形のスリット鉢「HEX POT LEAN S 支柱セット（差込口付き）」。受け皿付きで、同色の樹脂版支柱「3つの六角形」が1本付きます。1,680円（税込）。" },
+  { key: "pot", label: "鉢・セット", lead: "六角形のスリット鉢「HEX POT LEAN S」に、受け皿と同色の樹脂版支柱1本が付いたセットです。3つの六角形は1,680円（税込）、2つの六角形は1,580円（税込）。" },
   { key: "tool", label: "園芸道具", lead: "小鉢の植え替え・土入れに使う、3Dプリント製の小さな道具。" },
 ];
 export type CollectionKey = MaterialKind | CategoryKey;
@@ -1187,7 +1279,7 @@ const COLLECTION_SEO: Record<CollectionKey, { seoTitle: string; seoDescription: 
   },
   pla: {
     seoTitle: "3Dプリントの HEX POT・樹脂支柱",
-    seoDescription: "樹脂を3Dプリントでつくる、HEX POT LEAN S 支柱セット（差込口付き・1,680円）と樹脂版支柱。軽く、色を選べます。アイアンの PLANTS POLE と同じ六角形のデザインです。",
+    seoDescription: "樹脂を3Dプリントでつくる、HEX POT LEAN S 支柱セット（3つの六角形・1,680円、2つの六角形・1,580円）と樹脂版支柱。軽く、色を選べます。アイアンの PLANTS POLE と同じ六角形のデザインです。",
   },
   climb: {
     seoTitle: "登り棒（モス支柱）｜水苔を詰める六角形の支柱",
@@ -1199,7 +1291,7 @@ const COLLECTION_SEO: Record<CollectionKey, { seoTitle: string; seoDescription: 
   },
   pot: {
     seoTitle: "HEX POT LEAN S 支柱セット｜差込口付き六角形のスリット鉢",
-    seoDescription: "HEX POT は「HEX POT LEAN S 支柱セット（差込口付き・1,680円）」のみ。本体・外せる底部・格子・受け皿に、同色の樹脂版支柱「3つの六角形」が1本付きます。樹脂・3Dプリント製で、小さな蔓性植物や若い株に。",
+    seoDescription: "HEX POT LEAN S 支柱セット（差込口付き）は、3つの六角形（1,680円）と2つの六角形（1,580円）から選べます。本体・外せる底部・格子・受け皿に、同色の樹脂版支柱が1本付きます。樹脂・3Dプリント製で、小さな蔓性植物や若い株に。",
   },
   tool: {
     seoTitle: "小鉢用の土入れスコップ・園芸道具",
@@ -1263,10 +1355,16 @@ export const PAIRINGS: Record<string, { slug: string; note: string }[]> = {
   pole2pla: [
     { slug: "pole3pla", note: "同じ樹脂版の3連（約22cm）" },
     { slug: "hexpot-lean", note: "差込口付き。同色の樹脂版「3つの六角形」が1本付属する支柱セット" },
+    { slug: "hexpot-lean-pole2", note: "差込口付き。同色の樹脂版「2つの六角形」が1本付属する支柱セット" },
   ],
   "hexpot-lean": [
+    { slug: "hexpot-lean-pole2", note: "支柱が低めの2つの六角形版もあります" },
     { slug: "pole2pla", note: "内側の差し込み口に差し込めます" },
     { slug: "pole3pla", note: "内側の差し込み口に差し込めます。セットには同色1本が付属します" },
+  ],
+  "hexpot-lean-pole2": [
+    { slug: "hexpot-lean", note: "樹脂版「3つの六角形」が付属する支柱セット" },
+    { slug: "pole2pla", note: "内側の差し込み口に差し込めます。セットには同色1本が付属します" },
   ],
   noboribo: [
     { slug: "scoop", note: "六角鉢への土入れに" },
