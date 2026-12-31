@@ -7,6 +7,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import { PRODUCTS, CATEGORIES, PAIRINGS, productBySlug, publicProducts, isPublicProduct, yen, SHIPPING, withUtm, groupByMaterial, sortByMaterial, type CategoryKey } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import ProductColorImage from "@/app/components/ProductColorImage";
+import { MembersDiscountNote } from "@/app/components/MembersDiscountNote";
 import { soldColors, soldColorsForSize, colorLabel, productImage, sizedProductImage, baseImage, shownProductAlt, type ColorKey } from "@/app/lib/colors";
 import { SITE, OG_BASE, jsonLdHtml } from "@/app/lib/seo";
 
@@ -204,6 +205,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             ) : (
               <p className="mt-5 text-2xl font-bold">{yen(p.price)}<span className="ml-2 text-xs font-normal text-gray-500">税込</span></p>
             )}
+            <MembersDiscountNote />
 
             {activeCampaign && (
               <p className="mt-4 text-xs font-bold text-white bg-[#c0392b] inline-block px-3 py-1.5 rounded">
