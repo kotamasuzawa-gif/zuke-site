@@ -564,7 +564,7 @@ export const PRODUCTS: Product[] = [
     ],
     gallery: [
       { src: "/products/hexpot-lean/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット（ブラック）。同色の支柱を差した全体" },
-      { src: "/products/hexpot-lean/s-11-angle-slots.webp", alt: "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
+      { src: "/products/hexpot-lean/s-11-angle-slots-black.webp", alt: "HEX POT LEAN S（ブラック）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
       { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean/set-03-light-gray.webp", alt: "HEX POT LEAN S 支柱セット（ライトグレー）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean/set-04-lilac-purple-v2.webp", alt: "HEX POT LEAN S 支柱セット（リラキューパープル）。同色の支柱を差した全体" },
@@ -655,7 +655,7 @@ export const PRODUCTS: Product[] = [
     ],
     gallery: [
       { src: "/products/hexpot-lean-pole2/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ブラック）。同色の支柱を差した全体" },
-      { src: "/products/hexpot-lean-pole2/s-11-angle-slots.webp", alt: "HEX POT LEAN S（アップルグリーン）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
+      { src: "/products/hexpot-lean-pole2/s-11-angle-slots-black.webp", alt: "HEX POT LEAN S（ブラック）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
       { src: "/products/hexpot-lean-pole2/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ホワイト）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean-pole2/set-03-light-gray.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ライトグレー）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean-pole2/set-04-lilac-purple.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（リラキューパープル）。同色の支柱を差した全体" },
