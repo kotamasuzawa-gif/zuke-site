@@ -4,6 +4,7 @@
 // 構成: ヘッダー(ハンバーガー/ZUKE/検索/カート) + 六角ロゴ + 商品グリッド + SNS + © ZUKE
 import Image from "next/image";
 import ShokuyokuAppBanner from "./ShokuyokuAppBanner";
+import { MembersDiscountBand } from "./MembersDiscountBand";
 import { PRODUCTS, publicProducts, HOME_FEATURED_SLUGS, yen, withUtm, groupByMaterial } from "@/app/lib/products";
 import { GUIDES } from "@/app/lib/guides";
 import Link from "next/link";
@@ -135,10 +136,13 @@ export default function BaseClone({ showLifestyle = false }: { showLifestyle?: b
           </div>
         </section>
 
+        {/* 商品一覧のすぐ下。メンバーズの5%オフ案内。コードはアプリ内のみ */}
+        <MembersDiscountBand />
+
         {/* 探し方の導線（2026-09-26 増澤さん指示: 素材→カテゴリ）
             2026-10-18 増澤さん指示: 答えるたびに枝分かれする診断（PlantFinder）に置き換え。
             2026-12-02 増澤さん指示: 商品一覧のすぐ下。アンカーは付けていない */}
-        <section aria-label="探し方" className="px-4 md:px-8 max-w-3xl mx-auto pb-16">
+        <section aria-label="探し方" className="px-4 md:px-8 max-w-3xl mx-auto pt-16 pb-16">
           <PlantFinder />
         </section>
       </main>
