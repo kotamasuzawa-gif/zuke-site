@@ -14,7 +14,8 @@ export type ColorKey =
   | "sakura-pink";
 export const COLORS: { key: ColorKey; label: string; swatch: string }[] = [
   { key: "black", label: "ブラック", swatch: "#222" },
-  { key: "white", label: "ホワイト", swatch: "#EDEAE3" },
+  // 2026-12-30: ホワイトは #EDEAE3 だとボーンホワイト（旧 #efe9dc）とほぼ同じに見えた。純白にして、既存の細い枠線で輪郭を出す。
+  { key: "white", label: "ホワイト", swatch: "#FFFFFF" },
   { key: "lightgray", label: "ライトグレー", swatch: "#C9CACB" },
 ];
 // 2026-12-02: 樹脂版支柱（pole3pla / pole2pla）だけの4色目。半透明。
@@ -37,7 +38,8 @@ export const PLA_SIX: { key: ColorKey; label: string; swatch: string }[] = [
   { key: "lilac-purple", label: "リラキューパープル", swatch: "#b9a3d6" },
   { key: "lemon-yellow", label: "レモンイエロー", swatch: "#f1e14a" },
   { key: "apple-green", label: "アップルグリーン", swatch: "#8fcf5a" },
-  { key: "bone-white", label: "ボーンホワイト", swatch: "#efe9dc" },
+  // 2026-12-30: 上り棒セットのボーンホワイト写真の明るい面（およそ #F0EADC）に寄せつつ、純白のホワイトと並んでも黄みの生成りだと分かる濃さにする。
+  { key: "bone-white", label: "ボーンホワイト", swatch: "#E6D3B0" },
   { key: "ice-blue", label: "アイスブルー", swatch: "#A3D8E1" },
   { key: "sakura-pink", label: "サクラピンク", swatch: "#E8AFCF" },
 ];
@@ -150,7 +152,7 @@ const LEAN_S_COLOR_IMAGE: Partial<Record<ColorKey, string>> = {
 // 2026-12-28: HEX POT LEAN S 支柱セットは8色。ボーンホワイトは他商品の PLA_SIX に残す。
 export const LEAN_S_COLOR_DEFS: { key: ColorKey; label: string; swatch: string }[] = [
   { key: "black", label: "ブラック", swatch: "#222" },
-  { key: "white", label: "ホワイト", swatch: "#EDEAE3" },
+  { key: "white", label: "ホワイト", swatch: "#FFFFFF" },
   { key: "lightgray", label: "ライトグレー", swatch: "#C9CACB" },
   { key: "lilac-purple", label: "リラキューパープル", swatch: "#b9a3d6" },
   { key: "lemon-yellow", label: "レモンイエロー", swatch: "#f1e14a" },
