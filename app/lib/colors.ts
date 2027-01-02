@@ -67,7 +67,7 @@ export const hasColor = (_slug: string, _color: ColorKey) => true;
 const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
   pole3pla: {
     black: "/products/product-pole3pla-black-wb1213.webp",
-    white: "/products/product-pole3pla-white-wb1213.webp",
+    white: "/products/product-pole3pla-white-wb1213-wb0102.webp",
     lightgray: "/products/product-pole3pla-lightgray-wb1213.webp",
     lightblue: "/products/product-pole3pla-lightblue-wb1213.webp",
   },
@@ -82,7 +82,7 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
   // ブラック／ホワイト／ライトグレーの実物写真はそのまま。ボーンホワイトの販売色・写真はない。
   "hexpot-lean": {
     black: "/products/hexpot-lean/set-01-black.webp",
-    white: "/products/hexpot-lean/set-02-white.webp",
+    white: "/products/hexpot-lean/set-02-white-wb0102.webp",
     lightgray: "/products/hexpot-lean/set-03-light-gray.webp",
     "lilac-purple": "/products/hexpot-lean/set-04-lilac-purple-v2.webp",
     "lemon-yellow": "/products/hexpot-lean/set-05-lemon-yellow-v2.webp",
@@ -93,7 +93,7 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
   // 2026-12-30: HEX POT LEAN S 支柱セット 2つの六角形。色切替は新商品自身の支柱付きセット写真。
   "hexpot-lean-pole2": {
     black: "/products/hexpot-lean-pole2/set-01-black.webp",
-    white: "/products/hexpot-lean-pole2/set-02-white.webp",
+    white: "/products/hexpot-lean-pole2/set-02-white-wb0102.webp",
     lightgray: "/products/hexpot-lean-pole2/set-03-light-gray.webp",
     "lilac-purple": "/products/hexpot-lean-pole2/set-04-lilac-purple.webp",
     "lemon-yellow": "/products/hexpot-lean-pole2/set-05-lemon-yellow.webp",
@@ -111,21 +111,25 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
     "ice-blue": "/products/product-scoop-ice-blue-v2.webp",
     "sakura-pink": "/products/product-scoop-sakura-pink-v2.webp",
   },
-  // 2026-12-30: 六角形ハンギング鉢の6色写真を差し替え。ブラック／ライトグレー／ホワイトはそのまま。
+  // 2026-12-30: 六角形ハンギング鉢の6色写真を差し替え。ブラック／ライトグレーはそのまま。
+  // 2027-01-02: ホワイトとボーンホワイトは色補正版。同じファイル名だと /_next/image が古い絵を出すので -wb0102。
   hexhanging: {
+    white: "/products/product-hexhanging-white-wb0102.webp",
     "lilac-purple": "/products/product-hexhanging-lilac-purple-v2.webp",
     "lemon-yellow": "/products/product-hexhanging-lemon-yellow-v2.webp",
     "apple-green": "/products/product-hexhanging-apple-green-v2.webp",
-    "bone-white": "/products/product-hexhanging-bone-white-v2.webp",
+    "bone-white": "/products/product-hexhanging-bone-white-v2-wb0102.webp",
     "ice-blue": "/products/product-hexhanging-ice-blue-v2.webp",
     "sakura-pink": "/products/product-hexhanging-sakura-pink-v2.webp",
   },
-  // 2026-12-30: 上り棒セットの6色写真を差し替え。ブラック／ライトグレー／ホワイトはそのまま。
+  // 2026-12-30: 上り棒セットの6色写真を差し替え。ブラック／ライトグレーはそのまま。
+  // 2027-01-02: ホワイトとボーンホワイトは色補正版。同じファイル名だと /_next/image が古い絵を出すので -wb0102。
   noboribo: {
+    white: "/products/product-noboribo-white-wb0102.webp",
     "lilac-purple": "/products/product-noboribo-lilac-purple-v2.webp",
     "lemon-yellow": "/products/product-noboribo-lemon-yellow-v2.webp",
     "apple-green": "/products/product-noboribo-apple-green-v2.webp",
-    "bone-white": "/products/product-noboribo-bone-white-v2.webp",
+    "bone-white": "/products/product-noboribo-bone-white-v2-wb0102.webp",
     "ice-blue": "/products/product-noboribo-ice-blue-v2.webp",
     "sakura-pink": "/products/product-noboribo-sakura-pink-v2.webp",
   },
@@ -141,7 +145,7 @@ const COLOR_IMAGE: Record<string, Partial<Record<ColorKey, string>>> = {
 };
 const LEAN_S_COLOR_IMAGE: Partial<Record<ColorKey, string>> = {
   black: "/products/hexpot-lean/set-01-black.webp",
-  white: "/products/hexpot-lean/set-02-white.webp",
+  white: "/products/hexpot-lean/set-02-white-wb0102.webp",
   lightgray: "/products/hexpot-lean/set-03-light-gray.webp",
   "lilac-purple": "/products/hexpot-lean/set-04-lilac-purple-v2.webp",
   "lemon-yellow": "/products/hexpot-lean/set-05-lemon-yellow-v2.webp",

@@ -345,7 +345,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "再発させないために",
         figures: [
-          { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "全8色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
+          { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "全8色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
         ],
         figuresPlacement: "afterPoints",
         body: [
@@ -655,7 +655,7 @@ export const GUIDES: Guide[] = [
         heading: "選ぶときの3つの基準",
         figures: [
           { src: "/products/hexpot-lean/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット（ブラック）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN S 支柱セット（ブラック）。鉢と受け皿を同色でそろえた例" },
-          { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "樹脂の質感は光を反射せず、室内の素材となじみます" },
+          { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "樹脂の質感は光を反射せず、室内の素材となじみます" },
         ],
         figuresPlacement: "afterPoints",
         // 2026-10-10 SEO(#7386): 見出し単位の購入導線の抜けを補完
@@ -679,7 +679,7 @@ export const GUIDES: Guide[] = [
         cta: { product: "hexpot-lean", label: "鉢と支柱の色をそろえるなら「HEX POT LEAN S 支柱セット（差込口付き）」をBASEで見る" },
         cta2: { product: "pole3pla", label: "鉢の色に合わせる「PLANTS POLE \"3つの六角形\" 22cm 樹脂版」も（別売の支柱・10色）" },
         figures: [
-          { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "全8色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
+          { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "全8色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
         ],
         body: [
           "支柱単体で考えず、鉢とセットで見るとまとまります。黒い鉢には黒い支柱、白い鉢やテラコッタには白い支柱、という具合に同系色でまとめるのが最も失敗しません。",
@@ -745,7 +745,7 @@ export const GUIDES: Guide[] = [
         cta: { product: "hexpot-lean", label: "同じ鉢を色違いで2つ並べる。「HEX POT LEAN S 支柱セット（差込口付き）」をBASEで見る" },
         cta2: { product: "pole3pla", label: "蔓を立ち上げるなら「PLANTS POLE \"3つの六角形\" 22cm 樹脂版」（10色）も" },
         figures: [
-          { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "全8色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
+          { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "全8色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
         ],
         figuresPlacement: "afterPoints",
         body: [
@@ -1141,7 +1141,7 @@ export const GUIDES: Guide[] = [
         heading: "小さめの鉢には低い支柱を",
         figures: [
           { src: "/guide/hex2-iron.webp", alt: "アイアン製 PLANTS POLE \"2つの六角形\"（高さ約19.5cm）を挿した小鉢", width: 1200, height: 1200, caption: "高さ約19.5cmの“2つの六角形”。デスクや棚の上の小鉢に収まるサイズです" },
-          { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "全8色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
+          { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "全8色から選べるので、棚の雰囲気や植物に合わせて色を揃えられます" },
         ],
         body: [
           "ポトスは小鉢で育てている方も多いはずです。鉢に対して支柱が高すぎると不安定になり、見た目のバランスも崩れます。",
@@ -1229,7 +1229,7 @@ export const GUIDES: Guide[] = [
         // ブラックが買える唯一のアイアン単品 hex2(各色10点) に替える。
         cta2: { product: "hex2", label: "引き締めの黒を1点だけ。「PLANTS POLE \"2つの六角形\" 19.5cm アイアン」も一緒に" },
         figures: [
-          { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN S（ホワイト）。明るい木の家具には淡い色がなじみます" },
+          { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN S（ホワイト）。明るい木の家具には淡い色がなじみます" },
         ],
         body: [
           "オークやパイン材など明るい木の家具には、テラコッタ・素焼き・ラタンなど、同じく自然素材の鉢がよく馴染みます。色数が増えないので、部屋が散らかって見えません。",
@@ -1255,7 +1255,7 @@ export const GUIDES: Guide[] = [
         cta: { product: "hexpot-lean", label: "白い棚に黒を1点だけ差すなら「HEX POT LEAN S 支柱セット（差込口付き・ブラック）」をBASEで見る" },
         cta2: { product: "hex2", label: "白い鉢に合わせる黒い支柱に「PLANTS POLE \"2つの六角形\" 19.5cm アイアン」も" },
         figures: [
-          { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN S（ホワイト）。白い家具には淡い色でそろえます" },
+          { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN S（ホワイト）。白い家具には淡い色でそろえます" },
           { src: "/products/hexpot-lean/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット（ブラック）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN S（ブラック）" },
         ],
         body: [
@@ -1436,7 +1436,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "特徴：軽い・色が選べる・積層の風合い",
         figures: [
-          { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "いま色を選ぶなら、HEX POT LEAN S 支柱セットです" },
+          { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "いま色を選ぶなら、HEX POT LEAN S 支柱セットです" },
           { src: "/products/hexpot-lean/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット（ブラック）。同色の樹脂版支柱「3つの六角形」を差した全体", width: 1200, height: 1200, caption: "HEX POT LEAN S（ブラック）。受け皿付きのスリット鉢です" },
         ],
         // 2026-10-15 SEO(#10070/#10071): CTA0本だった節。1枚目の写真と同じ丸鉢スタンドセットに着地させ、

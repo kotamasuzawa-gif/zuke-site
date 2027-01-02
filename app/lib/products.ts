@@ -565,7 +565,7 @@ export const PRODUCTS: Product[] = [
     gallery: [
       { src: "/products/hexpot-lean/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット（ブラック）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean/s-11-angle-slots-black.webp", alt: "HEX POT LEAN S（ブラック）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
-      { src: "/products/hexpot-lean/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット（ホワイト）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean/set-03-light-gray.webp", alt: "HEX POT LEAN S 支柱セット（ライトグレー）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean/set-04-lilac-purple-v2.webp", alt: "HEX POT LEAN S 支柱セット（リラキューパープル）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean/set-05-lemon-yellow-v2.webp", alt: "HEX POT LEAN S 支柱セット（レモンイエロー）。同色の支柱を差した全体" },
@@ -656,7 +656,7 @@ export const PRODUCTS: Product[] = [
     gallery: [
       { src: "/products/hexpot-lean-pole2/set-01-black.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ブラック）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean-pole2/s-11-angle-slots-black.webp", alt: "HEX POT LEAN S（ブラック）を斜め上から見たところ。内側の向かい合う2面に差し込み口がある" },
-      { src: "/products/hexpot-lean-pole2/set-02-white.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ホワイト）。同色の支柱を差した全体" },
+      { src: "/products/hexpot-lean-pole2/set-02-white-wb0102.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ホワイト）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean-pole2/set-03-light-gray.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（ライトグレー）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean-pole2/set-04-lilac-purple.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（リラキューパープル）。同色の支柱を差した全体" },
       { src: "/products/hexpot-lean-pole2/set-05-lemon-yellow.webp", alt: "HEX POT LEAN S 支柱セット 2つの六角形（レモンイエロー）。同色の支柱を差した全体" },
@@ -755,17 +755,17 @@ export const PRODUCTS: Product[] = [
     // 商品記載の全高 約28.5cm と食い違うため写真欄には載せない。
     gallery: [
       { src: "/products/product-noboribo-base.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ブラック）を白背景で正面から見たところ' },
-      { src: "/products/product-noboribo-white.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ホワイト）を白背景で正面から見たところ' },
+      { src: "/products/product-noboribo-white-wb0102.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ホワイト）を白背景で正面から見たところ' },
       { src: "/products/noboribo/04-lightgray-white.jpg", alt: "上り棒セットのライトグレーとホワイトの違い。ライトグレーはやや青みのあるグレー、ホワイトは少し黄みのオフホワイト" },
       { src: "/products/product-noboribo-lilac-purple-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（リラキューパープル）。写真は色のイメージです', imageColor: true },
       { src: "/products/product-noboribo-lemon-yellow-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（レモンイエロー）。写真は色のイメージです', imageColor: true },
       { src: "/products/product-noboribo-apple-green-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（アップルグリーン）。写真は色のイメージです', imageColor: true },
-      { src: "/products/product-noboribo-bone-white-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ボーンホワイト）。写真は色のイメージです', imageColor: true },
+      { src: "/products/product-noboribo-bone-white-v2-wb0102.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ボーンホワイト）。写真は色のイメージです', imageColor: true },
       { src: "/products/product-noboribo-ice-blue-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（アイスブルー）。写真は色のイメージです', imageColor: true },
       { src: "/products/product-noboribo-sakura-pink-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（サクラピンク）。写真は色のイメージです', imageColor: true },
       { src: "/products/noboribo/13-inuse-closeup.jpg", alt: "植物の茎が絡んだブラックの上り棒セットのアップ。六角格子の内側に水苔が見える" },
       { src: "/products/base-162757270-04-size.jpg", alt: 'PLANTS POLE 上り棒セット "3つの六角形" の寸法図。全高 約28.5cm、六角鉢の高さ 9.5cm、六角形1個の外形 6.9cm。' },
-      { src: "/products/product-noboribo-6colors-v2.webp", alt: `PLANTS POLE 上り棒セット "3つの六角形" の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-noboribo-6colors-v2-wb0102.webp", alt: `PLANTS POLE 上り棒セット "3つの六角形" の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -804,15 +804,15 @@ export const PRODUCTS: Product[] = [
     gallery: [
       { src: "/products/product-hexhanging-black.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ブラック）。背面に ZUKE Plants Pole の刻印と水抜き穴がある" },
       { src: "/products/product-hexhanging-lightgray.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ライトグレー）。背面に ZUKE Plants Pole の刻印と水抜き穴がある" },
-      { src: "/products/product-hexhanging-white.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ホワイト）。背面に ZUKE Plants Pole の刻印と水抜き穴がある" },
+      { src: "/products/product-hexhanging-white-wb0102.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ホワイト）。背面に ZUKE Plants Pole の刻印と水抜き穴がある" },
       { src: "/products/product-hexhanging-lilac-purple-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（リラキューパープル）。写真は色のイメージです", imageColor: true },
       { src: "/products/product-hexhanging-lemon-yellow-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（レモンイエロー）。写真は色のイメージです", imageColor: true },
       { src: "/products/product-hexhanging-apple-green-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（アップルグリーン）。写真は色のイメージです", imageColor: true },
-      { src: "/products/product-hexhanging-bone-white-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ボーンホワイト）。写真は色のイメージです", imageColor: true },
+      { src: "/products/product-hexhanging-bone-white-v2-wb0102.webp", alt: "PLANTS POLE 六角形ハンギング鉢（ボーンホワイト）。写真は色のイメージです", imageColor: true },
       { src: "/products/product-hexhanging-ice-blue-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（アイスブルー）。写真は色のイメージです", imageColor: true },
       { src: "/products/product-hexhanging-sakura-pink-v2.webp", alt: "PLANTS POLE 六角形ハンギング鉢（サクラピンク）。写真は色のイメージです", imageColor: true },
       { src: "/products/product-hexhanging-base.webp", alt: "ライトグレーの六角形ハンギング鉢をS字フックで吊るし、着生植物の蔓が下へ長く垂れている" },
-      { src: "/products/product-hexhanging-6colors-v2.webp", alt: `PLANTS POLE 六角形ハンギング鉢の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-hexhanging-6colors-v2-wb0102.webp", alt: `PLANTS POLE 六角形ハンギング鉢の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -979,7 +979,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     gallery: [
-      { src: "/products/product-soilstick-6colors-v2.webp", alt: `PLANTS POLE ソイルスティックの6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-soilstick-6colors-v2-wb0102.webp", alt: `PLANTS POLE ソイルスティックの6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -1013,7 +1013,7 @@ export const PRODUCTS: Product[] = [
       "軽く振って微塵を落とし、水はけのよい用土に",
     ],
     gallery: [
-      { src: "/products/product-scoop-6colors-v2.webp", alt: `PLANTS POLE ミニ土入れスコップの6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-scoop-6colors-v2-wb0102.webp", alt: `PLANTS POLE ミニ土入れスコップの6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
   },
   {
@@ -1069,11 +1069,11 @@ export const PRODUCTS: Product[] = [
     ogHeight: 1200,
     gallery: [
       { src: "/products/product-pole3pla-black-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ブラック）' },
-      { src: "/products/product-pole3pla-white-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ホワイト）' },
+      { src: "/products/product-pole3pla-white-wb1213-wb0102.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ホワイト）' },
       { src: "/products/product-pole3pla-lightgray-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトグレー）' },
       { src: "/products/product-pole3pla-lightblue-wb1213.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版（ライトブルー）' },
       { src: "/products/product-pole3pla-lay.webp", alt: 'PLANTS POLE "3つの六角形" 22cm 樹脂版のブラックとホワイト' },
-      { src: "/products/product-pole3pla-6colors.webp", alt: `PLANTS POLE "3つの六角形" 22cm 樹脂版の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-pole3pla-6colors-wb0102.webp", alt: `PLANTS POLE "3つの六角形" 22cm 樹脂版の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
     baseUrl: `${SHOP}/items/159046672`,
     summary:
@@ -1174,7 +1174,7 @@ export const PRODUCTS: Product[] = [
       { label: "耐熱の目安", value: "これまでの4色は約70℃。新しい6色は約60℃" },
     ],
     gallery: [
-      { src: "/products/product-pole2pla-6colors.webp", alt: `PLANTS POLE "2つの六角形" 19.5cm 樹脂版の6色（${PLA_SIX_COMMA}）`, imageColor: true },
+      { src: "/products/product-pole2pla-6colors-wb0102.webp", alt: `PLANTS POLE "2つの六角形" 19.5cm 樹脂版の6色（${PLA_SIX_COMMA}）`, imageColor: true },
     ],
     plants: ["亀甲竜", "背の低い蔓性植物", "これから蔓を伸ばす株"],
     scenes: ["小鉢のワンポイントとして", "色違いの支柱として", "複数の鉢に並べて、色でそろえる"],
