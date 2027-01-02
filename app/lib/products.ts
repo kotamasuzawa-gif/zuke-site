@@ -756,7 +756,7 @@ export const PRODUCTS: Product[] = [
     gallery: [
       { src: "/products/product-noboribo-base.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ブラック）を白背景で正面から見たところ' },
       { src: "/products/product-noboribo-white-wb0102.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ホワイト）を白背景で正面から見たところ' },
-      { src: "/products/noboribo/04-lightgray-white.jpg", alt: "上り棒セットのライトグレーとホワイトの違い。ライトグレーはやや青みのあるグレー、ホワイトは少し黄みのオフホワイト" },
+      { src: "/products/noboribo/04-lightgray-white-wb0102.jpg", alt: "上り棒セットのライトグレーとホワイトの違い。ライトグレーはやや青みのあるグレー、ホワイトは少し黄みのオフホワイト" },
       { src: "/products/product-noboribo-lilac-purple-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（リラキューパープル）。写真は色のイメージです', imageColor: true },
       { src: "/products/product-noboribo-lemon-yellow-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（レモンイエロー）。写真は色のイメージです', imageColor: true },
       { src: "/products/product-noboribo-apple-green-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（アップルグリーン）。写真は色のイメージです', imageColor: true },
