@@ -739,7 +739,7 @@ export const PRODUCTS: Product[] = [
         paragraphs: [
           "六角形1個は外形 約6.9cm・奥行き 約1.7cm、登り棒用六角鉢は高さ 約9.5cm・対辺 約6.9cm です。小ぶりなサイズなので、モンステラ・アダンソニーなどの小型種や、ポトス、ラフィドフォラといった気根を出す蔓性植物を、株分けや挿し木から育て始める段階に向きます。葉がすでに大きく育った株でも、水苔に気根を掴ませながら登らせていく使い方ができます。",
           `六角形は PLANTS POLE シリーズと同じ大きさなので、ほかの支柱と並べて飾っても統一感が出ます。カラーはブラック／ライトグレー／ホワイトと、${PLA_SIX_SLASH}です。セット内のパーツはすべて同じ色でお届けします。`,
-          "色で迷ったときはライトグレーが扱いやすい色です。やや青みのあるグレーで鉢まわりが明るく見え、葉の緑と伸びてきた気根の色が素直に出ます。はっきり引き締めたいならブラック、やわらかくまとめたいならホワイト（少し黄みのオフホワイト）を選んでください。",
+          "色で迷ったときはライトグレーが扱いやすい色です。やや青みのあるグレーで鉢まわりが明るく見え、葉の緑と伸びてきた気根の色が素直に出ます。はっきり引き締めたいならブラック、やわらかくまとめたいならホワイト（くすみのない明るい白）を選んでください。",
         ],
       },
       {
@@ -756,7 +756,7 @@ export const PRODUCTS: Product[] = [
     gallery: [
       { src: "/products/product-noboribo-base.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ブラック）を白背景で正面から見たところ' },
       { src: "/products/product-noboribo-white-wb0102.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（ホワイト）を白背景で正面から見たところ' },
-      { src: "/products/noboribo/04-lightgray-white-wb0102.jpg", alt: "上り棒セットのライトグレーとホワイトの違い。ライトグレーはやや青みのあるグレー、ホワイトは少し黄みのオフホワイト" },
+      { src: "/products/noboribo/04-lightgray-white-wb0102.jpg", alt: "上り棒セットのライトグレーとホワイトの違い。ライトグレーはやや青みのあるグレー、ホワイトはくすみのない明るい白" },
       { src: "/products/product-noboribo-lilac-purple-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（リラキューパープル）。写真は色のイメージです', imageColor: true },
       { src: "/products/product-noboribo-lemon-yellow-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（レモンイエロー）。写真は色のイメージです', imageColor: true },
       { src: "/products/product-noboribo-apple-green-v2.webp", alt: 'PLANTS POLE 上り棒セット "3つの六角形"（アップルグリーン）。写真は色のイメージです', imageColor: true },
